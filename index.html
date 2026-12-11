@@ -338,6 +338,23 @@ button:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
 .repair-submit{min-height:54px;font-size:16px!important}
 @media(max-width:420px){.repair-payment-shortcuts small{width:100%;margin:0}.repair-fast-form>input{min-width:0}}
 
+
+/* V19.2 repair cards: prevent narrow side-column text wrapping on phones */
+.repair-record{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--border);min-width:0}
+.repair-record:last-child{border-bottom:0}
+.repair-record-main{min-width:0;width:100%;display:flex;flex-direction:column;gap:5px}
+.repair-record-main>small{display:block;line-height:1.65;overflow-wrap:anywhere;word-break:normal;color:var(--muted);font-size:11px}
+.repair-device{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.repair-total{color:var(--txt)}.repair-paid{color:#34d399}.repair-remaining{color:#fbbf24}
+.repair-status-bar{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.repair-status-bar .st-btn{flex:1 1 105px;min-width:0;white-space:normal;line-height:1.4;padding:9px 7px}
+.repair-record-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;min-width:0}
+.repair-record-actions>button{width:100%;min-width:0;white-space:normal;line-height:1.5;padding:10px}
+.repair-record-actions .quick-pay{display:flex;flex-wrap:wrap;gap:6px;width:100%;min-width:0}
+.repair-record-actions .quick-pay button{flex:1 1 75px;min-width:0;padding:9px 7px;white-space:normal;line-height:1.35}
+.repair-fully-paid{color:#34d399;line-height:1.5}
+.repair-whatsapp{color:#34d399!important;border-color:rgba(16,185,129,.35)!important}
+
 </style></head>
 <body>
 
@@ -1227,24 +1244,25 @@ function render(){
   const c2=st==='جاهز'?'active-ready':'';
   const c3=st==='تم التسليم'?'active-done':'';
   const rem=Math.max(0,(+x.price||0)-(+x.paid||0));
-  return `<div class="item" style="align-items:flex-start">
-   <div style="flex:1;min-width:0">
-    <b style="font-size:13.5px">${x.device}</b>
-    <small>${x.customer||'زبون'} · ${x.issue||'إصلاح عام'} · ${x.ticketNo||x.id}</small>${x.condition||x.accessories?`<small>حالة الاستلام: ${x.condition||'—'} · الملحقات: ${x.accessories||'—'}</small>`:''}<small>ضمان: ${x.warrantyDays||0} يوم ${x.warrantyUntil?'· حتى '+x.warrantyUntil:''}</small>
-    <small>الإجمالي <b style="color:#fff">${fmt(x.price)}</b> · المدفوع <b style="color:#34d399">${fmt(x.paid)}</b> ${rem>0?`· الباقي <b style="color:#fbbf24">${fmt(rem)}</b>`:''}</small>
-    <div class="status-bar">
+  return `<article class="repair-record">
+   <div class="repair-record-main">
+    <b class="repair-device">${escapeHTML(x.device||'هاتف')}</b>
+    <small>${escapeHTML(x.customer||'زبون')} · ${escapeHTML(x.issue||'إصلاح عام')} · ${escapeHTML(x.ticketNo||x.id)}</small>
+    ${x.condition||x.accessories?`<small>حالة الاستلام: ${escapeHTML(x.condition||'—')} · الملحقات: ${escapeHTML(x.accessories||'—')}</small>`:''}
+    <small>ضمان: ${x.warrantyDays||0} يوم ${x.warrantyUntil?'· حتى '+escapeHTML(x.warrantyUntil):''}</small>
+    <small>الإجمالي <b class="repair-total">${fmt(x.price)}</b> · المدفوع <b class="repair-paid">${fmt(x.paid)}</b> ${rem>0?`· الباقي <b class="repair-remaining">${fmt(rem)}</b>`:''}</small>
+    <div class="status-bar repair-status-bar">
      <button type="button" class="st-btn ${c1}" onclick="setRepairStatus(${x.id},'قيد الإصلاح')">⏳ قيد الإصلاح</button>
      <button type="button" class="st-btn ${c2}" onclick="setRepairStatus(${x.id},'جاهز')">✅ جاهز</button>
      <button type="button" class="st-btn ${c3}" onclick="setRepairStatus(${x.id},'تم التسليم')">🤝 تم التسليم</button>
     </div>
    </div>
-   <div style="display:flex;flex-direction:column;gap:6px">
-    <button class="secondary" style="padding:7px 10px;font-size:11px" onclick="recordActions('repair',${x.id})">⋯ إجراءات التذكرة</button>
-    ${rem>0?`<div class="quick-pay"><button onclick="quickPayRepair(${x.id},500)">+500</button><button onclick="quickPayRepair(${x.id},1000)">+1000</button><button onclick="quickPayRepair(${x.id},2000)">+2000</button><button onclick="quickPayRepair(${x.id},5000)">+5000</button><button onclick="quickPayRepair(${x.id},'full')">تسديد كامل ${fmt(rem)}</button></div>`:'<small style="color:#34d399">✅ مدفوع بالكامل</small>'}
-    
-    <button class="secondary" style="padding:7px 10px;font-size:11px;color:#34d399;border-color:rgba(16,185,129,0.35)" onclick="sendReadyWhatsApp(state.repairs.find(item=>item.id===${x.id}))">📲 واتساب جاهز</button>
+   <div class="repair-record-actions">
+    <button type="button" class="secondary" onclick="recordActions('repair',${x.id})">⋯ إجراءات التذكرة</button>
+    ${rem>0?`<div class="quick-pay"><button type="button" onclick="quickPayRepair(${x.id},500)">+500</button><button type="button" onclick="quickPayRepair(${x.id},1000)">+1000</button><button type="button" onclick="quickPayRepair(${x.id},2000)">+2000</button><button type="button" onclick="quickPayRepair(${x.id},5000)">+5000</button><button type="button" onclick="quickPayRepair(${x.id},'full')">تسديد كامل ${fmt(rem)}</button></div>`:'<small class="repair-fully-paid">✅ مدفوع بالكامل</small>'}
+    <button type="button" class="secondary repair-whatsapp" onclick="sendReadyWhatsApp(state.repairs.find(item=>item.id===${x.id}))">📲 واتساب جاهز</button>
    </div>
-  </div>`;
+  </article>`;
  });
 
  list('#expenseList',state.expenses,x=>`<div class="item"><span><b>${x.label}</b><small>${x.date}</small></span><div><b style="color:#fb7185">${fmt(x.amount)}</b><br><button class="icon-action" onclick="recordActions('expense',${x.id})" aria-label="إجراءات المصروف">⋯</button></div></div>`);
