@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#070b14"><title>DEHAR GSM PRO · V7 LUXURY</title>
+<meta name="theme-color" content="#070b14"><title>DEHAR GSM PRO · V13</title>
 <style>
 :root{
   --bg:#070b14;
@@ -163,7 +163,7 @@ button:active{transform:scale(0.97)}
   font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid var(--border);box-shadow:none;
 }
 .cat-tab.active{background:var(--primary-grad);color:#fff;border-color:transparent}
-.catalog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-height:420px;overflow-y:auto}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-height:520px;overflow-y:auto;padding:2px}
 .cat-card{
   background:#0b1324;border:1px solid var(--border);border-radius:15px;padding:9px;
   text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;transition:.15s;
@@ -237,6 +237,17 @@ nav svg{width:20px;height:20px}
 }
 @media print{@page{size:80mm auto;margin:2mm}body{background:#fff!important;color:#000!important;padding:0}header,nav,main>*:not(#printArea),#toast,.modal-bg{display:none!important}#printArea{display:block!important;color:#000!important} .print-ticket{font-family:Arial,sans-serif;color:#000;padding:2mm;width:76mm} .print-ticket h2,.print-ticket p{color:#000;margin:2mm 0}.print-ticket .line{border-top:1px dashed #555;margin:3mm 0}.print-ticket .price{font-size:24pt;font-weight:bold;text-align:center}.print-ticket .small{font-size:9pt}}
 #printArea{display:none}
+.quick-pay{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.quick-pay button{padding:7px 9px;font-size:10px;border-radius:10px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#34d399}.repair-label{width:58mm;height:38mm;padding:2.5mm;background:#fff;color:#111;border:1px dashed #777;font-family:Arial,sans-serif;overflow:hidden}.repair-label h2{font-size:10pt;text-align:center;margin:0 0 1.5mm}.repair-label p{font-size:8pt;margin:1mm 0;line-height:1.15;color:#111}.repair-label .label-price{font-size:14pt;font-weight:900;text-align:center;border-top:1px solid #222;margin-top:1.5mm;padding-top:1mm}.repair-label .label-code{font-size:7pt;text-align:left}.v11-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v11-card{background:var(--surface-elevated);border:1px solid var(--border);padding:12px;border-radius:14px}.v11-card b{display:block;font-size:16px;margin-top:5px}.v11-muted{font-size:11px;color:var(--muted)}.quick-choice{display:flex;gap:6px;flex-wrap:wrap}.quick-choice button{flex:1;min-width:70px;padding:9px 6px;font-size:11px}.barcode-scan{margin-bottom:10px}
+@media print{@page{size:60mm 40mm;margin:1mm}body:has(.repair-label){width:60mm}.repair-label{width:58mm;height:38mm;border:0;padding:2mm}body:has(.repair-label) .print-ticket{display:none!important}}
+
+/* DEHAR GSM V9 enhancements */
+.light-mode{--bg:#eef3f9;--surface:rgba(255,255,255,.92);--surface-solid:#fff;--surface-elevated:#f4f7fb;--border:rgba(15,23,42,.12);--txt:#142033;--muted:#64748b;--shadow:0 10px 26px -10px rgba(15,23,42,.15);background:#eef3f9!important;color:#142033!important}
+.light-mode header{background:rgba(255,255,255,.9)}.light-mode .panel,.light-mode .kpi,.light-mode .q-btn,.light-mode .pos-card,.light-mode .modal{background:#fff;color:#142033;border-color:rgba(15,23,42,.12)}
+.light-mode input,.light-mode select{background:#f7f9fc;color:#142033;border-color:#cbd5e1}.light-mode .secondary{background:#edf2f7;color:#334155}.light-mode .item small,.light-mode .hint{color:#64748b}
+
+
+/* V10 business tools */
+.v10-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.v10-stat{padding:11px;border:1px solid var(--border);border-radius:13px;background:var(--surface-solid)}.v10-stat small{display:block;color:var(--muted);font-size:10px}.v10-stat b{display:block;margin-top:4px;font-size:15px}.v10-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.v10-row>*{flex:1;min-width:0}.v10-table{width:100%;border-collapse:collapse;font-size:11px}.v10-table td,.v10-table th{padding:8px 5px;border-bottom:1px solid var(--border);text-align:right}.v10-table th{color:var(--muted)}.v10-tag{font-size:10px;padding:4px 7px;border-radius:8px;background:rgba(56,189,248,.12);color:#7dd3fc}.v10-alert{border-right:3px solid #f59e0b;padding:8px 10px;margin:7px 0;background:rgba(245,158,11,.08);border-radius:8px;font-size:11px}.v10-positive{color:#10b981}.v10-negative{color:#f43f5e}.v10-bar{height:9px;border-radius:9px;background:rgba(148,163,184,.18);overflow:hidden;margin-top:5px}.v10-bar>i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#10b981);border-radius:9px}.v10-smallbtn{padding:6px 9px;font-size:10px;box-shadow:none}.light-mode .v10-stat{background:#fff}.light-mode .v10-table td{border-color:#e2e8f0}
 </style></head>
 <body>
 
@@ -245,10 +256,10 @@ nav svg{width:20px;height:20px}
     <div class="brand-badge">DG</div>
     <div>
       <div class="logo">DEHAR <span>GSM</span></div>
-      <div class="sub">PRO EDITION · V8</div>
+      <div class="sub">PRO EDITION · V13</div>
     </div>
   </div>
-  <div class="status-pill"><span class="dot"></span>جاهز للعمل</div>
+  <div style="display:flex;align-items:center;gap:8px"><button type="button" class="secondary" id="themeToggle" style="padding:8px 10px;font-size:11px">☀️ فاتح</button><div class="status-pill"><span class="dot"></span>جاهز للعمل</div></div>
 </header>
 
 <main>
@@ -291,6 +302,23 @@ nav svg{width:20px;height:20px}
     <div class="kpi"><small>إصلاحات مفتوحة</small><strong id="repCount">0</strong></div>
   </div>
 
+  <div class="panel" id="weeklyProfitPanel">
+    <div class="panel-head"><h3>📅 أرباح آخر 7 أيام</h3><span class="pill">يتجدد تلقائياً</span></div>
+    <div id="weeklyProfitList"></div>
+    <div class="item"><b>صافي الأسبوع</b><b id="weeklyProfitTotal" style="color:#34d399">0 دج</b></div>
+    <p class="hint">يعرض آخر 7 أيام متحركة؛ السجلات الأصلية تبقى محفوظة ولا تُحذف.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>🔎 بحث شامل في المحل</h3><span class="v10-tag">منتجات · زبائن · إصلاحات</span></div>
+    <input id="globalSearch" placeholder="ابحث بالاسم أو الهاتف أو رقم التذكرة أو المنتج...">
+    <div id="globalSearchResults" class="empty">اكتب للبحث في سجلات المحل.</div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>🔔 مركز التنبيهات</h3><span class="pill" id="alertCount">0</span></div>
+    <div id="smartAlerts" class="empty">لا توجد تنبيهات حالياً.</div>
+  </div>
+
   <div class="panel">
     <div class="panel-head">
       <h3>⚠️ تنبيهات نقص المخزون</h3>
@@ -308,17 +336,11 @@ nav svg{width:20px;height:20px}
   <div class="panel">
     <div class="panel-head">
       <h3>⚡ كتالوج إكسسوارات السوق</h3>
-      <span class="pill">24 منتج جاهز</span>
+      <span class="pill" id="catalogCount">كتالوج المنتجات</span>
     </div>
-    <input id="catSearch" placeholder="🔍 ابحث: كابل ايفون، لانس كاميرا، لاصقة خلفية، كوفر..." style="margin-bottom:10px">
-    <div class="cat-tabs" id="catTabs">
-      <button type="button" class="cat-tab active" data-cat="all">الكل</button>
-      <button type="button" class="cat-tab" data-cat="كوابل وشواحن">كوابل وشواحن</button>
-      <button type="button" class="cat-tab" data-cat="حماية الآيفون والهاتف">حماية الآيفون</button>
-      <button type="button" class="cat-tab" data-cat="كوفرات وإكسسوارات">كوفرات</button>
-      <button type="button" class="cat-tab" data-cat="صوتيات وطاقة">صوتيات</button>
-      <button type="button" class="cat-tab" data-cat="قطع غيار">قطع غيار</button>
-    </div>
+    <input id="catSearch" placeholder="🔍 ابحث باسم السلعة أو الموديل: A15، iPhone 13، كابل..." style="margin-bottom:6px">
+    <p class="hint" style="margin:0 0 10px">هذه قائمة المنتجات التي اخترتها فقط. الكوفرات وزجاج وحماية كاميرا iPhone مخصصة لموديلات iPhone؛ الشاشات والبطاريات تتطلب تحديد الموديل. الصور توضيحية وتعمل دون إنترنت.</p>
+    <div class="cat-tabs" id="catTabs"></div>
     <div class="catalog-grid" id="catalogGrid"></div>
   </div>
 
@@ -328,6 +350,7 @@ nav svg{width:20px;height:20px}
       <input class="wide" name="name" placeholder="اسم المنتج الجديد" required>
       <select name="category"><option>Accessoire</option><option>Écran</option><option>Batterie</option><option>Pièce détachée</option><option>Autre</option></select>
       <input name="model" placeholder="الموديل (مثال: iPhone 15 Pro)">
+      <input name="barcode" placeholder="كود / باركود السلعة (اختياري)">
       <input name="qty" type="number" min="0" placeholder="الكمية" required>
       <input name="min" type="number" min="0" placeholder="حد التنبيه" value="2">
       <input name="buy" type="number" min="0" placeholder="سعر الشراء (دج)" required>
@@ -347,6 +370,10 @@ nav svg{width:20px;height:20px}
     </div>
     <div id="productsList" class="empty">لا توجد منتجات مسجلة بعد.</div>
   </div>
+  <div class="panel">
+    <div class="panel-head"><h3>📚 سجل حركة المخزون</h3><span class="v10-tag">كل إضافة وبيع وتصحيح</span></div>
+    <div id="stockMovesList" class="empty">لا توجد حركات مخزون بعد.</div>
+  </div>
 </section>
 
 <!-- VISUAL 1-TAP POS SELL PAGE -->
@@ -355,6 +382,7 @@ nav svg{width:20px;height:20px}
   <p class="desc">اضغط على صورة المنتج لتسجيل البيع فوراً بضغطة واحدة.</p>
 
   <div class="panel">
+    <input id="barcodeScan" class="barcode-scan" placeholder="▥ امسح باركود المنتج ثم اضغط Enter...">
     <input id="posSearch" placeholder="🔍 ابحث عن منتج للبيع السريع..." style="margin-bottom:12px">
     <div class="pos-grid" id="posGrid"></div>
     <div id="posEmpty" class="empty" style="display:none">لا توجد منتجات متوفرة في المخزون. أضف منتجات أولاً من تبويب المخزون.</div>
@@ -384,10 +412,30 @@ nav svg{width:20px;height:20px}
         <button type="button" class="chip" onclick="pickIssue('سقوط في الماء (Liquide)')">💧 ماء</button>
       </div>
       <input name="issue" id="issueText" class="wide" placeholder="وصف العطل">
-      <input name="price" type="number" min="0" placeholder="السعر الإجمالي (دج)">
-      <input name="paid" type="number" min="0" placeholder="المدفوع حالياً (دج)">
-      <input name="partsCost" type="number" min="0" placeholder="تكلفة القطعة (دج)">
+      <input name="price" type="number" min="0" placeholder="سعر الإصلاح بدون قطعة (دج)">
+      <input type="hidden" name="paid" id="repairPaid" value="0">
+      <div class="wide"><label class="hint">💳 كيف دفع الزبون الآن؟ اختر بضغطة واحدة</label><div class="quick-choice" id="repairInitialPay">
+       <button type="button" class="secondary" onclick="setRepairInitialPayment(0)">لم يدفع</button>
+       <button type="button" class="secondary" onclick="setRepairInitialPayment(500)">500</button>
+       <button type="button" class="secondary" onclick="setRepairInitialPayment(1000)">1000</button>
+       <button type="button" class="secondary" onclick="setRepairInitialPayment(2000)">2000</button>
+       <button type="button" class="secondary" onclick="setRepairInitialPayment(5000)">5000</button>
+       <button type="button" class="emerald-btn" onclick="setRepairInitialPayment('full')">دفع كامل</button>
+      </div><small class="hint" id="repairPaidPreview">المدفوع: 0 دج</small></div>
+      <input name="partsCost" id="repairPartsCost" type="number" min="0" placeholder="تكلفة القطع (دج)">
+      <select name="stockPart" id="repairStockPart" class="wide"><option value="">— لا تخصم قطعة من المخزون —</option></select>
+      <div><label class="hint">عدد القطع المستعملة</label><input name="stockPartQty" id="repairStockPartQty" type="number" min="1" value="1"></div>
+      <div><label class="hint">سعر بيع القطعة للزبون (دج)</label><input name="partSellPrice" id="repairPartSellPrice" type="number" min="0" placeholder="0"></div>
+      <div class="wide hint">عند اختيار شاشة من المخزون، سيخصم البرنامج الكمية تلقائياً. أدخل سعر بيع الشاشة وأجرة اليد العاملة، وسيجمعهما في السعر الإجمالي.</div>
+      <input name="laborPrice" id="repairLaborPrice" type="number" min="0" placeholder="أجرة اليد العاملة (دج)">
       <input name="phone" type="tel" placeholder="رقم هاتف الزبون (اختياري)">
+      <select name="customerType"><option value="عادي">زبون عادي</option><option value="دائم">زبون دائم</option><option value="تاجر">تاجر</option></select>
+      <input name="imei" placeholder="IMEI / الرقم التسلسلي (اختياري)">
+      <input name="condition" placeholder="حالة الهاتف عند الاستلام (اختياري)">
+      <input name="accessories" placeholder="ملحقات مستلمة: علبة، شاحن... (اختياري)">
+      <input name="intakeNotes" class="wide" placeholder="ملاحظات الفحص عند الاستلام (اختياري)">
+      <label class="wide hint">📷 صورة حالة الهاتف عند الاستلام (اختياري)<input id="repairDevicePhoto" type="file" accept="image/*" capture="environment" style="margin-top:6px"></label>
+      <div class="wide"><label class="hint">مدة ضمان الإصلاح بالأيام (تبدأ عند التسليم)</label><input name="warrantyDays" type="number" min="0" value="30"></div>
       <button>تسجيل تذكرة الإصلاح</button>
     </form>
   </div>
@@ -417,6 +465,90 @@ nav svg{width:20px;height:20px}
   </div>
 
   
+  <div class="panel">
+    <div class="panel-head"><h3>💳 كريدي الزبائن</h3><span class="pill">الديون والمتبقيات</span></div>
+    <form id="creditForm" class="form">
+      <input name="customer" placeholder="اسم الزبون" required>
+      <input name="phone" type="tel" placeholder="رقم الهاتف (اختياري)">
+      <select name="customerType"><option value="عادي">زبون عادي</option><option value="دائم">زبون دائم</option><option value="تاجر">تاجر</option></select>
+      <input name="description" placeholder="السبب / السلعة" required>
+      <input name="amount" type="number" min="1" placeholder="المبلغ بالدج" required>
+      <button class="wide">إضافة كريدي</button>
+    </form>
+    <div id="creditsList" style="margin-top:12px"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>🏪 المشتريات والموردون</h3><span class="v10-tag">زيادة المخزون وتسجيل ديون المورد</span></div>
+    <form id="purchaseForm" class="form">
+      <input name="supplier" placeholder="اسم المورد" required>
+      <input name="supplierPhone" placeholder="هاتف المورد (اختياري)">
+      <select class="wide" name="productId" id="purchaseProduct"><option value="">— اختر منتجاً موجوداً —</option></select>
+      <input name="newProduct" placeholder="أو اسم منتج جديد (اختياري)">
+      <input name="qty" type="number" min="1" placeholder="الكمية المشتراة" required>
+      <input name="unitCost" type="number" min="0" placeholder="سعر الشراء للوحدة" required>
+      <input name="paid" type="number" min="0" placeholder="المبلغ المدفوع للمورد" value="0">
+      <input name="date" type="date">
+      <button class="wide">📥 تسجيل الشراء وزيادة المخزون</button>
+    </form>
+    <div id="suppliersList" style="margin-top:12px"></div>
+    <div id="purchasesList" style="margin-top:8px"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>📊 تقارير الأرباح حسب الفترة</h3></div>
+    <div class="v10-row"><input type="date" id="reportFrom"><input type="date" id="reportTo"></div>
+    <button type="button" id="runReport" class="wide" style="margin-top:8px">عرض التقرير</button>
+    <div id="reportResults" style="margin-top:12px"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>💾 النسخ الاحتياطي التلقائي</h3><span class="v10-tag">محلي على هذا الجهاز</span></div>
+    <p class="hint">يحفظ التطبيق لقطة يومية من البيانات السابقة قبل أول تعديل في اليوم، ويحتفظ بآخر 30 لقطة. احتفظ أيضاً بملف JSON خارج الهاتف.</p>
+    <div class="v10-row"><button type="button" id="makeBackup" class="secondary">إنشاء نسخة الآن</button><select id="backupPicker"><option value="">اختر نسخة للاستعادة</option></select></div>
+    <button type="button" id="restoreBackup" class="secondary wide" style="margin-top:8px">استعادة النسخة المحددة</button>
+    <div id="backupInfo" class="hint" style="margin-top:8px"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>💵 إدارة الصندوق وإغلاق اليوم</h3><span class="v10-tag">حركة نقدية مسجلة من الآن فصاعداً</span></div>
+    <div class="form">
+      <input id="cashOpeningInput" type="number" min="0" placeholder="رصيد الصندوق عند بداية اليوم (دج)">
+      <button type="button" class="secondary" id="cashOpeningSave">حفظ رصيد البداية</button>
+      <input id="cashMoveLabel" placeholder="سبب حركة الصندوق (مثال: سحب شخصي / إيداع)">
+      <input id="cashMoveAmount" type="number" min="1" placeholder="المبلغ بالدج">
+      <div class="quick-choice"><button type="button" class="emerald-btn" id="cashAddIn">➕ إدخال نقدي</button><button type="button" class="secondary" id="cashAddOut">➖ إخراج نقدي</button></div>
+    </div>
+    <div id="cashSummary" style="margin-top:10px"></div><div id="cashMovesList"></div>
+    <button type="button" class="wide secondary" id="cashCloseDay" style="margin-top:8px">🖨️ طباعة ملخص الصندوق</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>🎯 أهداف المحل</h3><span class="v10-tag">تقدم يومي وأسبوعي</span></div>
+    <div class="form"><input id="dailyGoalInput" type="number" min="0" placeholder="هدف الربح اليومي (دج)"><input id="weeklyGoalInput" type="number" min="0" placeholder="هدف الربح الأسبوعي (دج)"><button type="button" id="saveGoals">حفظ الأهداف</button></div><div id="goalProgress"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>🧰 معدات وأدوات المحل</h3></div>
+    <form id="equipmentForm" class="form"><input name="name" placeholder="اسم الجهاز / الأداة" required><input name="cost" type="number" min="0" placeholder="سعر الشراء (دج)"><input name="date" type="date"><input name="notes" placeholder="الحالة / ملاحظات"><button class="wide">إضافة للمعدات</button></form><div id="equipmentList"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>🔬 دفتر الأعطال والحلول</h3><span class="v10-tag">قاعدة معرفة داخل المحل</span></div>
+    <form id="diagnosticForm" class="form"><input name="model" placeholder="موديل الهاتف" required><input name="fault" placeholder="العطل / العرض" required><input name="solution" class="wide" placeholder="الحل الذي نجح معك" required><input name="parts" class="wide" placeholder="القطع أو الملاحظات (اختياري)"><button class="wide">حفظ في أرشيف الأعطال</button></form><div id="diagnosticsList"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>🔐 قفل التطبيق برمز محلي</h3></div>
+    <p class="hint">قفل خصوصية بسيط على هذا الجهاز، وليس بديلاً عن حماية الهاتف أو حساب Firebase.</p>
+    <div class="form"><input id="appPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="رمز من 4 إلى 8 أرقام"><button type="button" id="setAppPin">تعيين / تغيير الرمز</button><button type="button" class="secondary" id="lockAppNow">قفل التطبيق الآن</button></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>🧾 سجل النشاط</h3><span class="v10-tag">آخر العمليات المهمة</span></div>
+    <div id="activityList"></div>
+  </div>
+
   <div class="panel">
     <div class="panel-head"><h3>☁️ المزامنة التلقائية السحابية (اختياري)</h3><span class="pill" id="cloudStatus">محلي فقط</span></div>
     <p class="desc" style="margin-bottom:10px">اربط التطبيق بقاعدة بيانات Firebase Realtime Database لمزامنة المبيعات والمخزون والإصلاحات تلقائياً بين الهاتف والحاسوب.</p>
@@ -448,7 +580,8 @@ nav svg{width:20px;height:20px}
       <div><h3 id="mTitle">اسم المنتج</h3><p id="mCat">التصنيف</p></div>
     </div>
     <form id="catAddForm" class="form">
-      <input class="wide" id="mModel" placeholder="الموديل أو الماركة (مثال: iPhone 15 Pro / Hoco)">
+      <input class="wide" id="mModel" list="iphoneModels" placeholder="الموديل (اختياري لهذا المنتج)">
+      <datalist id="iphoneModels"><option value="iPhone 8"><option value="iPhone X"><option value="iPhone XR"><option value="iPhone XS"><option value="iPhone 11"><option value="iPhone 11 Pro"><option value="iPhone 11 Pro Max"><option value="iPhone 12"><option value="iPhone 12 mini"><option value="iPhone 12 Pro"><option value="iPhone 12 Pro Max"><option value="iPhone 13"><option value="iPhone 13 mini"><option value="iPhone 13 Pro"><option value="iPhone 13 Pro Max"><option value="iPhone 14"><option value="iPhone 14 Plus"><option value="iPhone 14 Pro"><option value="iPhone 14 Pro Max"><option value="iPhone 15"><option value="iPhone 15 Plus"><option value="iPhone 15 Pro"><option value="iPhone 15 Pro Max"><option value="iPhone 16"><option value="iPhone 16 Plus"><option value="iPhone 16 Pro"><option value="iPhone 16 Pro Max"><option value="iPhone 17"><option value="iPhone 17 Pro"><option value="iPhone 17 Pro Max"></datalist>
       <div><label class="hint">الكمية</label><input id="mQty" type="number" min="1" value="5" required></div>
       <div><label class="hint">حد التنبيه</label><input id="mMin" type="number" min="0" value="2"></div>
       <div><label class="hint">سعر الشراء (دج)</label><input id="mBuy" type="number" min="0" placeholder="0" required></div>
@@ -474,6 +607,8 @@ nav svg{width:20px;height:20px}
     <form id="quickSaleForm" class="form">
       <div><label class="hint">الكمية المباعة</label><input id="sQty" type="number" min="1" value="1" required></div>
       <div><label class="hint">سعر البيع للوحدة (دج)</label><input id="sPrice" type="number" min="0" required></div>
+      <input id="sCustomer" class="wide" placeholder="اسم الزبون (اختياري، للكريدي)">
+      <input id="sPaid" class="wide" type="number" min="0" placeholder="المبلغ المدفوع الآن (اتركه فارغاً للدفع الكامل)">
       <div class="modal-actions wide">
         <button type="submit" class="emerald-btn">✅ تأكيد البيع</button>
         <button type="button" class="secondary" onclick="closeSaleModal()">إلغاء</button>
@@ -482,6 +617,7 @@ nav svg{width:20px;height:20px}
   </div>
 </div>
 
+<div id="appLockOverlay" style="display:none;position:fixed;inset:0;background:#07101f;z-index:999;align-items:center;justify-content:center;padding:24px"><div class="panel" style="width:100%;max-width:360px;text-align:center"><h2>DEHAR GSM 🔒</h2><p class="hint">أدخل رمز الدخول لفتح التطبيق</p><input id="unlockPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="رمز الدخول"><button id="unlockAppBtn" class="wide" style="margin-top:10px">فتح التطبيق</button><p class="hint">إذا نسيت الرمز، ستحتاج لمسح بيانات المتصفح؛ احتفظ بنسخة احتياطية أولاً.</p></div></div>
 <div id="printArea"></div>
 
 <nav>
@@ -511,7 +647,7 @@ nav svg{width:20px;height:20px}
 
 <script>
 const KEY='dehar_preview_v1';
-const EMPTY_STATE={products:[],sales:[],repairs:[],expenses:[]};
+const EMPTY_STATE={products:[],sales:[],repairs:[],expenses:[],customers:[],inventoryMoves:[],suppliers:[],purchases:[],activity:[],cashEntries:[],cashOpenings:{},equipment:[],diagnostics:[],settings:{}};
 function loadState(){
  try{
   const raw=localStorage.getItem(KEY);
@@ -521,14 +657,36 @@ function loadState(){
    products:Array.isArray(parsed.products)?parsed.products:[],
    sales:Array.isArray(parsed.sales)?parsed.sales:[],
    repairs:Array.isArray(parsed.repairs)?parsed.repairs:[],
-   expenses:Array.isArray(parsed.expenses)?parsed.expenses:[]
+   expenses:Array.isArray(parsed.expenses)?parsed.expenses:[],
+   customers:Array.isArray(parsed.customers)?parsed.customers:[],
+   inventoryMoves:Array.isArray(parsed.inventoryMoves)?parsed.inventoryMoves:[],
+   suppliers:Array.isArray(parsed.suppliers)?parsed.suppliers:[],
+   purchases:Array.isArray(parsed.purchases)?parsed.purchases:[],
+   activity:Array.isArray(parsed.activity)?parsed.activity:[],cashEntries:Array.isArray(parsed.cashEntries)?parsed.cashEntries:[],cashOpenings:parsed.cashOpenings&&typeof parsed.cashOpenings==='object'?parsed.cashOpenings:{},equipment:Array.isArray(parsed.equipment)?parsed.equipment:[],diagnostics:Array.isArray(parsed.diagnostics)?parsed.diagnostics:[],settings:parsed.settings&&typeof parsed.settings==='object'?parsed.settings:{}
   };
  }catch(_){
-  return {products:[],sales:[],repairs:[],expenses:[]};
+  return {...EMPTY_STATE};
  }
 }
 let state=loadState();
 const $=s=>document.querySelector(s),fmt=n=>new Intl.NumberFormat('fr-DZ',{maximumFractionDigits:0}).format(+n||0)+' دج',today=()=>new Date().toISOString().slice(0,10);
+const AUTO_BACKUP_KEY='dehar_auto_backups_v1';
+function addActivity(type,detail){state.activity=state.activity||[];state.activity.push({id:Date.now()+Math.random(),type,detail,date:today(),time:new Date().toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'})});if(state.activity.length>250)state.activity=state.activity.slice(-250);}
+function recordCash(amount,type,detail){if(!amount)return;state.cashEntries=state.cashEntries||[];state.cashEntries.push({id:Date.now()+Math.random(),amount:+amount,type,detail,date:today(),time:new Date().toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'})});}
+function addStockMove(productId,name,delta,reason,detail=''){state.inventoryMoves=state.inventoryMoves||[];const p=state.products.find(x=>String(x.id)===String(productId));state.inventoryMoves.push({id:Date.now()+Math.random(),productId,name,delta,before:(+p?.qty||0)-delta,after:+p?.qty||0,reason,detail,date:today(),time:new Date().toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'})});if(state.inventoryMoves.length>1000)state.inventoryMoves=state.inventoryMoves.slice(-1000);addActivity('حركة مخزون',name+' · '+reason+' · '+(delta>0?'+':'')+delta);}
+function readAutoBackups(){try{return JSON.parse(localStorage.getItem(AUTO_BACKUP_KEY)||'[]')}catch(_){return []}}
+function makeAutoBackup(force=false){try{const arr=readAutoBackups(),day=today();if(!force&&arr.some(x=>x.date===day))return;const raw=localStorage.getItem(KEY);if(!raw&&!force)return;arr.push({id:Date.now(),date:day,createdAt:new Date().toISOString(),data:raw?JSON.parse(raw):state});while(arr.length>30)arr.shift();localStorage.setItem(AUTO_BACKUP_KEY,JSON.stringify(arr));}catch(e){console.warn('backup',e)}}
+function renderBackupPicker(){const el=$('#backupPicker');if(!el)return;const arr=readAutoBackups();el.innerHTML='<option value="">اختر نسخة للاستعادة</option>'+arr.slice().reverse().map(x=>`<option value="${x.id||x.date}">${x.date} · ${x.createdAt?new Date(x.createdAt).toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'}):'نسخة قديمة'}</option>`).join('');$('#backupInfo').textContent=arr.length?`توجد ${arr.length} نسخة محفوظة على هذا الجهاز.`:'لا توجد نسخ تلقائية بعد.';}
+function renderV10(){
+ const moves=(state.inventoryMoves||[]).slice(-15).reverse();$('#stockMovesList').innerHTML=moves.length?moves.map(m=>`<div class="item"><span><b>${m.name}</b><small>${m.reason} · ${m.detail||''} · ${m.date} ${m.time||''}</small><small>قبل ${m.before} ← بعد ${m.after}</small></span><b class="${m.delta>=0?'v10-positive':'v10-negative'}">${m.delta>0?'+':''}${m.delta}</b></div>`).join(''):'<div class="empty">سجل الحركات سيظهر هنا عند إضافة أو بيع أو استعمال أو تصحيح سلعة.</div>';
+ const suppliers=state.suppliers||[];$('#suppliersList').innerHTML=suppliers.length?'<h4>الموردون وأرصدتهم</h4>'+suppliers.map(v=>`<div class="item"><span><b>${v.name}</b><small>${v.phone||'بدون هاتف'} · آخر تعامل ${v.lastDate||'—'}</small></span><div style="text-align:left"><b>${fmt(v.balance||0)}</b>${(+v.balance||0)>0?`<br><button class="secondary v10-smallbtn" onclick="paySupplier('${String(v.id)}')">تسديد</button>`:''}</div></div>`).join(''):'<div class="empty">لم تسجل مورّدين بعد.</div>';
+ const purchases=(state.purchases||[]).slice(-8).reverse();$('#purchasesList').innerHTML=purchases.length?'<h4>آخر المشتريات</h4>'+purchases.map(x=>`<div class="item"><span><b>${x.productName}</b><small>${x.supplier} · ${x.qty} × ${fmt(x.unitCost)} · ${x.date}</small></span><b>${fmt(x.total)}</b></div>`).join(''):'';
+ const acts=(state.activity||[]).slice(-15).reverse();$('#activityList').innerHTML=acts.length?acts.map(a=>`<div class="item"><span><b>${a.type}</b><small>${a.detail}</small></span><small>${a.date} ${a.time||''}</small></div>`).join(''):'<div class="empty">سيظهر هنا سجل العمليات المهمة.</div>';
+ renderBackupPicker();renderSmartAlerts();if(typeof renderV11==='function')renderV11();
+}
+function renderSmartAlerts(){const out=[];for(const p of state.products){if(+p.qty<=+p.min)out.push(`📦 مخزون منخفض: ${p.name} (${p.qty} متبقي)`)}for(const c of (state.customers||[])){if(+c.balance>0)out.push(`💳 دين على ${c.name}: ${fmt(c.balance)}`)}for(const r of state.repairs){if(r.status!=='تم التسليم'&&r.status!=='Livré'){const age=Math.floor((Date.now()-new Date((r.date||today())+'T12:00:00').getTime())/86400000);if(age>=3)out.push(`🔧 إصلاح متأخر ${age} أيام: ${r.ticketNo||r.id} · ${r.device}`)}if(r.warrantyUntil&&r.warrantyUntil>=today()&&r.status==='تم التسليم')out.push(`🛡️ ضمان ساري حتى ${r.warrantyUntil}: ${r.ticketNo||r.id} · ${r.device}`)}$('#alertCount').textContent=out.length;$('#smartAlerts').innerHTML=out.length?out.slice(0,30).map(x=>`<div class="v10-alert">${x}</div>`).join(''):'<div class="empty">لا توجد تنبيهات حالياً.</div>';}
+function runAdvancedReport(){const from=$('#reportFrom').value||'0000-01-01',to=$('#reportTo').value||today();const sales=state.sales.filter(x=>x.date>=from&&x.date<=to),repairs=state.repairs.filter(x=>(x.deliveredAt||x.date)>=from&&(x.deliveredAt||x.date)<=to&&x.status==='تم التسليم'),expenses=state.expenses.filter(x=>x.date>=from&&x.date<=to);const salesProfit=sales.reduce((a,x)=>a+(+x.profit||0),0),repairProfit=repairs.reduce((a,x)=>a+((+x.price||0)-(+x.partsCost||0)),0),expense=expenses.reduce((a,x)=>a+(+x.amount||0),0),revenue=sales.reduce((a,x)=>a+(+x.total||0),0)+repairs.reduce((a,x)=>a+(+x.price||0),0);const top={};sales.forEach(x=>top[x.name]=(top[x.name]||0)+(+x.qty||0));const best=Object.entries(top).sort((a,b)=>b[1]-a[1])[0];const span=[];let cursor=new Date(from+'T12:00:00'),last=new Date(to+'T12:00:00');if(!isNaN(cursor)&&!isNaN(last)){for(let i=0;i<62&&cursor<=last;i++){span.push(cursor.toISOString().slice(0,10));cursor.setDate(cursor.getDate()+1);}}const series=span.map(d=>{const a=state.sales.filter(x=>x.date===d).reduce((v,x)=>v+(+x.profit||0),0),b=state.repairs.filter(x=>(x.deliveredAt||x.date)===d&&x.status==='تم التسليم').reduce((v,x)=>v+(+x.price||0)-(+x.partsCost||0),0),c=state.expenses.filter(x=>x.date===d).reduce((v,x)=>v+(+x.amount||0),0);return {d,p:a+b-c};});const max=Math.max(1,...series.map(x=>Math.abs(x.p)));$('#reportResults').innerHTML=`<div class="v10-grid"><div class="v10-stat"><small>مجموع المبيعات والإصلاحات</small><b>${fmt(revenue)}</b></div><div class="v10-stat"><small>ربح المبيعات</small><b>${fmt(salesProfit)}</b></div><div class="v10-stat"><small>ربح الإصلاحات</small><b>${fmt(repairProfit)}</b></div><div class="v10-stat"><small>المصاريف</small><b>${fmt(expense)}</b></div><div class="v10-stat" style="grid-column:1/-1"><small>صافي الربح للفترة</small><b class="${salesProfit+repairProfit-expense>=0?'v10-positive':'v10-negative'}">${fmt(salesProfit+repairProfit-expense)}</b></div></div><p class="hint">الفترة: ${from} إلى ${to} · ${sales.length} عملية بيع · ${repairs.length} إصلاح مسلّم · ${expenses.length} مصروف</p><p class="hint">الأكثر مبيعاً: ${best?best[0]+' ('+best[1]+' قطعة)':'لا توجد مبيعات'}</p><h4>تطور صافي الربح اليومي</h4>${series.length?series.map(x=>`<div class="item"><span>${x.d}</span><div style="flex:1"><b class="${x.p>=0?'v10-positive':'v10-negative'}">${fmt(x.p)}</b><div class="v10-bar"><i style="width:${Math.max(2,Math.abs(x.p)/max*100)}%"></i></div></div></div>`).join(''):'<div class="empty">اختر فترة صحيحة لا تتجاوز 62 يوماً لعرض الرسم.</div>'}`;}
+
 
 const ART={
  typec_iphone:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b2c47"/><stop offset="100%" stop-color="#0d1726"/></linearGradient><linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient></defs><rect width="160" height="110" fill="url(#g1)"/><path d="M25 85 C50 85, 55 30, 80 30 C105 30, 110 85, 135 85" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/><rect x="18" y="65" width="14" height="24" rx="3" fill="#ffffff"/><rect x="21" y="53" width="8" height="12" rx="2" fill="url(#met)"/><text x="25" y="47" fill="#60a5fa" font-size="8" font-weight="bold" text-anchor="middle">Type-C</text><rect x="128" y="65" width="14" height="24" rx="3" fill="#ffffff"/><rect x="132" y="52" width="6" height="13" rx="1" fill="url(#met)"/><path d="M133 55h4M133 58h4" stroke="#d97706" stroke-width="1.2"/><text x="135" y="47" fill="#34d399" font-size="8" font-weight="bold" text-anchor="middle">iPhone</text></svg>`,
@@ -553,33 +711,66 @@ const ART={
  card_holder:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" fill="#14233b"/><rect x="54" y="12" width="52" height="86" rx="9" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><rect x="62" y="52" width="36" height="38" rx="4" fill="#334155" stroke="#38bdf8" stroke-width="1.5"/><text x="80" y="74" fill="#bae6fd" font-size="8" text-anchor="middle">CARD SLOT</text></svg>`
 };
 
+
+function catalogSvg(kind,label){
+ const shapes={
+  memory:`<rect x="57" y="19" width="46" height="72" rx="5" fill="#ef4444" stroke="#fecaca" stroke-width="2"/><path d="M66 19v14m9-14v14m9-14v14m9-14v14" stroke="#f8fafc" stroke-width="3"/><text x="80" y="62" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">64 GB</text>`,
+  watch:`<path d="M66 10h28l5 24H61zM61 76h38l-5 24H66z" fill="#64748b"/><rect x="54" y="29" width="52" height="53" rx="13" fill="#111827" stroke="#38bdf8" stroke-width="3"/><circle cx="80" cy="55" r="16" fill="#0f172a" stroke="#93c5fd"/><path d="M80 43v13l9 5" stroke="#fff" stroke-width="2.5" fill="none"/>`,
+  speaker:`<rect x="57" y="14" width="46" height="82" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="3"/><circle cx="80" cy="43" r="13" fill="#0b1220" stroke="#94a3b8" stroke-width="2"/><circle cx="80" cy="43" r="5" fill="#38bdf8"/><circle cx="80" cy="77" r="10" fill="#0b1220" stroke="#94a3b8" stroke-width="2"/>`,
+  tripod:`<path d="M80 20v40M80 60L45 96M80 60l35 36M80 60v38" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/><rect x="60" y="12" width="40" height="15" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>`,
+  sim:`<path d="M60 15h28l16 16v64H56V19z" fill="#eab308" stroke="#fde68a" stroke-width="2"/><rect x="67" y="43" width="27" height="29" rx="3" fill="#f8fafc"/><path d="M72 48h17v19H72z" fill="#d1d5db"/>`,
+  tools:`<path d="M47 29l15-15 17 17-15 15zM80 55l27 27-12 12-27-27z" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/><path d="M44 79l35-35" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>`,
+  clean:`<rect x="59" y="26" width="42" height="67" rx="8" fill="#38bdf8" stroke="#bae6fd" stroke-width="2"/><rect x="69" y="14" width="22" height="14" rx="3" fill="#e2e8f0"/><path d="M80 47c-13 15-13 25 0 25s13-10 0-25z" fill="#e0f2fe"/>`,
+  adapter:`<rect x="48" y="31" width="64" height="48" rx="9" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/><rect x="67" y="21" width="7" height="13" rx="2" fill="#cbd5e1"/><rect x="87" y="21" width="7" height="13" rx="2" fill="#cbd5e1"/><rect x="67" y="48" width="26" height="13" rx="3" fill="#0f172a"/>`,
+  camera:`<rect x="47" y="24" width="66" height="62" rx="9" fill="#334155" stroke="#94a3b8" stroke-width="2"/><circle cx="80" cy="55" r="22" fill="#0f172a" stroke="#60a5fa" stroke-width="4"/><circle cx="80" cy="55" r="10" fill="#1d4ed8"/><circle cx="75" cy="50" r="4" fill="#bfdbfe"/>`,
+  flex:`<path d="M49 25h25v24h18v18H73v18H49z" fill="#d6a84b" stroke="#fef3c7" stroke-width="2"/><path d="M54 31h15v12H54m25 12h8v16h-8" stroke="#475569" stroke-width="2" fill="none"/>`,
+  wireless:`<rect x="49" y="28" width="62" height="57" rx="13" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><circle cx="80" cy="56" r="18" fill="none" stroke="#e2e8f0" stroke-width="3"/><path d="M72 55q8-12 16 0m-13 6q5-7 10 0" fill="none" stroke="#38bdf8" stroke-width="3"/>`,
+  stylus:`<path d="M57 82L98 20l11 8-41 62-14 5z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><path d="M98 20l8-7 11 8-8 7" fill="#64748b"/>`,
+  glass:`<rect x="55" y="9" width="50" height="92" rx="9" fill="#93c5fd" fill-opacity=".25" stroke="#7dd3fc" stroke-width="3"/><path d="M63 76L96 35" stroke="#fff" stroke-opacity=".7" stroke-width="4"/>`,
+  generic:`<rect x="51" y="16" width="58" height="80" rx="12" fill="#1e293b" stroke="#60a5fa" stroke-width="3"/><circle cx="80" cy="55" r="17" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>`
+ };
+ const safe=String(label||'').replace(/[<>&]/g,'');
+ return `<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgx" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1e3a5f"/><stop offset="1" stop-color="#0b1220"/></linearGradient></defs><rect width="160" height="110" fill="url(#bgx)"/>${shapes[kind]||shapes.generic}<rect x="4" y="88" width="152" height="19" rx="5" fill="#020617" fill-opacity=".82"/><text x="80" y="101" fill="#e2e8f0" font-size="8.5" font-weight="700" text-anchor="middle">${safe.slice(0,26)}</text></svg>`;
+}
+Object.assign(ART,{memory:catalogSvg('memory','MEMORY CARD'),watch:catalogSvg('watch','SMART WATCH'),speaker:catalogSvg('speaker','SPEAKER'),tripod:catalogSvg('tripod','TRIPOD'),sim:catalogSvg('sim','SIM / TRAY'),tools:catalogSvg('tools','REPAIR TOOLS'),clean:catalogSvg('clean','CLEANING KIT'),adapter:catalogSvg('adapter','ADAPTER'),camera:catalogSvg('camera','CAMERA PART'),flex:catalogSvg('flex','FLEX CABLE'),wireless:catalogSvg('wireless','WIRELESS CHARGER'),stylus:catalogSvg('stylus','STYLUS'),glass:catalogSvg('glass','SCREEN GLASS'),generic:catalogSvg('generic','ACCESSORY')});
+
 function artDataUri(key){return 'data:image/svg+xml;utf8,'+encodeURIComponent(ART[key]||ART.typec_iphone);}
 
+// كتالوج موسّع لمنتجات شائعة في محلات الهواتف بالجزائر؛ الصور التوضيحية مدمجة وتعمل دون إنترنت.
 const CATALOG=[
- {name:'كابل Type-C to iPhone (PD 20W)',cat:'كوابل وشواحن',sysCat:'Accessoire',art:'typec_iphone'},
- {name:'كابل Type-C to Type-C سريع',cat:'كوابل وشواحن',sysCat:'Accessoire',art:'typec_typec'},
- {name:'كابل USB to iPhone Lightning',cat:'كوابل وشواحن',sysCat:'Accessoire',art:'usb_cable'},
- {name:'كابل USB to Type-C سريع',cat:'كوابل وشواحن',sysCat:'Accessoire',art:'usb_cable'},
- {name:'كابل Micro-USB (V8)',cat:'كوابل وشواحن',sysCat:'Accessoire',art:'usb_cable'},
- {name:'رأس شاحن آيفون 20W / 25W PD',cat:'كوابل وشواحن',sysCat:'Accessoire',art:'charger_pd'},
- {name:'شاحن كامل سامسونج / شاومي 33W',cat:'كوابل وشواحن',sysCat:'Accessoire',art:'charger_pd'},
- {name:'شاحن سيارة سريع مزدوج',cat:'كوابل وشواحن',sysCat:'Accessoire',art:'car_charger'},
- {name:'لانس حماية كاميرا آيفون (Lens)',cat:'حماية الآيفون والهاتف',sysCat:'Accessoire',art:'lens_iphone'},
- {name:'لاصقة زجاج خلفية للآيفون (Back Glass)',cat:'حماية الآيفون والهاتف',sysCat:'Accessoire',art:'back_glass'},
- {name:'زجاج حماية أمامي (Anti-choc 9H)',cat:'حماية الآيفون والهاتف',sysCat:'Accessoire',art:'front_glass'},
- {name:'زجاج حماية الخصوصية (Spy / الفيمي)',cat:'حماية الآيفون والهاتف',sysCat:'Accessoire',art:'spy_glass'},
- {name:'فيلم حماية هيدروجيل (Hydrogel)',cat:'حماية الآيفون والهاتف',sysCat:'Accessoire',art:'front_glass'},
- {name:'كوفر آيفون شفاف MagSafe',cat:'كوفرات وإكسسوارات',sysCat:'Accessoire',art:'magsafe_case'},
- {name:'كوفر سيليكون ألوان (Silicone Case)',cat:'كوفرات وإكسسوارات',sysCat:'Accessoire',art:'silicone_case'},
- {name:'كوفر حماية ضد الصدمات (Armor)',cat:'كوفرات وإكسسوارات',sysCat:'Accessoire',art:'armor_case'},
- {name:'كوفر حامل بطاقات (Card Holder)',cat:'كوفرات وإكسسوارات',sysCat:'Accessoire',art:'card_holder'},
- {name:'حامل هاتف للسيارة مغناطيسي',cat:'كوفرات وإكسسوارات',sysCat:'Accessoire',art:'car_holder'},
- {name:'سماعات بلوتوث AirPods Pro / 3',cat:'صوتيات وطاقة',sysCat:'Accessoire',art:'airpods'},
- {name:'سماعات سلكية آيفون / Type-C',cat:'صوتيات وطاقة',sysCat:'Accessoire',art:'wired_ear'},
- {name:'باور بانك 10000mAh / 20000mAh',cat:'صوتيات وطاقة',sysCat:'Accessoire',art:'powerbank'},
- {name:'شاشة كاملة (Afficheur OLED/LCD)',cat:'قطع غيار',sysCat:'Écran',art:'screen_part'},
- {name:'بطارية داخلية (Batterie)',cat:'قطع غيار',sysCat:'Batterie',art:'battery_part'},
- {name:'كونيكتور شحن (Connecteur)',cat:'قطع غيار',sysCat:'Pièce détachée',art:'connector_part'}
+ {name:"كابل iPhone Lightning",cat:"كوابل وشواحن",sysCat:"Accessoire",art:"typec_iphone",modelMode:"optional"},
+ {name:"كابل Type-C إلى Lightning للآيفون",cat:"كوابل وشواحن",sysCat:"Accessoire",art:"typec_iphone",modelMode:"optional"},
+ {name:"كابل Type-C إلى Type-C",cat:"كوابل وشواحن",sysCat:"Accessoire",art:"typec_typec",modelMode:"optional"},
+ {name:"كابل USB إلى Type-C",cat:"كوابل وشواحن",sysCat:"Accessoire",art:"usb_cable",modelMode:"optional"},
+ {name:"كابل Micro USB",cat:"كوابل وشواحن",sysCat:"Accessoire",art:"usb_cable",modelMode:"optional"},
+ {name:"شاحن iPhone 20W",cat:"كوابل وشواحن",sysCat:"Accessoire",art:"charger_pd",modelMode:"optional"},
+ {name:"شاحن Samsung 25W",cat:"كوابل وشواحن",sysCat:"Accessoire",art:"charger_pd",modelMode:"optional"},
+ {name:"شاحن Xiaomi 33W",cat:"كوابل وشواحن",sysCat:"Accessoire",art:"charger_pd",modelMode:"optional"},
+ {name:"رأس شاحن USB عادي",cat:"كوابل وشواحن",sysCat:"Accessoire",art:"adapter",modelMode:"optional"},
+ {name:"زجاج حماية شاشة iPhone",cat:"حماية الآيفون",sysCat:"Accessoire",art:"glass",modelMode:"iphone"},
+ {name:"حماية كاميرا iPhone",cat:"حماية الآيفون",sysCat:"Accessoire",art:"lens_iphone",modelMode:"iphone"},
+ {name:"كوفر iPhone شفاف",cat:"كوفرات iPhone",sysCat:"Accessoire",art:"silicone_case",modelMode:"iphone"},
+ {name:"كوفر iPhone MagSafe",cat:"كوفرات iPhone",sysCat:"Accessoire",art:"magsafe_case",modelMode:"iphone"},
+ {name:"سماعة EarPods Lightning",cat:"سماعات وصوتيات",sysCat:"Accessoire",art:"wired_ear",modelMode:"optional"},
+ {name:"سماعة سلكية Jack 3.5mm",cat:"سماعات وصوتيات",sysCat:"Accessoire",art:"wired_ear",modelMode:"optional"},
+ {name:"سماعة رأس Bluetooth كبيرة",cat:"سماعات وصوتيات",sysCat:"Accessoire",art:"speaker",modelMode:"optional"},
+ {name:"Power Bank 10000mAh",cat:"طاقة وشحن",sysCat:"Accessoire",art:"powerbank",modelMode:"optional"},
+ {name:"بطارية iPhone",cat:"قطع غيار iPhone",sysCat:"Batterie",art:"battery_part",modelMode:"required"},
+ {name:"شاشة iPhone",cat:"شاشات",sysCat:"Écran",art:"screen_part",modelMode:"required"},
+ {name:"شاشة Samsung LCD",cat:"شاشات",sysCat:"Écran",art:"screen_part",modelMode:"required"},
+ {name:"شاشة Redmi / Xiaomi",cat:"شاشات",sysCat:"Écran",art:"screen_part",modelMode:"required"},
+ {name:"شاشة Oppo",cat:"شاشات",sysCat:"Écran",art:"screen_part",modelMode:"required"},
+ {name:"شاشة Tecno / Infinix",cat:"شاشات",sysCat:"Écran",art:"screen_part",modelMode:"required"},
+ {name:"حامل هاتف للسيارة",cat:"حوامل",sysCat:"Accessoire",art:"car_holder",modelMode:"optional"},
+ {name:"كابل AUX",cat:"صوتيات السيارة",sysCat:"Accessoire",art:"usb_cable",modelMode:"optional"},
+ {name:"كابل شحن 3 في 1",cat:"كوابل وشواحن",sysCat:"Accessoire",art:"usb_cable",modelMode:"optional"},
+ {name:"شاحن سيارة USB",cat:"حوامل وشواحن السيارة",sysCat:"Accessoire",art:"car_charger",modelMode:"optional"},
+ {name:"Tripod حامل ثلاثي للهاتف",cat:"حوامل",sysCat:"Accessoire",art:"tripod",modelMode:"optional"},
+ {name:"كوفر iPhone ضد الماء",cat:"كوفرات iPhone",sysCat:"Accessoire",art:"armor_case",modelMode:"iphone"},
+ {name:"سلسلة تعليق الهاتف",cat:"إكسسوارات متنوعة",sysCat:"Accessoire",art:"generic",modelMode:"optional"},
+ {name:"Power Bank Mini",cat:"طاقة وشحن",sysCat:"Accessoire",art:"powerbank",modelMode:"optional"},
+ {name:"حامل هاتف للدراجة النارية",cat:"حوامل",sysCat:"Accessoire",art:"car_holder",modelMode:"optional"},
+ {name:"مكبر صوت Bluetooth",cat:"سماعات وصوتيات",sysCat:"Accessoire",art:"speaker",modelMode:"optional"},
 ];
 
 let activeCat='all',selectedCatalogItem=null,modalCustomPhoto='',selectedSaleProd=null;
@@ -591,26 +782,46 @@ function goPage(id){
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
 
+function renderCatalogTabs(){
+ const cats=['all',...new Set(CATALOG.map(x=>x.cat))];
+ $('#catTabs').innerHTML=cats.map(cat=>`<button type="button" class="cat-tab ${activeCat===cat?'active':''}" data-cat="${cat}">${cat==='all'?'الكل':cat}</button>`).join('');
+ $('#catTabs').querySelectorAll('.cat-tab').forEach(btn=>btn.onclick=()=>{activeCat=btn.dataset.cat;renderCatalogTabs();renderCatalog();});
+}
+function catalogSearchBlob(item){
+ const n=(item.name+' '+item.cat+' '+item.sysCat+' '+(item.aliases||'')).toLowerCase();
+ const terms=[];
+ const rules=[
+  [/كابل|شاحن|chargeur|cable/i,'cable câble chargeur charge charging usb type-c lightning pd'],
+  [/كوفر|case|coque/i,'case coque cover silicone magsafe armor'],
+  [/شاشة|afficheur|screen/i,'screen écran ecran lcd oled afficheur display'],
+  [/بطارية|batterie/i,'battery batterie accu'],
+  [/زجاج|لاصقة|glass|hydrogel/i,'glass vitre verre protection protège protection écran'],
+  [/سماعة|صوتيات|airpods|speaker/i,'earphone écouteur ecouteur casque headset haut-parleur speaker'],
+  [/كونيكتور|فلاتة|كاميرا|جرس|سماعة داخلية/i,'connecteur connector nappe flex sub board caméra camera écouteur buzzer'],
+  [/ذاكرة|microsd|flash/i,'memory carte mémoire carte memoire sd usb flash stockage'],
+  [/ساعة|سوار|watch/i,'watch smartwatch montre bracelet band'],
+  [/حامل|tripod|selfie/i,'support holder trépied trepied selfie'],
+  [/مفكات|ملقط|شفرة|فرشاة|أدوات/i,'outil outils tool repair réparation reparation'],
+  [/باور بانك|power bank/i,'powerbank batterie externe portable charger']
+ ];
+ rules.forEach(([re,words])=>{if(re.test(n))terms.push(words)});
+ if(/قطع غيار آيفون|iphone/i.test(n))terms.push('iphone 6 7 8 x xs xr 11 12 13 14 15 16 pro pro max mini');
+ if(/قطع غيار أندرويد|samsung|redmi|oppo|tecno|infinix/i.test(n))terms.push('samsung galaxy a03 a04 a05 a06 a12 a13 a14 a15 a16 a24 a25 a32 a33 a34 a35 a52 a53 a54 a55 s20 s21 s22 s23 s24 redmi note 8 9 10 11 12 13 14 poco oppo a16 a17 a18 a38 a54 realme c tecno spark infinix hot');
+ return n+' '+terms.join(' ');
+}
 function renderCatalog(){
  const q=($('#catSearch')?.value||'').trim().toLowerCase();
- const items=CATALOG.filter(item=>(activeCat==='all'||item.cat===activeCat)&&(!q||item.name.toLowerCase().includes(q)||item.cat.toLowerCase().includes(q)));
- $('#catalogGrid').innerHTML=items.map(item=>`
-  <div class="cat-card" onclick="openCatModal('${item.name.replace(/'/g,"\\'")}')">
-   <div class="cat-photo">${ART[item.art]}</div>
+ const items=CATALOG.filter(item=>(activeCat==='all'||item.cat===activeCat)&&(!q||catalogSearchBlob(item).includes(q)));
+ $('#catalogCount').textContent=`${items.length} من ${CATALOG.length} منتج`;
+ $('#catalogGrid').innerHTML=items.map((item,i)=>{
+  const safeName=encodeURIComponent(item.name);
+  return `<div class="cat-card" onclick="openCatModal(decodeURIComponent('${safeName}'))">
+   <div class="cat-photo">${ART[item.art]||ART.generic}</div>
    <b>${item.name}</b>
    <span>${item.cat}</span>
-  </div>
- `).join('');
+  </div>`;
+ }).join('')||'<div class="empty wide">لا توجد منتجات مطابقة. يمكنك إضافتها من خانة إضافة منتج حر.</div>';
 }
-
-document.querySelectorAll('.cat-tab').forEach(btn=>{
- btn.onclick=()=>{
-  document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  activeCat=btn.dataset.cat;
-  renderCatalog();
- };
-});
 $('#catSearch').addEventListener('input',renderCatalog);
 
 window.openCatModal=name=>{
@@ -620,7 +831,12 @@ window.openCatModal=name=>{
  $('#mPhoto').innerHTML=ART[selectedCatalogItem.art];
  $('#mTitle').textContent=selectedCatalogItem.name;
  $('#mCat').textContent=selectedCatalogItem.cat;
- $('#mModel').value='';$('#mQty').value='5';$('#mMin').value='2';$('#mBuy').value='';$('#mSell').value='';
+ $('#mModel').value='';
+ const modelMode=selectedCatalogItem.modelMode||'optional';
+ $('#mModel').required=(modelMode==='required'||modelMode==='iphone');
+ $('#mModel').placeholder=modelMode==='iphone'?'موديل iPhone فقط (مثال: iPhone 13 Pro Max)':modelMode==='required'?'الموديل ضروري (مثال: iPhone 12 / Samsung A15)':'الموديل أو الماركة (اختياري)';
+ $('#mModel').setAttribute('aria-label',$('#mModel').placeholder);
+ $('#mQty').value='5';$('#mMin').value='2';$('#mBuy').value='';$('#mSell').value='';
  $('#catModal').classList.add('open');
  setTimeout(()=>$('#mBuy').focus(),120);
 };
@@ -637,13 +853,15 @@ $('#mRealPhoto').onchange=async e=>{
 $('#catAddForm').onsubmit=e=>{
  e.preventDefault();if(!selectedCatalogItem)return;
  const mod=$('#mModel').value.trim();
+ const mode=selectedCatalogItem.modelMode||'optional';
+ if((mode==='required'||mode==='iphone')&&!mod){msg('⚠️ أدخل الموديل أولاً');$('#mModel').focus();return;}
+ if(mode==='iphone'&&!/iphone/i.test(mod)){msg('⚠️ هذا المنتج مخصص لموديلات iPhone فقط');$('#mModel').focus();return;}
  const fullName=mod?`${selectedCatalogItem.name} (${mod})`:selectedCatalogItem.name;
- state.products.push({
-  id:Date.now(),name:fullName,category:selectedCatalogItem.sysCat,model:mod,
-  qty:+$('#mQty').value||0,min:+$('#mMin').value||1,buy:+$('#mBuy').value||0,sell:+$('#mSell').value||0,
-  image:modalCustomPhoto || artDataUri(selectedCatalogItem.art)
- });
- closeCatModal();save();msg('✅ تمت إضافة المنتج للمخزون');
+ const qty=Math.max(0,+$('#mQty').value||0),buy=+$('#mBuy').value||0,sell=+$('#mSell').value||0;
+ const existing=state.products.find(p=>p.name.toLowerCase()===fullName.toLowerCase()&&String(p.category||'')===String(selectedCatalogItem.sysCat||''));
+ if(existing){const before=+existing.qty||0;existing.qty=before+qty;existing.buy=buy;existing.sell=sell;existing.min=+$('#mMin').value||existing.min||1;if(modalCustomPhoto)existing.image=modalCustomPhoto;if(qty)addStockMove(existing.id,existing.name,qty,'زيادة مخزون','إضافة كمية من الكتالوج');}
+ else{const np={id:Date.now(),name:fullName,category:selectedCatalogItem.sysCat,model:mod,barcode:'',qty,min:+$('#mMin').value||1,buy,sell,image:modalCustomPhoto || artDataUri(selectedCatalogItem.art)};state.products.push(np);if(qty)addStockMove(np.id,np.name,qty,'رصيد افتتاحي','إضافة من الكتالوج');}
+ closeCatModal();save();msg(existing?'✅ تمت زيادة كمية المنتج الموجود':'✅ تمت إضافة المنتج للمخزون');
 };
 
 // Visual POS Sale Modal
@@ -655,7 +873,7 @@ window.openSaleModal=id=>{
  $('#sTitle').textContent=selectedSaleProd.name;
  $('#sStock').textContent=`المتوفر في المحل: ${selectedSaleProd.qty} قطعة`;
  $('#sQty').value=1;$('#sQty').max=selectedSaleProd.qty;
- $('#sPrice').value=selectedSaleProd.sell;
+ $('#sPrice').value=selectedSaleProd.sell;$('#sCustomer').value='';$('#sPaid').value='';
  $('#saleModal').classList.add('open');
 };
 window.closeSaleModal=()=>{$('#saleModal').classList.remove('open');selectedSaleProd=null;};
@@ -664,13 +882,13 @@ $('#quickSaleForm').onsubmit=e=>{
  e.preventDefault();if(!selectedSaleProd)return;
  const q=+$('#sQty').value||1,price=+$('#sPrice').value||selectedSaleProd.sell;
  if(q<1||selectedSaleProd.qty<q)return msg('⚠️ الكمية غير متوفرة');
+ const total=q*price,paidRaw=$('#sPaid').value,paid=paidRaw===''?total:+paidRaw,customer=$('#sCustomer').value.trim();if(!Number.isFinite(paid)||paid<0||paid>total)return msg('⚠️ مبلغ الدفع غير صحيح');if(paid<total&&!customer)return msg('⚠️ اكتب اسم الزبون لتسجيل الباقي ككريدي');
+ const saleId=Date.now();
  selectedSaleProd.qty-=q;
- state.sales.push({
-  id:Date.now(),name:selectedSaleProd.name,qty:q,price,
-  cost:+selectedSaleProd.buy||0,profit:q*(price-(+selectedSaleProd.buy||0)),
-  total:q*price,date:today()
- });
- closeSaleModal();save();msg('💰 تم تسجيل البيع بنجاح');
+ if(paid)recordCash(paid,'مبيعات',selectedSaleProd.name+' · '+saleId);state.sales.push({id:saleId,name:selectedSaleProd.name,productId:selectedSaleProd.id,qty:q,price,cost:+selectedSaleProd.buy||0,profit:q*(price-(+selectedSaleProd.buy||0)),total,date:today(),paid,customer,credit:total-paid});
+ addStockMove(selectedSaleProd.id,selectedSaleProd.name,-q,'بيع','بيع رقم '+saleId);
+ if(total>paid){state.customers=state.customers||[];state.customers.push({id:saleId+1,name:customer,phone:'',description:'بيع: '+selectedSaleProd.name,amount:total-paid,balance:total-paid,date:today(),payments:[],sourceType:'sale',sourceId:saleId});}
+ closeSaleModal();save();msg(total>paid?'💳 تم البيع وتسجيل الباقي ككريدي':'💰 تم تسجيل البيع بنجاح');
 };
 
 window.pickIssue=txt=>{$('#issueText').value=txt;};
@@ -709,7 +927,7 @@ function sendReadyWhatsApp(r){
 }
 window.setRepairStatus=(id,newStatus)=>{
  let r=state.repairs.find(x=>x.id===id);if(!r)return;
- r.status=newStatus;save();msg(`تم التحديث: ${newStatus}`);
+ r.status=newStatus;if(newStatus==='تم التسليم'){r.deliveredAt=today();r.warrantyUntil=(+r.warrantyDays||0)>0?new Date(Date.now()+(+r.warrantyDays)*86400000).toISOString().slice(0,10):'';}addActivity('تغيير حالة إصلاح','تذكرة '+(r.ticketNo||r.id)+' ← '+newStatus);save();msg(`تم التحديث: ${newStatus}`);
  if(newStatus==='جاهز'){
   sendReadyWhatsApp(r);
  }
@@ -720,10 +938,15 @@ function msg(t){let e=$('#toast');e.textContent=t;e.classList.add('show');setTim
 function list(el,arr,fn,empty='لا توجد بيانات بعد.'){ $(el).innerHTML=arr.length?arr.slice().reverse().map(fn).join(''):`<div class="empty">${empty}</div>`}
 
 function render(){
+ refreshRepairParts();
  let day=today(),sales=state.sales.filter(x=>x.date===day).reduce((a,x)=>a+x.total,0),ri=state.repairs.filter(x=>x.date===day).reduce((a,x)=>a+x.paid,0),ex=state.expenses.filter(x=>x.date===day).reduce((a,x)=>a+x.amount,0);
  let sp=state.sales.filter(x=>x.date===day).reduce((a,x)=>a+(Number.isFinite(+x.profit)?+x.profit:0),0);
- let rp=state.repairs.filter(x=>x.status==='تم التسليم' && (+x.paid||0)>=(+x.price||0)).reduce((a,x)=>a+((+x.price||0)-(+x.partsCost||0)),0);
+ let rp=state.repairs.filter(x=>x.status==='تم التسليم' && (x.deliveredAt||x.date)===day).reduce((a,x)=>a+((+x.price||0)-(+x.partsCost||0)),0);
  $('#sales').textContent=fmt(sales);$('#repIncome').textContent=fmt(ri);$('#expenses').textContent=fmt(ex);$('#salesProfit').textContent=fmt(sp);$('#repairProfit').textContent=fmt(rp);$('#net').textContent=fmt(sp+rp-ex);
+ // Daily net profit for the rolling seven-day window. Repair profit is booked on delivery.
+ const days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10));}
+ const daily=days.map(dayKey=>{const saleP=state.sales.filter(x=>x.date===dayKey).reduce((a,x)=>a+(+x.profit||0),0);const repairP=state.repairs.filter(x=>(x.deliveredAt||((x.status==='تم التسليم')?x.date:''))===dayKey).reduce((a,x)=>a+((+x.price||0)-(+x.partsCost||0)),0);const expense=state.expenses.filter(x=>x.date===dayKey).reduce((a,x)=>a+(+x.amount||0),0);return {day:dayKey,profit:saleP+repairP-expense};});
+ $('#weeklyProfitList').innerHTML=daily.map(x=>`<div class="item"><span>${new Date(x.day+'T12:00:00').toLocaleDateString('ar-DZ',{weekday:'short',day:'numeric',month:'short'})}</span><b style="color:${x.profit>=0?'#34d399':'#fb7185'}">${fmt(x.profit)}</b></div>`).join('');$('#weeklyProfitTotal').textContent=fmt(daily.reduce((a,x)=>a+x.profit,0));
  $('#prodCount').textContent=state.products.length;
  $('#repCount').textContent=state.repairs.filter(x=>x.status!=='تم التسليم' && x.status!=='Livré').length;
  let low=state.products.filter(x=>x.qty<=x.min);$('#lowCount').textContent=low.length;$('#stockValue').textContent=fmt(state.products.reduce((a,x)=>a+x.qty*x.buy,0));
@@ -731,7 +954,7 @@ function render(){
  
  const sf=($('#stockFilter')?.value||'').trim().toLowerCase();
  const filteredProds=state.products.filter(x=>!sf||x.name.toLowerCase().includes(sf)||(x.model||'').toLowerCase().includes(sf));
- list('#productsList',filteredProds,x=>`<div class="item"><div class="item-main">${x.image?`<img class="product-thumb" src="${x.image}" alt="">`:`<div class="product-thumb" style="color:#5e708d;font-size:10px">لا صورة</div>`}<span><b>${x.name}</b><small>شراء ${fmt(x.buy)} · بيع ${fmt(x.sell)}</small></span></div><div style="text-align:left"><span class="pill">${x.qty} قطعة</span><br><button class="secondary" onclick="printProductLabel(${x.id})" style="margin-top:5px;padding:5px 9px;font-size:10.5px">ملصق</button></div></div>`);
+ list('#productsList',filteredProds,x=>`<div class="item"><div class="item-main">${x.image?`<img class="product-thumb" src="${x.image}" alt="">`:`<div class="product-thumb" style="color:#5e708d;font-size:10px">لا صورة</div>`}<span><b>${x.name}</b><small>شراء ${fmt(x.buy)} · بيع ${fmt(x.sell)}</small></span></div><div style="text-align:left"><span class="pill">${x.qty} قطعة</span><br><button class="secondary" onclick="editProduct(${x.id})" style="margin-top:5px;padding:5px 9px;font-size:10.5px">✏️ تعديل</button><button class="secondary" onclick="printProductLabel(${x.id})" style="margin-top:5px;padding:5px 9px;font-size:10.5px">ملصق</button></div></div>`);
 
  // Render Visual POS Grid
  const pq=($('#posSearch')?.value||'').trim().toLowerCase();
@@ -749,10 +972,10 @@ function render(){
  `).join('');
  $('#posEmpty').style.display=posItems.length?'none':'block';
 
- list('#salesList',state.sales,x=>`<div class="item"><span><b>${x.name}</b><small>${x.qty} × ${fmt(x.price)} · ${x.date}</small></span><b style="color:#34d399">${fmt(x.total)}</b></div>`);
+ list('#salesList',state.sales,x=>`<div class="item"><span><b>${x.name}</b><small>${x.qty} × ${fmt(x.price)} · ${x.date}</small></span><div><b style="color:#34d399">${fmt(x.total)}</b><br><button class="secondary" onclick="printSale(${x.id})" style="padding:5px 8px;font-size:10px">🧾 وصل</button></div></div>`);
  
  const rq=($('#repairLookup')?.value||'').trim().toLowerCase();
- const repHits=state.repairs.filter(r=>!rq||String(r.id).includes(rq)||(r.customer||'').toLowerCase().includes(rq)||(r.device||'').toLowerCase().includes(rq));
+ const repHits=state.repairs.filter(r=>!rq||String(r.id).includes(rq)||(r.customer||'').toLowerCase().includes(rq)||(r.device||'').toLowerCase().includes(rq)||(r.ticketNo||'').toLowerCase().includes(rq));
  list('#repairsList',repHits,x=>{
   const st=x.status||'قيد الإصلاح';
   const c1=st==='قيد الإصلاح'?'active-prog':'';
@@ -762,7 +985,7 @@ function render(){
   return `<div class="item" style="align-items:flex-start">
    <div style="flex:1;min-width:0">
     <b style="font-size:13.5px">${x.device}</b>
-    <small>${x.customer||'زبون'} · ${x.issue||'إصلاح عام'}</small>
+    <small>${x.customer||'زبون'} · ${x.issue||'إصلاح عام'} · ${x.ticketNo||x.id}</small>${x.condition||x.accessories?`<small>حالة الاستلام: ${x.condition||'—'} · الملحقات: ${x.accessories||'—'}</small>`:''}<small>ضمان: ${x.warrantyDays||0} يوم ${x.warrantyUntil?'· حتى '+x.warrantyUntil:''}</small>
     <small>الإجمالي <b style="color:#fff">${fmt(x.price)}</b> · المدفوع <b style="color:#34d399">${fmt(x.paid)}</b> ${rem>0?`· الباقي <b style="color:#fbbf24">${fmt(rem)}</b>`:''}</small>
     <div class="status-bar">
      <button type="button" class="st-btn ${c1}" onclick="setRepairStatus(${x.id},'قيد الإصلاح')">⏳ قيد الإصلاح</button>
@@ -772,6 +995,8 @@ function render(){
    </div>
    <div style="display:flex;flex-direction:column;gap:6px">
     <button class="secondary" style="padding:7px 10px;font-size:11px" onclick="printRepair(${x.id})">🖨️ وصل</button>
+    <button class="secondary" style="padding:7px 10px;font-size:11px" onclick="printRepairLabel(${x.id})">🏷️ لابل خلف الهاتف</button>
+    ${rem>0?`<div class="quick-pay"><button onclick="quickPayRepair(${x.id},500)">+500</button><button onclick="quickPayRepair(${x.id},1000)">+1000</button><button onclick="quickPayRepair(${x.id},2000)">+2000</button><button onclick="quickPayRepair(${x.id},5000)">+5000</button><button onclick="quickPayRepair(${x.id},'full')">تسديد كامل ${fmt(rem)}</button></div>`:'<small style="color:#34d399">✅ مدفوع بالكامل</small>'}
     <button class="secondary" style="padding:7px 10px;font-size:11px" onclick="repairActions(${x.id})">💳 دفع/إعداد</button>
     <button class="secondary" style="padding:7px 10px;font-size:11px;color:#34d399;border-color:rgba(16,185,129,0.35)" onclick="sendReadyWhatsApp(state.repairs.find(item=>item.id===${x.id}))">📲 واتساب جاهز</button>
    </div>
@@ -779,6 +1004,8 @@ function render(){
  });
 
  list('#expenseList',state.expenses,x=>`<div class="item"><span><b>${x.label}</b><small>${x.date}</small></span><b style="color:#fb7185">${fmt(x.amount)}</b></div>`);
+ const openCredits=(state.customers||[]).filter(c=>(+c.balance||0)>0);const grouped={};openCredits.forEach(c=>{const k=(c.phone||c.name||'').trim().toLowerCase();(grouped[k]||(grouped[k]=[])).push(c)});$('#creditsList').innerHTML=Object.values(grouped).length?Object.values(grouped).map(items=>{const c=items[0],bal=items.reduce((a,x)=>a+(+x.balance||0),0);return `<div class="item"><span><b>${c.name}</b><small>${c.phone||'بدون رقم'} · ${items.length} عملية مفتوحة</small><small>${items.map(x=>x.description||'كريدي').join('، ')}</small></span><div style="text-align:left"><b style="color:#fbbf24">${fmt(bal)}</b><br>${items.map(x=>`<button class="secondary" onclick="payCredit(${x.id})" style="padding:5px 7px;font-size:9px;margin-top:4px">تسديد ${fmt(x.balance)}</button>`).join('')}</div></div>`}).join(''):'<div class="empty">لا توجد ديون على الزبائن حالياً.</div>';
+ renderV10();
 }
 
 $('#date').textContent=new Date().toLocaleDateString('fr-DZ');
@@ -786,16 +1013,49 @@ $('#stockFilter').addEventListener('input',render);
 $('#posSearch').addEventListener('input',render);
 $('#repairLookup').addEventListener('input',render);
 
+
+// V11 workflows: quick repair payments, cash ledger, goals, equipment and diagnostic notebook.
+let repairDevicePhotoData='';
+$('#repairDevicePhoto').addEventListener('change',async e=>{const f=e.target.files[0];if(!f){repairDevicePhotoData='';return;}try{repairDevicePhotoData=await compressImage(f);msg('تم حفظ صورة الاستلام مع التذكرة');}catch(_){msg('تعذر قراءة الصورة');}});
+function repairTotalFromForm(){const part=state.products.find(p=>String(p.id)===$('#repairStockPart').value);const q=Math.max(1,+$('#repairStockPartQty').value||1);const ps=+$('#repairPartSellPrice').value||0,lab=+$('#repairLaborPrice').value||0;return part?ps*q+lab:(+($('#repairForm [name="price"]')?.value)||lab);}
+window.setRepairInitialPayment=mode=>{const total=repairTotalFromForm(),v=mode==='full'?total:Math.min(total,+mode||0);$('#repairPaid').value=v;$('#repairPaidPreview').textContent='المدفوع: '+fmt(v)+' · المتبقي: '+fmt(Math.max(0,total-v));};
+['repairStockPart','repairStockPartQty','repairPartSellPrice','repairLaborPrice'].forEach(id=>{const el=$('#'+id);el?.addEventListener('input',()=>setRepairInitialPayment($('#repairPaid').value||0));el?.addEventListener('change',()=>setRepairInitialPayment($('#repairPaid').value||0));});
+$('#repairForm [name="price"]').addEventListener('input',()=>setRepairInitialPayment($('#repairPaid').value||0));
+window.quickPayRepair=(id,mode)=>{const r=state.repairs.find(x=>x.id===id);if(!r)return;const remain=Math.max(0,(+r.price||0)-(+r.paid||0));if(!remain)return msg('هذا الإصلاح مدفوع بالكامل');const amount=mode==='full'?remain:Math.min(remain,+mode||0);if(amount<=0)return;r.paid=(+r.paid||0)+amount;r.payments=r.payments||[];r.payments.push({amount,date:today(),time:new Date().toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'})});recordCash(amount,'دفعة إصلاح',r.ticketNo||r.device);addActivity('دفعة إصلاح',(r.ticketNo||r.id)+' · '+fmt(amount));save();msg('✅ تسديد '+fmt(amount)+' · المتبقي '+fmt(Math.max(0,(+r.price||0)-r.paid)));};
+function renderV11(){
+ const day=today(),entries=(state.cashEntries||[]).filter(x=>x.date===day),opening=+(state.cashOpenings||{})[day]||0,net=entries.reduce((a,x)=>a+(+x.amount||0),0),cash=opening+net;
+ $('#cashOpeningInput').value=opening||'';
+ $('#cashSummary').innerHTML=`<div class="v11-grid"><div class="v11-card"><small>رصيد بداية اليوم</small><b>${fmt(opening)}</b></div><div class="v11-card"><small>حركة اليوم</small><b>${fmt(net)}</b></div><div class="v11-card" style="grid-column:1/-1"><small>الرصيد المتوقع بالصندوق</small><b>${fmt(cash)}</b></div></div>`;
+ $('#cashMovesList').innerHTML=entries.slice().reverse().map(x=>`<div class="item"><span><b>${x.detail||x.type}</b><small>${x.type} · ${x.time||''}</small></span><b class="${x.amount>=0?'v10-positive':'v10-negative'}">${x.amount>0?'+':''}${fmt(x.amount)}</b></div>`).join('')||'<div class="empty">لا توجد حركات نقدية مسجلة اليوم.</div>';
+ const goal=state.settings||{},dGoal=+goal.dailyGoal||0,wGoal=+goal.weeklyGoal||0;
+ $('#dailyGoalInput').value=dGoal||'';$('#weeklyGoalInput').value=wGoal||'';
+ const dailyProfit=state.sales.filter(x=>x.date===day).reduce((a,x)=>a+(+x.profit||0),0)+state.repairs.filter(x=>(x.deliveredAt||x.date)===day&&x.status==='تم التسليم').reduce((a,x)=>a+(+x.price||0)-(+x.partsCost||0),0)-state.expenses.filter(x=>x.date===day).reduce((a,x)=>a+(+x.amount||0),0);
+ const start=new Date();start.setDate(start.getDate()-6);const weekStart=start.toISOString().slice(0,10);const weeklyProfit=state.sales.filter(x=>x.date>=weekStart&&x.date<=day).reduce((a,x)=>a+(+x.profit||0),0)+state.repairs.filter(x=>(x.deliveredAt||x.date)>=weekStart&&(x.deliveredAt||x.date)<=day&&x.status==='تم التسليم').reduce((a,x)=>a+(+x.price||0)-(+x.partsCost||0),0)-state.expenses.filter(x=>x.date>=weekStart&&x.date<=day).reduce((a,x)=>a+(+x.amount||0),0);
+ const prog=(v,g)=>g?Math.min(100,Math.max(0,v/g*100)):0;
+ $('#goalProgress').innerHTML=`<div class="item"><span>هدف اليوم · ${fmt(dGoal)}</span><b>${fmt(dailyProfit)} (${prog(dailyProfit,dGoal).toFixed(0)}%)</b></div><div class="v10-bar"><i style="width:${prog(dailyProfit,dGoal)}%"></i></div><div class="item"><span>هدف 7 أيام · ${fmt(wGoal)}</span><b>${fmt(weeklyProfit)} (${prog(weeklyProfit,wGoal).toFixed(0)}%)</b></div><div class="v10-bar"><i style="width:${prog(weeklyProfit,wGoal)}%"></i></div>`;
+ $('#equipmentList').innerHTML=(state.equipment||[]).slice().reverse().map(x=>`<div class="item"><span><b>${x.name}</b><small>${x.date||'—'} · ${x.notes||'بدون ملاحظات'}</small></span><b>${fmt(x.cost||0)}</b></div>`).join('')||'<div class="empty">لم تسجل معدات بعد.</div>';
+ $('#diagnosticsList').innerHTML=(state.diagnostics||[]).slice().reverse().slice(0,30).map(x=>`<div class="item"><span><b>${x.model} · ${x.fault}</b><small>${x.solution}${x.parts?' · '+x.parts:''}</small></span><small>${x.date}</small></div>`).join('')||'<div class="empty">أضف أول عطل وحل نجح معك ليصبح مرجعاً للمحل.</div>';
+}
+$('#cashOpeningSave').onclick=()=>{const v=+$('#cashOpeningInput').value;if(v<0)return msg('رصيد غير صحيح');state.cashOpenings=state.cashOpenings||{};state.cashOpenings[today()]=v;addActivity('رصيد بداية الصندوق',fmt(v));save();msg('تم حفظ رصيد بداية اليوم');};
+function cashManual(sign){const amount=+$('#cashMoveAmount').value,label=$('#cashMoveLabel').value.trim();if(amount<=0||!label)return msg('أدخل السبب والمبلغ');recordCash(sign*amount,sign>0?'إدخال نقدي':'إخراج نقدي',label);addActivity('حركة صندوق',label+' · '+fmt(sign*amount));$('#cashMoveAmount').value='';$('#cashMoveLabel').value='';save();}
+$('#cashAddIn').onclick=()=>cashManual(1);$('#cashAddOut').onclick=()=>cashManual(-1);
+$('#cashCloseDay').onclick=()=>{renderV11();const el=$('#cashSummary').innerHTML;$('#printArea').style.display='block';$('#printArea').innerHTML=`<div class="print-ticket"><h2 style="text-align:center">DEHAR GSM</h2><h3>إغلاق صندوق ${today()}</h3>${el}<p>هذا ملخص الحركات النقدية المسجلة في التطبيق.</p><button onclick="window.print()">طباعة الملخص</button></div>`;window.print();};
+$('#saveGoals').onclick=()=>{state.settings=state.settings||{};state.settings.dailyGoal=+$('#dailyGoalInput').value||0;state.settings.weeklyGoal=+$('#weeklyGoalInput').value||0;save();msg('تم حفظ أهداف المحل');};
+$('#equipmentForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));state.equipment=state.equipment||[];state.equipment.push({id:Date.now(),...d,cost:+d.cost||0,date:d.date||today()});addActivity('إضافة معدة',d.name);e.target.reset();save();msg('تمت إضافة المعدة');};
+$('#diagnosticForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));state.diagnostics=state.diagnostics||[];state.diagnostics.push({id:Date.now(),...d,date:today()});addActivity('حفظ حل عطل',d.model+' · '+d.fault);e.target.reset();save();msg('تم حفظ العطل والحل');};
+$('#setAppPin').onclick=()=>{const pin=$('#appPinInput').value.trim();if(!/^\\d{4,8}$/.test(pin))return msg('الرمز يجب أن يكون من 4 إلى 8 أرقام');localStorage.setItem('dehar_app_pin_v1',pin);$('#appPinInput').value='';msg('تم تعيين رمز القفل المحلي');};
+$('#lockAppNow').onclick=()=>{if(!localStorage.getItem('dehar_app_pin_v1'))return msg('عيّن رمزاً أولاً');$('#appLockOverlay').style.display='flex';};
+$('#unlockAppBtn').onclick=()=>{if($('#unlockPinInput').value===localStorage.getItem('dehar_app_pin_v1')){$('#appLockOverlay').style.display='none';$('#unlockPinInput').value='';}else msg('رمز غير صحيح');};
+$('#barcodeScan').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const code=$('#barcodeScan').value.trim();const p=state.products.find(x=>String(x.barcode||'').toLowerCase()===code.toLowerCase()||String(x.id)===code);if(p){$('#barcodeScan').value='';openSaleModal(p.id);}else msg('لم يتم العثور على هذا الباركود');}});
+$('#equipmentForm');
+
 window.repairActions=id=>{
  let r=state.repairs.find(x=>x.id===id);if(!r)return;
- let action=prompt('اختر العملية:\n1 تسجيل دفعة جديدة\n2 تعديل السعر الإجمالي\n3 إرسال رسالة WhatsApp للزبون');
+ let action=prompt('اختر العملية:\n1 تعديل السعر الإجمالي\n2 إرسال رسالة WhatsApp للزبون');
  if(action==='1'){
-  let v=prompt('كم دفع الزبون الآن؟ (دج):',String(Math.max(0,(+r.price||0)-(+r.paid||0))));
-  if(v!==null&&v.trim()!==''&&Number.isFinite(+v)&&+v>0){r.paid=(+r.paid||0)+(+v);save();msg('💰 تم تسجيل الدفعة')}
- }else if(action==='2'){
   let v=prompt('السعر الإجمالي الجديد بالدج:',String(r.price||0));
   if(v!==null&&v.trim()!==''&&Number.isFinite(+v)&&+v>=0){r.price=+v;save();msg('تم تحديث السعر')}
- }else if(action==='3'){
+ }else if(action==='2'){
   let phone=prompt('رقم واتساب الزبون (أو اتركه لإرسال التنبيه إلى رقم المحل 0552966018):',r.phone||'');
   if(phone!==null){
    if(phone.trim()) r.phone=phone.trim();
@@ -813,33 +1073,71 @@ window.printRepair=id=>{
  $('#printArea').style.display='block';
  $('#printArea').innerHTML=`<div class="print-ticket" style="background:white;color:black;padding:12px;max-width:420px;margin:12px auto">
  <h2 style="text-align:center;color:black">DEHAR GSM</h2><p style="text-align:center">وصل استلام / إصلاح هاتف</p><hr>
- <p>رقم التذكرة: ${r.id}</p><p>التاريخ: ${r.date}</p><p>الزبون: ${r.customer||'—'}</p>
+ <p>رقم التذكرة: ${r.ticketNo||r.id}</p><p>التاريخ: ${r.date}</p><p>الزبون: ${r.customer||'—'}</p>
  <p>الهاتف: ${r.device}</p><p>العطل: ${r.issue||'—'}</p><p>الحالة: ${r.status||'قيد الإصلاح'}</p>
- <p>السعر الإجمالي: ${fmt(r.price)}</p><p>المدفوع: ${fmt(r.paid)}</p><p><b>المتبقي: ${fmt(remain)}</b></p>
+ <p>السعر الإجمالي: ${fmt(r.price)}</p><p>المدفوع: ${fmt(r.paid)}</p><p><b>المتبقي: ${fmt(remain)}</b></p><p>الضمان: ${r.warrantyDays||0} يوم · ينتهي: ${r.warrantyUntil||'يبدأ عند التسليم'}</p><p>رقم التتبع: ${r.ticketNo||r.id}</p><div style="text-align:center;margin:8px 0"><img alt="QR رقم التذكرة" style="width:112px;height:112px" src="https://api.qrserver.com/v1/create-qr-code/?size=112x112&data=${encodeURIComponent('DEHAR GSM '+(r.ticketNo||r.id))}"><p style="font-size:9pt">امسح الرمز أو احتفظ برقم التذكرة للمتابعة داخل المحل</p></div>
  <hr><p style="text-align:center">شكراً لثقتكم بـ DEHAR GSM</p>
  <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
  <button onclick="window.print()">طباعة الوصل</button><button class="secondary" onclick="document.getElementById('printArea').style.display='none'">إغلاق</button></div></div>`;
 };
 
-window.printProductLabel=id=>{let x=state.products.find(p=>p.id===id);if(!x)return;$('#printArea').innerHTML=`<style>@media print{@page{size:40mm 30mm;margin:1mm}.print-ticket{width:38mm;padding:1mm}.print-ticket h2{font-size:9pt}.print-ticket p{font-size:7pt}.print-ticket .price{font-size:16pt}}</style><div class="print-ticket"><h2>DEHAR GSM</h2><p>${x.name}</p><p>${x.model||''}</p><div class="price">${fmt(x.sell)}</div><p class="small">${x.category}</p></div>`;window.print()};
+window.printRepairLabel=id=>{const r=state.repairs.find(x=>x.id===id);if(!r)return;const safe=v=>String(v||'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));$('#printArea').style.display='block';$('#printArea').innerHTML=`<style>@media print{@page{size:60mm 40mm;margin:1mm}body{padding:0!important}.repair-label{width:58mm;height:38mm;border:0!important;padding:2mm!important}}</style><div class="repair-label"><h2>DEHAR GSM · وصل إصلاح</h2><p><b>الزبون:</b> ${safe(r.customer)}</p><p><b>الهاتف:</b> ${safe(r.device)}</p><p><b>العطل:</b> ${safe(r.issue)}</p><p><b>رقم التذكرة:</b> ${safe(r.ticketNo||r.id)}</p><div class="label-price">السعر: ${fmt(r.price)}</div></div>`;window.print();};
+function code39Svg(raw){const map={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','A':'wnnnnwnnw','B':'nnwnnwnnw','C':'wnwnnwnnn','D':'nnnnwwnnw','E':'wnnnwwnnn','F':'nnwnwwnnn','G':'nnnnnwwnw','H':'wnnnnwwnn','I':'nnwnnwwnn','J':'nnnnwwwnn','K':'wnnnnnnww','L':'nnwnnnnww','M':'wnwnnnnwn','N':'nnnnwnnww','O':'wnnnwnnwn','P':'nnwnwnnwn','Q':'nnnnnnnww','R':'wnnnnnnwn','S':'nnwnnnnwn','T':'nnnnwnnwn','U':'wwnnnnnnw','V':'nwwnnnnnw','W':'www nnnnnn'.replace(/ /g,''),'X':'nwnnwnnnw','Y':'wwnnwnnnn','Z':'nwwnwnnnn','-':'nwnnnnwnw','.':'wwnnnwnnn',' ':'nwwnnnwnn','$':'nwnwnwnnn','/':'nwnwnnnwn','+':'nwnnnwnwn','%':'nnnwnwnwn','*':'nwnnwnwnn'};const text='*'+String(raw||'').toUpperCase().replace(/[^0-9A-Z. \-$/+%]/g,'')+'*';let x=2,rects='';for(let ci=0;ci<text.length;ci++){const pat=map[text[ci]]||map['-'];for(let i=0;i<9;i++){const w=pat[i]==='w'?3:1;if(i%2===0)rects+=`<rect x="${x}" y="0" width="${w}" height="20"/>`;x+=w;}x+=1;}return `<svg xmlns="http://www.w3.org/2000/svg" width="${x+2}" height="23" viewBox="0 0 ${x+2} 23" style="display:block;max-width:100%;margin:2px auto"><g fill="#000">${rects}</g></svg>`;}
+window.printProductLabel=id=>{let x=state.products.find(p=>p.id===id);if(!x)return;$('#printArea').innerHTML=`<style>@media print{@page{size:40mm 30mm;margin:1mm}.print-ticket{width:38mm;padding:1mm}.print-ticket h2{font-size:9pt}.print-ticket p{font-size:7pt}.print-ticket .price{font-size:16pt}}</style><div class="print-ticket"><h2>DEHAR GSM</h2><p>${x.name}</p><p>${x.model||''}</p><div class="price">${fmt(x.sell)}</div><p class="small">${x.category}</p><p class="small">SKU: ${x.barcode||x.id}</p>${code39Svg(x.barcode||String(x.id))}</div>`;window.print()};
+window.printSale=id=>{const x=state.sales.find(s=>s.id===id);if(!x)return;$('#printArea').style.display='block';$('#printArea').innerHTML=`<div class="print-ticket"><h2 style="text-align:center">DEHAR GSM</h2><p>وصل بيع · ${x.date}</p><hr><p>المنتج: ${x.name}</p><p>الكمية: ${x.qty}</p><p>سعر الوحدة: ${fmt(x.price)}</p><p>الإجمالي: ${fmt(x.total)}</p><p>المدفوع: ${fmt(x.paid||x.total)}</p><p>الباقي: ${fmt(x.credit||0)}</p><p>الزبون: ${x.customer||'—'}</p></div>`;window.print()};
 
 let productImageData='';
 function compressImage(file){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let max=700,scale=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',0.72))};img.onerror=reject;img.src=reader.result};reader.onerror=reject;reader.readAsDataURL(file)})}
 $('#productImage').onchange=async e=>{let f=e.target.files[0];if(!f){productImageData='';$('#imagePreviewWrap').style.display='none';return}try{productImageData=await compressImage(f);$('#imagePreview').src=productImageData;$('#imagePreviewWrap').style.display='block'}catch(err){msg('تعذر قراءة الصورة')}};
 
-$('#productForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let img=productImageData;state.products.push({id:Date.now(),name:d.name,category:d.category,model:d.model,qty:+d.qty,min:+d.min,buy:+d.buy||0,sell:+d.sell||0,image:img});e.target.reset();productImageData='';$('#imagePreviewWrap').style.display='none';save();msg('✅ تمت إضافة المنتج')};
-$('#repairForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));state.repairs.push({id:Date.now(),device:d.device,customer:d.customer,issue:d.issue,price:+d.price||0,paid:+d.paid||0,partsCost:+d.partsCost||0,labor:0,status:'قيد الإصلاح',date:today(),phone:d.phone||''});e.target.reset();save();msg('✅ تم تسجيل الإصلاح')};
-$('#expenseForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));state.expenses.push({label:d.label,amount:+d.amount,date:today()});e.target.reset();save();msg('💸 تم تسجيل المصروف')};
+$('#productForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let img=productImageData;const newP={id:Date.now(),name:d.name,category:d.category,model:d.model,barcode:d.barcode||'',qty:+d.qty,min:+d.min,buy:+d.buy||0,sell:+d.sell||0,image:img};state.products.push(newP);if(newP.qty)addStockMove(newP.id,newP.name,newP.qty,'رصيد افتتاحي','إضافة منتج');e.target.reset();productImageData='';$('#imagePreviewWrap').style.display='none';save();msg('✅ تمت إضافة المنتج')};
+$('#repairForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let part=state.products.find(p=>String(p.id)===String(d.stockPart));let q=Math.max(1,+d.stockPartQty||1);if(part&&part.qty<q)return msg('⚠️ الكمية المتوفرة من هذه الشاشة غير كافية');let partSell=+d.partSellPrice||0,labor=+d.laborPrice||0,partsCost=part?(+part.buy||0)*q:(+d.partsCost||0),total=part?(partSell*q+labor):(+d.price||labor),paid=+d.paid||0;if(paid>total)return msg('⚠️ المدفوع لا يمكن أن يتجاوز السعر الإجمالي');const id=Date.now(),ticketNo='DG-'+String(id).slice(-7);if(part){part.qty-=q;addStockMove(part.id,part.name,-q,'استعمال في إصلاح','تذكرة '+ticketNo);}const r={id,ticketNo,device:d.device,customer:d.customer,issue:d.issue,price:total,paid,partsCost,labor,status:'قيد الإصلاح',date:today(),phone:d.phone||'',imei:d.imei||'',condition:d.condition||'',accessories:d.accessories||'',intakeNotes:d.intakeNotes||'',devicePhoto:repairDevicePhotoData||'',customerType:d.customerType||'عادي',warrantyDays:+d.warrantyDays||0,warrantyUntil:'',payments:paid?[{amount:paid,date:today(),time:new Date().toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'})}]:[],partsUsed:part?[{productId:part.id,name:part.name,qty:q,sell:partSell,cost:+part.buy||0}]:[]};state.repairs.push(r);if(paid)recordCash(paid,'دفعة إصلاح أولى',ticketNo);repairDevicePhotoData='';$('#repairDevicePhoto').value='';addActivity('إصلاح جديد','تذكرة '+ticketNo+' · '+r.device);e.target.reset();$('#repairStockPartQty').value=1;save();msg(part?'✅ سُجل الإصلاح وخُصمت الشاشة من المخزون':'✅ تم تسجيل الإصلاح')};
+$('#expenseForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));state.expenses.push({label:d.label,amount:+d.amount,date:today()});recordCash(-(+d.amount||0),'مصروف',d.label);addActivity('مصروف جديد',d.label+' · '+fmt(d.amount));e.target.reset();save();msg('💸 تم تسجيل المصروف')};
 $('#export').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='DEHAR-GSM-backup.json';a.click();URL.revokeObjectURL(a.href);msg('⬇️ تم تنزيل النسخة الاحتياطية')};
-$('#importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!data||!Array.isArray(data.products)||!Array.isArray(data.sales)||!Array.isArray(data.repairs)||!Array.isArray(data.expenses))throw new Error('invalid');if(!confirm('استبدال البيانات الحالية بالنسخة المختارة؟'))return;state=data;save();msg('✅ تمت الاستعادة بنجاح')}catch(err){msg('⚠️ ملف النسخة غير صالح')}e.target.value=''};
-$('#reset').onclick=()=>{if(confirm('مسح كل بيانات التجربة؟')){state={products:[],sales:[],repairs:[],expenses:[]};save();msg('تم مسح البيانات')}};
+$('#importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!data||!Array.isArray(data.products)||!Array.isArray(data.sales)||!Array.isArray(data.repairs)||!Array.isArray(data.expenses))throw new Error('invalid');if(!Array.isArray(data.customers))data.customers=[];if(!confirm('استبدال البيانات الحالية بالنسخة المختارة؟'))return;state=data;save();msg('✅ تمت الاستعادة بنجاح')}catch(err){msg('⚠️ ملف النسخة غير صالح')}e.target.value=''};
+$('#reset').onclick=()=>{if(confirm('تحذير: مسح جميع بيانات المحل محلياً وقد تُرفع للسحابة. هل أنت متأكد؟')&&confirm('آخر تأكيد: هل صدّرت نسخة JSON وتريد المسح فعلاً؟')){state={...EMPTY_STATE};save();msg('تم مسح البيانات')}};
 
+renderCatalogTabs();
 renderCatalog();
 render();
+setTimeout(()=>{if($('#repairPaidPreview'))setRepairInitialPayment(0);},0);
+refreshPurchaseProducts();renderBackupPicker();
+
+// Stock editing: updates the existing product record without changing its ID or history.
+window.editProduct=id=>{const p=state.products.find(x=>x.id===id);if(!p)return;let name=prompt('اسم السلعة:',p.name);if(name===null)return;let qty=prompt('الكمية الحالية (يمكن تصحيحها):',String(p.qty));if(qty===null)return;let buy=prompt('سعر الشراء للوحدة:',String(p.buy||0));if(buy===null)return;let sell=prompt('سعر البيع للوحدة:',String(p.sell||0));if(sell===null)return;let barcode=prompt('كود / باركود المنتج:',String(p.barcode||''));if(barcode===null)return;let min=prompt('حد تنبيه المخزون:',String(p.min||0));if(min===null)return;if(!name.trim()||![qty,buy,sell,min].every(v=>v.trim()!==''&&Number.isFinite(+v)&&+v>=0))return msg('⚠️ تحقق من القيم المدخلة');const oldQty=+p.qty||0;p.name=name.trim();p.qty=+qty;p.buy=+buy;p.sell=+sell;p.min=+min;p.barcode=barcode.trim();if(p.qty!==oldQty){const reason=prompt('سبب تعديل الكمية (مثال: جرد / تصحيح خطأ):','تصحيح جرد')||'تصحيح كمية';addStockMove(p.id,p.name,p.qty-oldQty,reason,'تعديل يدوي');}addActivity('تعديل منتج',p.name);save();msg('✅ تم تعديل السلعة');}
+// Fill repair part selector from inventory and prefill cost/selling price.
+function refreshRepairParts(){const el=$('#repairStockPart');if(!el)return;const current=el.value;el.innerHTML='<option value="">— لا تخصم قطعة من المخزون —</option>'+state.products.filter(p=>p.qty>0).map(p=>`<option value="${p.id}">${p.name} · متوفر ${p.qty}</option>`).join('');if([...el.options].some(o=>o.value===current))el.value=current;}
+$('#repairStockPart').addEventListener('change',()=>{const p=state.products.find(x=>String(x.id)===$('#repairStockPart').value);if(p){$('#repairPartSellPrice').value=p.sell||0;$('#repairPartsCost').value=p.buy||0;}});
+$('#creditForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));state.customers=state.customers||[];state.customers.push({id:Date.now(),name:d.customer.trim(),phone:d.phone||'',customerType:d.customerType||'عادي',description:d.description.trim(),amount:+d.amount,balance:+d.amount,date:today(),payments:[]});addActivity('كريدي جديد',d.customer+' · '+fmt(d.amount));e.target.reset();save();msg('💳 تمت إضافة الكريدي');};
+window.payCredit=id=>{const c=(state.customers||[]).find(x=>x.id===id);if(!c)return;const v=prompt(`المبلغ الذي سدده ${c.name}؟ المتبقي ${fmt(c.balance)}`,'');if(v===null)return;if(!Number.isFinite(+v)||+v<=0||+v>c.balance)return msg('⚠️ أدخل مبلغاً صحيحاً لا يتجاوز الدين');c.balance-=+v;c.payments=c.payments||[];c.payments.push({amount:+v,date:today()});recordCash(+v,'تسديد كريدي',c.name);addActivity('تسديد من زبون',c.name+' · '+fmt(v));save();msg('✅ تم تسجيل التسديد');};
+function applyTheme(){const light=localStorage.getItem('dehar_theme_v1')==='light';document.body.classList.toggle('light-mode',light);const b=$('#themeToggle');if(b)b.textContent=light?'🌙 داكن':'☀️ فاتح';}
+$('#themeToggle').onclick=()=>{localStorage.setItem('dehar_theme_v1',document.body.classList.contains('light-mode')?'dark':'light');applyTheme();};applyTheme();
+
+
+// V10 purchase, supplier, report, search and backup workflows
+function refreshPurchaseProducts(){const el=$('#purchaseProduct');if(!el)return;const cur=el.value;el.innerHTML='<option value="">— اختر منتجاً موجوداً —</option>'+state.products.map(p=>`<option value="${p.id}">${p.name} · ${p.qty} متوفر</option>`).join('');if([...el.options].some(o=>o.value===cur))el.value=cur;}
+$('#purchaseForm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const qty=+d.qty,cost=+d.unitCost,paid=+d.paid||0;if(qty<1||cost<0||paid<0||paid>qty*cost)return msg('⚠️ تحقق من الكمية والسعر والمدفوع');let p=state.products.find(x=>String(x.id)===String(d.productId));if(!p&&d.newProduct.trim()){p={id:Date.now(),name:d.newProduct.trim(),category:'Pièce détachée',model:'',qty:0,min:1,buy:cost,sell:cost,image:''};state.products.push(p);}if(!p)return msg('⚠️ اختر منتجاً أو اكتب اسم منتج جديد');const before=+p.qty||0;p.qty=before+qty;p.buy=cost;const total=qty*cost,remaining=total-paid,date=d.date||today();const supplierKey=(d.supplier.trim()+'|'+(d.supplierPhone||'')).toLowerCase();let v=(state.suppliers||[]).find(x=>x.key===supplierKey);if(!v){v={id:Date.now()+2,key:supplierKey,name:d.supplier.trim(),phone:d.supplierPhone||'',balance:0,lastDate:date};state.suppliers.push(v);}v.balance=(+v.balance||0)+remaining;v.lastDate=date;state.purchases=state.purchases||[];state.purchases.push({id:Date.now()+1,supplier:v.name,productId:p.id,productName:p.name,qty,unitCost:cost,total,paid,remaining,date});addStockMove(p.id,p.name,qty,'شراء من مورد',v.name);if(paid)recordCash(-paid,'دفع مورد',v.name+' · '+p.name);addActivity('شراء بضاعة',p.name+' · '+qty+' · '+v.name);e.target.reset();save();msg('✅ تم تسجيل الشراء وزيادة المخزون');};
+window.paySupplier=id=>{const v=(state.suppliers||[]).find(x=>String(x.id)===String(id));if(!v)return;const a=prompt('المبلغ المدفوع للمورد '+v.name+' · المتبقي '+fmt(v.balance),'');if(a===null)return;const n=+a;if(!Number.isFinite(n)||n<=0||n>v.balance)return msg('⚠️ مبلغ غير صحيح');v.balance-=n;v.payments=v.payments||[];v.payments.push({amount:n,date:today()});recordCash(-n,'تسديد مورد',v.name);addActivity('تسديد مورد',v.name+' · '+fmt(n));save();msg('تم تسجيل التسديد');};
+$('#runReport').onclick=runAdvancedReport;$('#reportFrom').value=new Date(Date.now()-6*86400000).toISOString().slice(0,10);$('#reportTo').value=today();runAdvancedReport();
+$('#makeBackup').onclick=()=>{makeAutoBackup(true);renderBackupPicker();msg('💾 تم إنشاء نسخة احتياطية محلية');};
+$('#restoreBackup').onclick=()=>{const id=$('#backupPicker').value;if(!id)return msg('اختر نسخة أولاً');const b=readAutoBackups().find(x=>String(x.id||x.date)===String(id));if(!b)return msg('النسخة غير موجودة');if(!confirm('استعادة نسخة '+b.date+'؟ سيتم استبدال البيانات الحالية على هذا الجهاز.'))return;state={...EMPTY_STATE,...b.data};save();msg('تمت الاستعادة محلياً. راجع المزامنة قبل رفعها للسحابة.');};
+$('#globalSearch').addEventListener('input',()=>{const q=$('#globalSearch').value.trim().toLowerCase(),out=[];if(!q){$('#globalSearchResults').textContent='اكتب للبحث في سجلات المحل.';return;}state.products.filter(x=>(x.name||'').toLowerCase().includes(q)||(x.model||'').toLowerCase().includes(q)).slice(0,8).forEach(x=>out.push(`<div class="item"><span><b>📦 ${x.name}</b><small>المخزون: ${x.qty} · ${fmt(x.sell)}</small></span><button class="secondary v10-smallbtn" onclick="goPage('stock')">فتح</button></div>`));state.repairs.filter(x=>String(x.id).includes(q)||(x.ticketNo||'').toLowerCase().includes(q)||(x.customer||'').toLowerCase().includes(q)||(x.device||'').toLowerCase().includes(q)||(x.phone||'').includes(q)).slice(0,8).forEach(x=>out.push(`<div class="item"><span><b>🔧 ${x.ticketNo||x.id} · ${x.device}</b><small>${x.customer||''} · ${x.status}</small></span><button class="secondary v10-smallbtn" onclick="goPage('repairs')">فتح</button></div>`));(state.customers||[]).filter(x=>(x.name||'').toLowerCase().includes(q)||(x.phone||'').includes(q)).slice(0,8).forEach(x=>out.push(`<div class="item"><span><b>💳 ${x.name}</b><small>${x.phone||''} · المتبقي ${fmt(x.balance)}</small></span><button class="secondary v10-smallbtn" onclick="goPage('more')">فتح</button></div>`));$('#globalSearchResults').innerHTML=out.length?out.join(''):'<div class="empty">لا توجد نتائج مطابقة.</div>';});
+// Create a daily snapshot of the previously saved state before the first save of each day.
+const _v10Save=save;save=function(){makeAutoBackup(false);refreshPurchaseProducts();_v10Save();};
+// Extend backup validation so older V8/V9 JSON files remain importable.
+const _oldImport=$('#importFile').onchange;
+$('#importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data||!Array.isArray(data.products)||!Array.isArray(data.sales)||!Array.isArray(data.repairs)||!Array.isArray(data.expenses))throw new Error('invalid');if(!confirm('استبدال البيانات الحالية بالنسخة المختارة؟ أنشئ نسخة احتياطية أولاً.'))return;state={...EMPTY_STATE,...data};save();msg('تمت الاستعادة. تحقق من المزامنة السحابية.');}catch(err){msg('⚠️ ملف النسخة غير صالح')}e.target.value='';};
+refreshPurchaseProducts();renderBackupPicker();
 
 const CLOUD_CFG_KEY='dehar_cloud_cfg_v1';
 let cloudTimer=null;
 let isApplyingRemote=false;
+let cloudReady=false;
+let localEditedWhileLoading=false;
+let cloudWriteInFlight=false;
+let cloudWriteQueued=false;
+let cloudLocalDirty=false;
+let lastCloudUpdatedAt=0;
 
 function loadCloudCfg(){
  try{
@@ -863,33 +1161,43 @@ function cloudEndpoint(){
 }
 
 async function pushCloudState(){
- if(isApplyingRemote)return;
- const ep=cloudEndpoint();
- if(!ep)return;
+ if(isApplyingRemote||!cloudReady)return;
+ if(cloudWriteInFlight){cloudWriteQueued=true;return;}
+ const ep=cloudEndpoint();if(!ep)return;
+ cloudWriteInFlight=true;
  try{
   const payload={updatedAt:Date.now(),data:state};
   const res=await fetch(ep,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-  if(res.ok)updateCloudBadge('متصل ✓',true);
+  if(res.ok){const saved=await res.json().catch(()=>null);lastCloudUpdatedAt=+saved?.updatedAt||Date.now();cloudLocalDirty=false;updateCloudBadge('متصل ✓',true);}
  }catch(_){updateCloudBadge('وضع محلي',false);}
+ finally{cloudWriteInFlight=false;if(cloudWriteQueued){cloudWriteQueued=false;pushCloudState();}}
 }
 
 async function pullCloudState(silent=false){
+ if(cloudWriteInFlight)return;
  const ep=cloudEndpoint();
  if(!ep)return;
  try{
   const res=await fetch(ep,{cache:'no-store'});
   if(!res.ok)return;
   const remote=await res.json();
+  if((!remote||!remote.data) && (state.products.length||state.sales.length||state.repairs.length||state.expenses.length||(state.customers||[]).length)){ 
+   cloudLocalDirty=true;updateCloudBadge('بيانات محلية — لم تُرفع للسحابة',false);return;
+  }
   if(remote && remote.data && Array.isArray(remote.data.products)){
+   if(+remote.updatedAt<=lastCloudUpdatedAt)return;
+   if(cloudLocalDirty){updateCloudBadge('تعديلات محلية غير مرفوعة',false);return;}
+   lastCloudUpdatedAt=+remote.updatedAt||0;
    const remoteStr=JSON.stringify(remote.data);
    const localStr=JSON.stringify(state);
-   if(remoteStr!==localStr){
+   if(remoteStr!==localStr && !localEditedWhileLoading){
     isApplyingRemote=true;
     state={
      products:Array.isArray(remote.data.products)?remote.data.products:[],
      sales:Array.isArray(remote.data.sales)?remote.data.sales:[],
      repairs:Array.isArray(remote.data.repairs)?remote.data.repairs:[],
-     expenses:Array.isArray(remote.data.expenses)?remote.data.expenses:[]
+     expenses:Array.isArray(remote.data.expenses)?remote.data.expenses:[],
+     customers:Array.isArray(remote.data.customers)?remote.data.customers:[],inventoryMoves:Array.isArray(remote.data.inventoryMoves)?remote.data.inventoryMoves:[],suppliers:Array.isArray(remote.data.suppliers)?remote.data.suppliers:[],purchases:Array.isArray(remote.data.purchases)?remote.data.purchases:[],activity:Array.isArray(remote.data.activity)?remote.data.activity:[],cashEntries:Array.isArray(remote.data.cashEntries)?remote.data.cashEntries:[],cashOpenings:remote.data.cashOpenings&&typeof remote.data.cashOpenings==='object'?remote.data.cashOpenings:{},equipment:Array.isArray(remote.data.equipment)?remote.data.equipment:[],diagnostics:Array.isArray(remote.data.diagnostics)?remote.data.diagnostics:[],settings:remote.data.settings&&typeof remote.data.settings==='object'?remote.data.settings:{}
     };
     try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){}
     render();
@@ -907,10 +1215,11 @@ function initCloudSync(){
  if($('#cloudRoom'))$('#cloudRoom').value=cfg.room;
  if(cloudTimer)clearInterval(cloudTimer);
  if(cfg.url){
-  updateCloudBadge('جاري الربط...',false);
-  pullCloudState(true);
-  cloudTimer=setInterval(()=>pullCloudState(true),6000);
+  cloudReady=false;localEditedWhileLoading=false;cloudLocalDirty=false;lastCloudUpdatedAt=0;
+  updateCloudBadge('تحميل البيانات...',false);
+  pullCloudState(true).then(()=>{cloudReady=true;if(cloudTimer)clearInterval(cloudTimer);if(localEditedWhileLoading){cloudLocalDirty=true;updateCloudBadge('تعديلات محلية معلقة — لم تُرفع',false);}cloudTimer=setInterval(()=>pullCloudState(true),10000);});
  }else{
+  cloudReady=true;localEditedWhileLoading=false;
   updateCloudBadge('محلي فقط',false);
  }
 }
@@ -918,7 +1227,7 @@ function initCloudSync(){
 const _origSave=save;
 save=function(){
  _origSave();
- pushCloudState();
+ if(!cloudReady && cloudEndpoint())localEditedWhileLoading=true;else {cloudLocalDirty=true;pushCloudState();}
 };
 
 $('#cloudSaveBtn').onclick=()=>{
@@ -927,13 +1236,11 @@ $('#cloudSaveBtn').onclick=()=>{
  if(url && !/^https:\/\//i.test(url))return msg('⚠️ أدخل رابطاً يبدأ بـ https://');
  try{localStorage.setItem(CLOUD_CFG_KEY,JSON.stringify({url,room}));}catch(_){}
  initCloudSync();
- if(url){pushCloudState();msg('☁️ تم حفظ إعدادات المزامنة');}
+ if(url){msg('☁️ تم حفظ الإعدادات؛ جارٍ تحميل بيانات السحابة أولاً');}
 };
 
 $('#cloudSyncNowBtn').onclick=async()=>{
- await pullCloudState(false);
- await pushCloudState();
- msg('🔄 تمت المزامنة');
+ if(cloudLocalDirty){if(!confirm('توجد تعديلات محلية. هل تريد رفع بيانات هذا الجهاز إلى Firebase واستبدال نسخة الغرفة؟ لا تفعل ذلك إذا كانت بيانات جهاز آخر أحدث.'))return;await pushCloudState();}else{await pullCloudState(false);}msg('🔄 تمت المزامنة');
 };
 
 $('#cloudClearBtn').onclick=()=>{
