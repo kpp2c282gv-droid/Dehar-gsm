@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0e">
-<title>DEHAR GSM · Atelier V25 Ultra</title>
+<title>DEHAR GSM · V26 Smart Search & Safe Storage</title>
 <style>
 /* ==========================================================================
    DEHAR GSM · ATELIER V25 ULTRA
@@ -929,6 +929,21 @@ input:focus, select:focus, textarea:focus {
   color: var(--ink-1);
   text-align: center;
 }
+
+
+/* V26 search usability */
+.v26-search-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.v26-search-wrap input{min-height:50px;font-size:14px}
+.v26-clear-search{min-height:50px;padding-inline:16px}
+.v26-search-hint{font-size:11px;color:var(--ink-2);margin:7px 2px 10px}
+.v26-result-group{margin:12px 0 5px;color:var(--ember);font-size:12px;font-weight:900}
+.v26-result{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.v26-result:last-child{border-bottom:0}
+.v26-result-main{min-width:0;flex:1}
+.v26-result-main b{display:block;overflow-wrap:anywhere;font-size:12.5px}
+.v26-result-main small{display:block;color:var(--ink-2);font-size:11px;margin-top:3px;overflow-wrap:anywhere}
+.v26-result-action{white-space:nowrap;min-height:35px;padding:7px 10px;font-size:11px}
+#globalSearchResults{max-height:58vh;overflow:auto}
 
 /* Repairs */
 .repair-fast-form {
@@ -2238,6 +2253,17 @@ body.light-mode .dg-banner-card {
   }
 }
 
+
+/* V27: top-level workshop shortcuts */
+.dg-home-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px;direction:rtl}
+.dg-shortcut{min-height:112px;border:1px solid var(--line);border-radius:18px;padding:13px 8px;background:linear-gradient(145deg,var(--bg-2),var(--panel));box-shadow:var(--shadow-card);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:var(--ink-0);font-weight:900;font-size:15px;transition:transform .18s,border-color .18s;cursor:pointer}
+.dg-shortcut:active{transform:scale(.97)}
+.dg-shortcut small{font-size:10px;color:var(--ink-2);font-weight:600}
+.dg-shortcut-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:var(--bg-3,var(--bg-2));border:1px solid var(--line)}
+.dg-shortcut-sale{border-bottom:3px solid var(--emerald)}.dg-shortcut-repair{border-bottom:3px solid var(--cyan)}.dg-shortcut-stock{border-bottom:3px solid var(--amber)}
+.dg-opening-locked{opacity:.78!important;cursor:not-allowed!important}
+@media(max-width:520px){.dg-home-shortcuts{gap:8px;margin-bottom:14px}.dg-shortcut{min-height:98px;padding:10px 4px;border-radius:15px;font-size:13px}.dg-shortcut-icon{width:42px;height:42px;font-size:22px}.dg-shortcut small{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -2250,7 +2276,7 @@ body.light-mode .dg-banner-card {
       </div>
       <div style="min-width:0">
         <div class="v25-brand-title">DEHAR <span>GSM</span></div>
-        <div class="v25-brand-sub">ATELIER V25 ULTRA · إدارة الصيانة والمخزون والكاش</div>
+        <div class="v25-brand-sub">ATELIER V27 · إدارة الصيانة والمخزون والكاش</div>
       </div>
     </div>
 
@@ -2304,6 +2330,12 @@ body.light-mode .dg-banner-card {
 <main class="v25-main">
   <!-- HOME PAGE -->
   <section id="home" class="page active">
+    <div class="dg-home-shortcuts" aria-label="اختصارات البيع والإصلاح والمخزون">
+      <button type="button" class="dg-shortcut dg-shortcut-sale" onclick="goPage('sell')"><span class="dg-shortcut-icon">🛒</span><span>البيع</span><small>تسجيل عملية بيع</small></button>
+      <button type="button" class="dg-shortcut dg-shortcut-repair" onclick="goPage('repairs')"><span class="dg-shortcut-icon">🔧</span><span>الإصلاح</span><small>فتح إصلاح جديد</small></button>
+      <button type="button" class="dg-shortcut dg-shortcut-stock" onclick="goPage('stock')"><span class="dg-shortcut-icon">📦</span><span>المخزون</span><small>المنتجات والكميات</small></button>
+    </div>
+
     <div class="v25-page-head">
       <div>
         <h2>لوحة قيادة الورشة</h2>
@@ -2353,21 +2385,6 @@ body.light-mode .dg-banner-card {
 
       <!-- Quick Actions + Core KPIs -->
       <div class="v25-quick-column">
-        <div class="v25-quick-actions">
-          <button type="button" class="v25-qbtn" onclick="goPage('sell')">
-            <div class="v25-qico">⚡</div>
-            <span>بيع سريع</span>
-          </button>
-          <button type="button" class="v25-qbtn" onclick="goPage('repairs')">
-            <div class="v25-qico">🔧</div>
-            <span>إصلاح جديد</span>
-          </button>
-          <button type="button" class="v25-qbtn" onclick="goPage('stock')">
-            <div class="v25-qico">📦</div>
-            <span>إضافة سلعة</span>
-          </button>
-        </div>
-
         <div class="v25-kpi-strip">
           <div class="v25-kpi"><small>مبيعات اليوم</small><strong id="sales" style="color:var(--emerald)">0 دج</strong></div>
           <div class="v25-kpi"><small>مداخيل الإصلاحات</small><strong id="repIncome" style="color:var(--cyan)">0 دج</strong></div>
@@ -2390,8 +2407,12 @@ body.light-mode .dg-banner-card {
     <div id="hpane-search" class="v20-home-pane active">
       <div class="panel">
         <div class="panel-head"><h3>🔎 بحث شامل في المحل</h3><span class="v10-tag">منتجات · زبائن · إصلاحات</span></div>
-        <input id="globalSearch" placeholder="ابحث بالاسم أو الهاتف أو رقم التذكرة أو المنتج...">
-        <div id="globalSearchResults" class="empty">اكتب للبحث في سجلات المحل.</div>
+        <div class="v26-search-wrap">
+          <input id="globalSearch" type="search" autocomplete="off" placeholder="🔎 ابحث عن زبون، هاتف، IMEI، منتج، بيع، مبلغ أو رقم تذكرة...">
+          <button type="button" class="secondary v26-clear-search" id="clearGlobalSearch">مسح</button>
+        </div>
+        <div class="v26-search-hint">البحث يقبل العربية والفرنسية والأرقام، ولا يشترط كتابة الاسم كاملاً.</div>
+        <div id="globalSearchResults" class="empty">اكتب أي معلومة للبحث في كامل سجلات المحل.</div>
       </div>
       <div class="panel">
         <div class="panel-head"><h3>⚠️ تنبيهات نقص المخزون والتذكيرات</h3><span class="pill" id="lowCount">0</span></div>
@@ -3179,7 +3200,8 @@ function loadState() {
       diagnostics: Array.isArray(p.diagnostics) ? p.diagnostics : [],
       settings: p.settings && typeof p.settings === 'object' ? p.settings : {},
       trash: Array.isArray(p.trash) ? p.trash : [],
-      v20Closings: Array.isArray(p.v20Closings) ? p.v20Closings : []
+      v20Closings: Array.isArray(p.v20Closings) ? p.v20Closings : [],
+      _cloudTs: Number(p._cloudTs) || 0
     };
   } catch (_) {
     return { ...EMPTY_STATE };
@@ -3201,6 +3223,59 @@ const today = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 const AUTO_BACKUP_KEY = 'dehar_auto_backups_v1';
+
+/* V26: second local storage layer (IndexedDB) to reduce data-loss risk on iOS. */
+const DEHAR_DB_NAME = 'dehar_gsm_v26';
+const DEHAR_DB_STORE = 'app';
+let deharDbPromise = null;
+function openDeharDB() {
+  if (!('indexedDB' in window)) return Promise.reject(new Error('IndexedDB غير متاح'));
+  if (!deharDbPromise) deharDbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DEHAR_DB_NAME, 1);
+    req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(DEHAR_DB_STORE)) db.createObjectStore(DEHAR_DB_STORE); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error('تعذر فتح التخزين الآمن'));
+  });
+  return deharDbPromise;
+}
+async function idbReadState() {
+  const db = await openDeharDB();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(DEHAR_DB_STORE, 'readonly').objectStore(DEHAR_DB_STORE).get('state');
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbWriteState(data) {
+  const db = await openDeharDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DEHAR_DB_STORE, 'readwrite');
+    tx.objectStore(DEHAR_DB_STORE).put(data, 'state');
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = tx.onabort = () => reject(tx.error || new Error('تعذر حفظ نسخة IndexedDB'));
+  });
+}
+let deharRestoreDone = false;
+async function restoreDurableState() {
+  if (deharRestoreDone) return;
+  deharRestoreDone = true;
+  try {
+    const backup = await idbReadState();
+    const localTs = Number(state._cloudTs) || 0;
+    const backupTs = Number(backup && backup._cloudTs) || 0;
+    const localHasData = Object.keys(EMPTY_STATE).some(k => Array.isArray(state[k]) ? state[k].length : state[k] && Object.keys(state[k]).length);
+    if (backup && Array.isArray(backup.products) && (!localHasData || backupTs > localTs)) {
+      state = { ...EMPTY_STATE, ...backup, _cloudTs: backupTs || Date.now() };
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+      render();
+      msg('تم استرجاع أحدث نسخة محفوظة على الجهاز ✓');
+    } else if (localHasData) {
+      idbWriteState(state).catch(() => {});
+    }
+  } catch (_) {
+    // Keep localStorage as a fallback if IndexedDB is unavailable.
+  }
+}
 
 function msg(t) {
   const e = $('#toast');
@@ -4171,6 +4246,7 @@ function save() {
   try {
     state._cloudTs = Date.now();
     localStorage.setItem(KEY, JSON.stringify(state));
+    idbWriteState(state).catch(() => {});
   } catch (_) {
     msg('⚠️ تعذر حفظ البيانات محلياً؛ صدّر نسخة احتياطية وقلّل حجم الصور');
   }
@@ -4847,6 +4923,7 @@ async function pullCloud(showToast) {
         cloudPulling = true;
         state = { ...EMPTY_STATE, ...remote, _cloudTs: remoteTs };
         localStorage.setItem(KEY, JSON.stringify(state));
+        idbWriteState(state).catch(() => {});
         render();
         cloudPulling = false;
         if (showToast) msg('تم جلب أحدث البيانات من السحابة');
@@ -4857,7 +4934,7 @@ async function pullCloud(showToast) {
   } catch (_) { cloudPulling = false; setCloudStatus('غير متصل', false); if (showToast) msg('تعذر جلب البيانات من السحابة'); }
 }
 
-function startCloudLoop() { if (cloudTimer) clearInterval(cloudTimer); const cfg = getCloudCfg(); if (cfg.url) { pullCloud(false); cloudTimer = setInterval(() => pullCloud(false), 12000); } else setCloudStatus('محلي فقط', false); }
+async function startCloudLoop() { await restoreDurableState(); if (cloudTimer) clearInterval(cloudTimer); const cfg = getCloudCfg(); if (cfg.url) { pullCloud(false); cloudTimer = setInterval(() => pullCloud(false), 12000); } else setCloudStatus('محلي + نسخة جهاز', true); }
 $('#cloudSaveBtn').onclick = () => { const url = ($('#cloudDbUrl').value || '').trim(), room = ($('#cloudRoom').value || 'dehar_gsm').trim(); if (!url) return msg('أدخل رابط قاعدة البيانات أولاً'); localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, room })); state._cloudTs = Date.now(); localStorage.setItem(KEY, JSON.stringify(state)); startCloudLoop(); pushCloud(true); };
 $('#cloudSyncNowBtn').onclick = () => pullCloud(true);
 $('#cloudClearBtn').onclick = () => { localStorage.removeItem(CLOUD_CFG_KEY); if (cloudTimer) clearInterval(cloudTimer); setCloudStatus('محلي فقط', false); msg('تم إيقاف المزامنة السحابية'); };
@@ -4894,7 +4971,10 @@ function renderV11() {
   if ($('#diagnosticsList')) $('#diagnosticsList').innerHTML = state.diagnostics.length ? state.diagnostics.slice().reverse().map(x => `<div class="item"><span><b>${escapeHTML(x.model)} — ${escapeHTML(x.fault)}</b><small>الحل: ${escapeHTML(x.solution)}</small>${x.parts ? `<small>القطع: ${escapeHTML(x.parts)}</small>` : ''}</span><div class="hub-actions"><button class="secondary v10-smallbtn" onclick="editSimpleRecord('diagnostics','${String(x.id)}')">تعديل</button><button class="secondary v10-smallbtn" onclick="deleteSimpleRecord('diagnostics','${String(x.id)}')">حذف</button></div></div>`).join('') : '<div class="v11-muted">أضف الأعطال وحلولها لتكوين مرجع سريع داخل المحل.</div>';
 }
 
-$('#cashOpeningSave')?.addEventListener('click', () => { state.cashOpenings[today()] = Math.max(0, +$('#cashOpeningInput').value || 0); addActivity('رصيد بداية الصندوق', fmt(state.cashOpenings[today()])); save(); msg('تم حفظ رصيد بداية اليوم'); });
+function v27OpeningAlreadySet(day=today()){ return Object.prototype.hasOwnProperty.call(state.cashOpenings || {}, day); }
+function v27RefreshOpeningLock(){ const locked=v27OpeningAlreadySet(); ['#v20OpeningCash','#cashOpeningInput'].forEach(sel=>{const el=$(sel);if(el){el.disabled=locked;el.classList.toggle('dg-opening-locked',locked);el.placeholder=locked?'تم تثبيت مبلغ بداية اليوم — يتجدد غداً':'أدخل مبلغ بداية الصندوق (دج)';}}); ['#v20SaveOpeningBtn','#cashOpeningSave'].forEach(sel=>{const b=$(sel);if(b){b.disabled=locked;b.classList.toggle('dg-opening-locked',locked);b.textContent=locked?'🔒 تم تثبيت بداية اليوم':(sel==='#v20SaveOpeningBtn'?'حفظ البداية':'حفظ رصيد البداية');}}); }
+function v27SaveOpeningOnce(inputSelector){ if(v27OpeningAlreadySet()) { v27RefreshOpeningLock(); return msg('🔒 تم تسجيل مبلغ بداية اليوم مسبقاً. لا يمكن تغييره اليوم؛ يتجدد التسجيل غداً.'); } const el=$(inputSelector); if(!el || !String(el.value).trim()) return msg('أدخل مبلغ بداية الصندوق أولاً'); const val=Math.max(0,+el.value||0); state.cashOpenings=state.cashOpenings||{}; state.cashOpenings[today()]=val; if($('#v20OpeningCash')) $('#v20OpeningCash').value=String(val); if($('#cashOpeningInput')) $('#cashOpeningInput').value=String(val); addActivity('تحديد مال بداية اليوم',fmt(val)); save(); v27RefreshOpeningLock(); msg('✅ تم تثبيت مبلغ بداية اليوم. لن يمكن تغييره حتى الغد.'); }
+$('#cashOpeningSave')?.addEventListener('click',()=>v27SaveOpeningOnce('#cashOpeningInput'));
 $('#cashAddIn')?.addEventListener('click', () => { const amt = Math.max(0, +$('#cashMoveAmount').value || 0), lbl = ($('#cashMoveLabel').value || '').trim() || 'إدخال نقدي'; if (!amt) return msg('أدخل مبلغاً صحيحاً'); state.cashEntries.push({ id: Date.now(), date: today(), time: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }), amount: amt, type: 'إدخال', detail: lbl }); $('#cashMoveAmount').value = ''; $('#cashMoveLabel').value = ''; addActivity('إدخال صندوق', lbl + ' · ' + fmt(amt)); save(); msg('تم تسجيل الإدخال'); });
 $('#cashAddOut')?.addEventListener('click', () => { const amt = Math.max(0, +$('#cashMoveAmount').value || 0), lbl = ($('#cashMoveLabel').value || '').trim() || 'إخراج نقدي'; if (!amt) return msg('أدخل مبلغاً صحيحاً'); state.cashEntries.push({ id: Date.now(), date: today(), time: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }), amount: -amt, type: 'إخراج', detail: lbl }); $('#cashMoveAmount').value = ''; $('#cashMoveLabel').value = ''; addActivity('إخراج صندوق', lbl + ' · ' + fmt(amt)); save(); msg('تم تسجيل الإخراج'); });
 $('#cashCloseDay')?.addEventListener('click', () => { const day = today(), opening = +(state.cashOpenings?.[day] || 0), salesCash = state.sales.filter(x => x.date === day).reduce((a, x) => a + (+(x.paid ?? x.total) || 0), 0), repCash = (state.repairs || []).reduce((a, r) => a + (r.payments || []).filter(p => p.date === day).reduce((s, p) => s + (+p.amount || 0), 0), 0), expCash = state.expenses.filter(x => x.date === day).reduce((a, x) => a + (+x.amount || 0), 0), manualSum = (state.cashEntries || []).filter(x => x.date === day).reduce((a, x) => a + (+x.amount || 0), 0), expected = opening + salesCash + repCash - expCash + manualSum; triggerThermalPrint(`<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>ملخص الصندوق — ${day}</b></p><div class="line"></div><p>رصيد البداية: <b>${fmt(opening)}</b></p><p>مقبوضات المبيعات: <b>${fmt(salesCash)}</b></p><p>مقبوضات الإصلاحات: <b>${fmt(repCash)}</b></p><p>المصاريف: <b>${fmt(expCash)}</b></p><p>حركات يدوية: <b>${fmt(manualSum)}</b></p><div class="line"></div><div class="price">${fmt(expected)}</div><p style="text-align:center">الرصيد المتوقع في الصندوق</p></div>`); });
@@ -5273,7 +5353,10 @@ function v20RefreshDrawer() {
   if ($('#v20ShowOpen')) $('#v20ShowOpen').textContent = fmt(d.opening);
   if ($('#v20ShowFinalCash')) $('#v20ShowFinalCash').textContent = fmt(d.finalCashPlusProfit);
   const openInp = $('#v20OpeningCash');
-  if (openInp && document.activeElement !== openInp) openInp.value = d.opening > 0 ? String(d.opening) : '';
+  if (openInp && document.activeElement !== openInp) openInp.value = v27OpeningAlreadySet(d.day) ? String(d.opening) : '';
+  const cashInp = $('#cashOpeningInput');
+  if (cashInp && document.activeElement !== cashInp) cashInp.value = v27OpeningAlreadySet(d.day) ? String(d.opening) : '';
+  v27RefreshOpeningLock();
   const archList = $('#v20ClosingsArchiveList');
   const archives = state.v20Closings || [];
   if (archList) {
@@ -5281,15 +5364,8 @@ function v20RefreshDrawer() {
   }
 }
 
-$('#v20SaveOpeningBtn')?.addEventListener('click', () => {
-  const val = Math.max(0, +($('#v20OpeningCash')?.value) || 0);
-  state.cashOpenings = state.cashOpenings || {};
-  state.cashOpenings[today()] = val;
-  if ($('#cashOpeningInput')) $('#cashOpeningInput').value = val || '';
-  addActivity('تحديد مال بداية اليوم', fmt(val));
-  save();
-  msg('✅ تم حفظ مال بداية اليوم');
-});
+$('#v20SaveOpeningBtn')?.addEventListener('click', () => v27SaveOpeningOnce('#v20OpeningCash'));
+setTimeout(v27RefreshOpeningLock, 0);
 
 $('#v20ArchiveDayBtn')?.addEventListener('click', () => {
   const d = v20ComputeDrawer();
@@ -5510,17 +5586,39 @@ function runAdvancedReport() {
   <div class="hint" style="margin-top:8px">الفترة من <b>${escapeHTML(from)}</b> إلى <b>${escapeHTML(to)}</b> · عدد المبيعات: <b>${sales.length}</b> · الإصلاحات المسلّمة: <b>${reps.length}</b></div>`;
 }
 
-/* Global Search & Theme */
-$('#globalSearch')?.addEventListener('input', e => {
-  const q = (e.target.value || '').trim().toLowerCase(), box = $('#globalSearchResults'); if (!box) return;
-  if (!q) { box.className = 'empty'; box.textContent = 'اكتب للبحث في سجلات المحل.'; return; }
+/* Global Search & Theme — V26: unified, tolerant search across shop records. */
+function v26NormalizeSearch(value) {
+  return String(value ?? '').toLocaleLowerCase('ar')
+    .normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[ـ\s\-_/\.]+/g, ' ').trim();
+}
+function v26HasQuery(values, q) {
+  const hay = v26NormalizeSearch(values.filter(v => v !== null && v !== undefined).join(' '));
+  return q.split(' ').filter(Boolean).every(part => hay.includes(part));
+}
+function v26SearchRender() {
+  const input = $('#globalSearch'), box = $('#globalSearchResults');
+  if (!input || !box) return;
+  const raw = input.value.trim(), q = v26NormalizeSearch(raw);
+  if (!q) { box.className = 'empty'; box.textContent = 'اكتب أي معلومة للبحث في كامل سجلات المحل.'; return; }
   const out = [];
-  (state.products || []).filter(p => `${p.name || ''} ${p.model || ''} ${p.barcode || ''}`.toLowerCase().includes(q)).slice(0, 5).forEach(p => out.push(`<div class="item"><span><b>📦 ${escapeHTML(p.name)}</b><small>متوفر ${p.qty} · بيع ${fmt(p.sell)}</small></span><button type="button" class="secondary v10-smallbtn" onclick="goPage('stock')">المخزون</button></div>`));
-  (state.repairs || []).filter(r => `${r.ticketNo || r.id} ${r.customer || ''} ${r.phone || ''} ${r.device || ''} ${r.imei || ''}`.toLowerCase().includes(q)).slice(0, 5).forEach(r => out.push(`<div class="item"><span><b>🔧 ${escapeHTML(r.device)}</b><small>${escapeHTML(r.customer || 'زبون')} · ${escapeHTML(r.status || '')}</small></span><button type="button" class="secondary v10-smallbtn" onclick="goPage('repairs')">الإصلاحات</button></div>`));
-  (state.customers || []).filter(c => `${c.name || ''} ${c.phone || ''} ${c.description || ''}`.toLowerCase().includes(q)).slice(0, 5).forEach(c => out.push(`<div class="item"><span><b>💳 ${escapeHTML(c.name)}</b><small>متبقي ${fmt(c.balance)}</small></span><button type="button" class="secondary v10-smallbtn" onclick="goPage('more')">الكريدي</button></div>`));
+  const addGroup = (title, rows) => {
+    if (!rows.length) return;
+    out.push(`<div class="v26-result-group">${title} · ${rows.length}</div>`, ...rows);
+  };
+  const result = (icon,title,meta,page,extra='') => `<div class="v26-result"><div class="v26-result-main"><b>${icon} ${escapeHTML(title || '—')}</b><small>${escapeHTML(meta)}${extra ? ' · '+escapeHTML(extra) : ''}</small></div><button type="button" class="secondary v26-result-action" onclick="goPage('${page}')">فتح القسم</button></div>`;
+  addGroup('المنتجات والمخزون', (state.products||[]).filter(p=>v26HasQuery([p.name,p.model,p.barcode,p.category,p.brand,p.id],q)).slice(0,15).map(p=>result('📦',p.name,`المخزون: ${p.qty ?? 0} · بيع: ${fmt(p.sell)}`,'stock',p.model||p.barcode||'')));
+  addGroup('الإصلاحات', (state.repairs||[]).filter(r=>v26HasQuery([r.ticketNo,r.id,r.customer,r.phone,r.device,r.issue,r.imei,r.status],q)).slice(0,15).map(r=>result('🔧',r.device,`${r.customer||'زبون'} · ${r.status||'قيد الإصلاح'} · ${r.ticketNo||r.id}`, 'repairs',`الباقي ${fmt(Math.max(0,(+r.price||0)-(+r.paid||0)))}`)));
+  addGroup('الزبائن', (state.customers||[]).filter(c=>v26HasQuery([c.name,c.phone,c.description,c.id,c.balance],q)).slice(0,15).map(c=>result('👤',c.name,`الهاتف: ${c.phone||'—'} · الرصيد: ${fmt(c.balance)}`,'more')));
+  addGroup('المبيعات', (state.sales||[]).filter(x=>v26HasQuery([x.name,x.customer,x.date,x.id,x.productId,x.price,x.total],q)).slice(0,15).map(x=>result('🧾',x.name,`${x.date||''} · ${fmt(x.total)} · ${x.customer||'بيع مباشر'}`,'sell')));
+  addGroup('المصاريف', (state.expenses||[]).filter(x=>v26HasQuery([x.name,x.title,x.category,x.note,x.date,x.id,x.amount],q)).slice(0,10).map(x=>result('💸',x.name||x.title||x.category,`${x.date||''} · ${fmt(x.amount)}`,'more')));
+  addGroup('حركات المخزون والمشتريات', [...(state.inventoryMoves||[]),...(state.purchases||[])].filter(x=>v26HasQuery([x.name,x.product,x.note,x.supplier,x.date,x.id,x.type,x.qty,x.amount],q)).slice(0,10).map(x=>result('📚',x.name||x.product||x.type||'حركة مخزون',`${x.date||''} · كمية ${x.qty??'—'}`,'stock')));
   box.className = out.length ? '' : 'empty';
-  box.innerHTML = out.length ? out.join('') : 'لا توجد نتائج مطابقة.';
-});
+  box.innerHTML = out.length ? out.join('') : 'لا توجد نتائج. جرّب جزءاً من الاسم أو رقم الهاتف أو آخر أرقام التذكرة.';
+}
+$('#globalSearch')?.addEventListener('input', v26SearchRender);
+$('#clearGlobalSearch')?.addEventListener('click',()=>{const el=$('#globalSearch');if(el){el.value='';v26SearchRender();el.focus();}});
 
 const THEME_KEY = 'dehar_theme_v1';
 function applyTheme() {
