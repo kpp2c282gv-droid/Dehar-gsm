@@ -3208,6 +3208,38 @@ function loadState() {
   }
 }
 
+function normalizeState(rawObj) {
+  const p = rawObj && typeof rawObj === 'object' ? rawObj : {};
+  return {
+    products: Array.isArray(p.products) ? p.products : [],
+    sales: Array.isArray(p.sales) ? p.sales : [],
+    repairs: Array.isArray(p.repairs) ? p.repairs : [],
+    expenses: Array.isArray(p.expenses) ? p.expenses : [],
+    customers: Array.isArray(p.customers) ? p.customers : [],
+    inventoryMoves: Array.isArray(p.inventoryMoves) ? p.inventoryMoves : [],
+    suppliers: Array.isArray(p.suppliers) ? p.suppliers : [],
+    purchases: Array.isArray(p.purchases) ? p.purchases : [],
+    activity: Array.isArray(p.activity) ? p.activity : [],
+    cashEntries: Array.isArray(p.cashEntries) ? p.cashEntries : [],
+    cashOpenings: p.cashOpenings && typeof p.cashOpenings === 'object' && !Array.isArray(p.cashOpenings) ? p.cashOpenings : {},
+    equipment: Array.isArray(p.equipment) ? p.equipment : [],
+    diagnostics: Array.isArray(p.diagnostics) ? p.diagnostics : [],
+    settings: p.settings && typeof p.settings === 'object' && !Array.isArray(p.settings) ? p.settings : {},
+    trash: Array.isArray(p.trash) ? p.trash : [],
+    v20Closings: Array.isArray(p.v20Closings) ? p.v20Closings : [],
+    _cloudTs: Number(p._cloudTs) || 0
+  };
+}
+
+function hasAnyBusinessData(obj) {
+  if (!obj || typeof obj !== 'object') return false;
+  const arrayKeys = ['products', 'sales', 'repairs', 'expenses', 'customers', 'inventoryMoves', 'suppliers', 'purchases', 'cashEntries', 'equipment', 'diagnostics', 'v20Closings'];
+  if (arrayKeys.some(k => Array.isArray(obj[k]) && obj[k].length > 0)) return true;
+  if (obj.cashOpenings && typeof obj.cashOpenings === 'object' && Object.keys(obj.cashOpenings).length > 0) return true;
+  if (obj.settings && typeof obj.settings === 'object' && Object.keys(obj.settings).length > 0) return true;
+  return false;
+}
+
 let state = loadState();
 (state.expenses || []).forEach((x, i) => { if (x.id == null) x.id = 'expense-' + i; });
 (state.equipment || []).forEach((x, i) => { if (x.id == null) x.id = 'equipment-' + i; });
@@ -3263,9 +3295,10 @@ async function restoreDurableState() {
     const backup = await idbReadState();
     const localTs = Number(state._cloudTs) || 0;
     const backupTs = Number(backup && backup._cloudTs) || 0;
-    const localHasData = Object.keys(EMPTY_STATE).some(k => Array.isArray(state[k]) ? state[k].length : state[k] && Object.keys(state[k]).length);
-    if (backup && Array.isArray(backup.products) && (!localHasData || backupTs > localTs)) {
-      state = { ...EMPTY_STATE, ...backup, _cloudTs: backupTs || Date.now() };
+    const localHasData = hasAnyBusinessData(state);
+    const backupHasData = hasAnyBusinessData(backup);
+    if (backup && backupHasData && (!localHasData || backupTs > localTs)) {
+      state = normalizeState({ ...backup, _cloudTs: backupTs || Date.now() });
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
       render();
       msg('تم استرجاع أحدث نسخة محفوظة على الجهاز ✓');
@@ -4243,13 +4276,16 @@ function render() {
 }
 
 function save() {
+  state._cloudTs = Date.now();
+  let localSaved = false;
   try {
-    state._cloudTs = Date.now();
     localStorage.setItem(KEY, JSON.stringify(state));
-    idbWriteState(state).catch(() => {});
-  } catch (_) {
-    msg('⚠️ تعذر حفظ البيانات محلياً؛ صدّر نسخة احتياطية وقلّل حجم الصور');
-  }
+    localSaved = true;
+  } catch (_) {}
+  idbWriteState(state).catch(() => {
+    if (!localSaved) msg('⚠️ تعذر حفظ البيانات محلياً؛ صدّر نسخة احتياطية وقلّل حجم الصور');
+  });
+  try { makeAutoBackup(false); } catch (_) {}
   render();
   if (typeof pushCloud === 'function') pushCloud(false);
 }
@@ -4580,7 +4616,12 @@ window.repairActions = id => {
   const action = prompt('اختر العملية:\n1 تعديل السعر الإجمالي\n2 إرسال رسالة WhatsApp للزبون');
   if (action === '1') {
     const v = prompt('السعر الإجمالي الجديد بالدج:', String(r.price || 0));
-    if (v !== null && v.trim() !== '' && Number.isFinite(+v) && +v >= 0) { r.price = +v; save(); msg('تم تحديث السعر'); }
+    if (v !== null && v.trim() !== '' && Number.isFinite(+v) && +v >= 0) {
+      r.price = +v;
+      addActivity('تعديل سعر إصلاح', (r.ticketNo || r.device || r.id) + ' ← ' + fmt(r.price));
+      save();
+      msg('✅ تم تحديث السعر وحفظ التعديل');
+    }
   } else if (action === '2') {
     const phone = prompt('رقم واتساب الزبون:', r.phone || '');
     if (phone !== null) {
@@ -4852,13 +4893,18 @@ $('#export').onclick = () => {
 $('#importFile').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
-    const parsed = JSON.parse(await f.text());
-    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.products) || !Array.isArray(parsed.sales) || !Array.isArray(parsed.repairs) || !Array.isArray(parsed.expenses)) {
+    const rawText = (await f.text()).replace(/^﻿/, '').trim();
+    const parsed = JSON.parse(rawText);
+    const payload = (parsed && typeof parsed === 'object' && parsed.data && typeof parsed.data === 'object' && Array.isArray(parsed.data.products)) ? parsed.data : parsed;
+    if (!payload || typeof payload !== 'object' || !Array.isArray(payload.products) || !Array.isArray(payload.sales) || !Array.isArray(payload.repairs) || !Array.isArray(payload.expenses)) {
       return msg('⚠️ ملف نسخة احتياطية غير صالح');
     }
-    state = { ...EMPTY_STATE, ...parsed, products: parsed.products, sales: parsed.sales, repairs: parsed.repairs, expenses: parsed.expenses, customers: Array.isArray(parsed.customers) ? parsed.customers : [], inventoryMoves: Array.isArray(parsed.inventoryMoves) ? parsed.inventoryMoves : [], suppliers: Array.isArray(parsed.suppliers) ? parsed.suppliers : [], purchases: Array.isArray(parsed.purchases) ? parsed.purchases : [], activity: Array.isArray(parsed.activity) ? parsed.activity : [], cashEntries: Array.isArray(parsed.cashEntries) ? parsed.cashEntries : [], cashOpenings: parsed.cashOpenings && typeof parsed.cashOpenings === 'object' ? parsed.cashOpenings : {}, equipment: Array.isArray(parsed.equipment) ? parsed.equipment : [], diagnostics: Array.isArray(parsed.diagnostics) ? parsed.diagnostics : [], settings: parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}, trash: Array.isArray(parsed.trash) ? parsed.trash : [], v20Closings: Array.isArray(parsed.v20Closings) ? parsed.v20Closings : [] };
-    save(); msg('✅ تم استيراد النسخة الاحتياطية');
-  } catch (_) { msg('⚠️ تعذر قراءة الملف'); }
+    if (hasAnyBusinessData(state)) makeAutoBackup(true);
+    state = normalizeState(payload);
+    addActivity('استيراد نسخة JSON', f.name || 'نسخة احتياطية');
+    save();
+    msg(`✅ تم استرجاع النسخة (${state.products.length} منتج · ${state.repairs.length} إصلاح · ${state.sales.length} بيع)`);
+  } catch (_) { msg('⚠️ تعذر قراءة ملف JSON'); }
   e.target.value = '';
 };
 
@@ -4874,8 +4920,9 @@ $('#restoreBackup').onclick = () => {
   const found = readAutoBackups().find(x => String(x.id || x.date) === String(pick));
   if (!found || !found.data) return msg('لم يتم العثور على النسخة');
   if (!confirm('استعادة النسخة من تاريخ ' + found.date + '؟')) return;
-  state = { ...EMPTY_STATE, ...found.data };
-  save(); msg('تمت الاستعادة');
+  state = normalizeState(found.data);
+  addActivity('استعادة نسخة محلية', found.date);
+  save(); msg('✅ تمت الاستعادة بنجاح');
 };
 $('#runReport').onclick = runAdvancedReport;
 $('#stockFilter').addEventListener('input', render);
@@ -4901,43 +4948,94 @@ function getCloudCfg() { try { return JSON.parse(localStorage.getItem(CLOUD_CFG_
 function setCloudStatus(text, ok) { const el = $('#cloudStatus'); if (!el) return; el.textContent = text; el.style.color = ok ? 'var(--emerald)' : ''; }
 function cloudUrl(cfg) { const base = (cfg.url || '').replace(/\/+$/, ''); const room = (cfg.room || 'dehar_gsm').replace(/[^a-zA-Z0-9_-]/g, '_'); return base ? `${base}/dehar_rooms/${room}.json` : ''; }
 
+let cloudPushing = false;
 async function pushCloud(showToast) {
-  const cfg = getCloudCfg(); const url = cloudUrl(cfg); if (!url || cloudPulling) return;
+  const cfg = getCloudCfg(); const url = cloudUrl(cfg); if (!url || cloudPulling || cloudPushing) return;
+  cloudPushing = true;
   try {
     state._cloudTs = state._cloudTs || Date.now();
     const res = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state) });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     setCloudStatus('متصل ✓', true);
     if (showToast) msg('تمت المزامنة مع السحابة');
-  } catch (_) { setCloudStatus('تعذر الرفع', false); if (showToast) msg('تعذر الاتصال بقاعدة البيانات'); }
+  } catch (_) {
+    setCloudStatus('تعذر الرفع (البيانات محفوظة محلياً)', false);
+    if (showToast) msg('تعذر الاتصال بقاعدة البيانات؛ بياناتك محفوظة محلياً بأمان');
+  } finally {
+    cloudPushing = false;
+  }
 }
 
 async function pullCloud(showToast) {
   const cfg = getCloudCfg(); const url = cloudUrl(cfg); if (!url) { setCloudStatus('محلي فقط', false); return; }
   try {
-    const res = await fetch(url); if (!res.ok) throw new Error('HTTP ' + res.status);
+    const res = await fetch(url, { cache: 'no-store' }); if (!res.ok) throw new Error('HTTP ' + res.status);
     const remote = await res.json();
-    if (remote && typeof remote === 'object' && Array.isArray(remote.products)) {
-      const localTs = +state._cloudTs || 0, remoteTs = +remote._cloudTs || 0;
-      if (remoteTs > localTs) {
+    if (remote && typeof remote === 'object' && !Array.isArray(remote)) {
+      const normalizedRemote = normalizeState(remote);
+      const localHasData = hasAnyBusinessData(state);
+      const remoteHasData = hasAnyBusinessData(normalizedRemote);
+      if (!remoteHasData && localHasData) {
+        await pushCloud(false);
+        setCloudStatus('متصل ✓', true);
+        if (showToast) msg('تم الحفاظ على بياناتك المحلية ورفعها للسحابة');
+        return;
+      }
+      if (!remoteHasData && !localHasData) {
+        setCloudStatus('متصل ✓', true);
+        if (showToast) msg('قاعدة البيانات متصلة وجاهزة');
+        return;
+      }
+      const localTs = +state._cloudTs || 0, remoteTs = +normalizedRemote._cloudTs || 0;
+      if ((!localHasData && remoteHasData) || remoteTs > localTs) {
         cloudPulling = true;
-        state = { ...EMPTY_STATE, ...remote, _cloudTs: remoteTs };
-        localStorage.setItem(KEY, JSON.stringify(state));
+        state = { ...normalizedRemote, _cloudTs: remoteTs || Date.now() };
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
         idbWriteState(state).catch(() => {});
         render();
         cloudPulling = false;
         if (showToast) msg('تم جلب أحدث البيانات من السحابة');
-      } else if (localTs > remoteTs) { await pushCloud(false); if (showToast) msg('تم رفع بياناتك الأحدث إلى السحابة'); }
-      else if (showToast) msg('البيانات متطابقة بالفعل');
-    } else if (showToast) { await pushCloud(true); }
+      } else if (localTs > remoteTs) {
+        await pushCloud(false);
+        if (showToast) msg('تم رفع بياناتك الأحدث إلى السحابة');
+      } else if (showToast) {
+        msg('البيانات متطابقة بالفعل');
+      }
+    } else if (hasAnyBusinessData(state)) {
+      await pushCloud(showToast);
+    }
     setCloudStatus('متصل ✓', true);
-  } catch (_) { cloudPulling = false; setCloudStatus('غير متصل', false); if (showToast) msg('تعذر جلب البيانات من السحابة'); }
+  } catch (_) {
+    cloudPulling = false;
+    setCloudStatus('غير متصل (البيانات المحلية محفوظة)', false);
+    if (showToast) msg('تعذر الاتصال بالسحابة؛ بياناتك الحالية محفوظة ولم تتأثر');
+  }
 }
 
-async function startCloudLoop() { await restoreDurableState(); if (cloudTimer) clearInterval(cloudTimer); const cfg = getCloudCfg(); if (cfg.url) { pullCloud(false); cloudTimer = setInterval(() => pullCloud(false), 12000); } else setCloudStatus('محلي + نسخة جهاز', true); }
-$('#cloudSaveBtn').onclick = () => { const url = ($('#cloudDbUrl').value || '').trim(), room = ($('#cloudRoom').value || 'dehar_gsm').trim(); if (!url) return msg('أدخل رابط قاعدة البيانات أولاً'); localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, room })); state._cloudTs = Date.now(); localStorage.setItem(KEY, JSON.stringify(state)); startCloudLoop(); pushCloud(true); };
+async function startCloudLoop() {
+  await restoreDurableState();
+  if (cloudTimer) clearInterval(cloudTimer);
+  const cfg = getCloudCfg();
+  if (cfg.url) {
+    await pullCloud(false);
+    cloudTimer = setInterval(() => pullCloud(false), 12000);
+  } else {
+    setCloudStatus('محلي + نسخة جهاز', true);
+  }
+}
+$('#cloudSaveBtn').onclick = async () => {
+  const url = ($('#cloudDbUrl').value || '').trim(), room = ($('#cloudRoom').value || 'dehar_gsm').trim();
+  if (!url) return msg('أدخل رابط قاعدة البيانات أولاً');
+  if (!/^https:\/\/.+/i.test(url)) return msg('يجب أن يبدأ رابط Firebase بـ https://');
+  localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, room }));
+  if (!hasAnyBusinessData(state)) state._cloudTs = 0;
+  await startCloudLoop();
+  if (hasAnyBusinessData(state)) await pushCloud(true);
+};
 $('#cloudSyncNowBtn').onclick = () => pullCloud(true);
 $('#cloudClearBtn').onclick = () => { localStorage.removeItem(CLOUD_CFG_KEY); if (cloudTimer) clearInterval(cloudTimer); setCloudStatus('محلي فقط', false); msg('تم إيقاف المزامنة السحابية'); };
+window.addEventListener('online', () => { if (getCloudCfg().url) pullCloud(false); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && getCloudCfg().url) pullCloud(false); });
 
 /* V11 Tools */
 function renderV11() {
