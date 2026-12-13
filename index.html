@@ -116,108 +116,10 @@ body.light-mode {
   font-variant-numeric: tabular-nums;
 }
 
-/* ==========================================================================
-   DEHAR GSM · TOP MOVING TICKER BAR
-   ========================================================================== */
-.dg-top-ticker {
-  position: sticky;
-  top: 0;
-  z-index: 55;
-  width: 100%;
-  height: 36px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  background: linear-gradient(90deg, rgba(16, 19, 24, 0.96), rgba(23, 27, 34, 0.96));
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line-strong);
-  color: var(--ink-0);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-body.light-mode .dg-top-ticker {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.97), rgba(248, 250, 252, 0.97));
-  color: var(--ink-0);
-}
-
-.dg-ticker-track {
-  display: flex;
-  width: max-content;
-  animation: dgTickerScroll 30s linear infinite;
-}
-
-.dg-top-ticker:hover .dg-ticker-track {
-  animation-play-state: paused;
-}
-
-.dg-ticker-group {
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-.dg-ticker-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0 10px;
-}
-
-.dg-ticker-item strong {
-  color: var(--ember);
-  font-weight: 900;
-}
-
-.dg-ticker-sep {
-  color: var(--cyan);
-  opacity: 0.65;
-  padding: 0 2px;
-}
-
-.dg-ticker-copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 24px;
-  padding: 2px 8px;
-  margin-inline-start: 4px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line-strong);
-  background: var(--ember-soft);
-  color: var(--ember);
-  box-shadow: none;
-  font-size: 10.5px;
-  font-weight: 800;
-}
-
-.dg-ticker-copy-btn:hover {
-  transform: none;
-  filter: brightness(1.08);
-}
-
-@keyframes dgTickerScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(50%); }
-}
-
-@media print {
-  .dg-top-ticker {
-    display: none !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dg-ticker-track {
-    animation: none;
-  }
-}
-
 /* Top Atelier Header */
 .v25-header {
   position: sticky;
-  top: 36px;
+  top: 0;
   z-index: 40;
   background: var(--bg-elevated);
   backdrop-filter: blur(18px);
@@ -1994,7 +1896,7 @@ input:focus, select:focus, textarea:focus {
 /* Toast */
 .toast {
   position: fixed;
-  top: 96px;
+  top: 72px;
   left: 16px;
   right: 16px;
   margin: 0 auto;
@@ -2164,44 +2066,181 @@ input:focus, select:focus, textarea:focus {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   DEHAR GSM · TOP SIGNAGE BANNER
+   ========================================================================== */
+.dg-top-banner {
+  max-width: 980px;
+  margin: 12px auto 0;
+  padding: 0 14px;
+}
+
+.dg-banner-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(135deg, rgba(255, 122, 26, 0.16), rgba(16, 19, 24, 0.95) 48%, rgba(34, 211, 238, 0.10) 100%);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-card);
+  padding: 14px 16px;
+}
+
+body.light-mode .dg-banner-card {
+  background:
+    linear-gradient(135deg, rgba(234, 88, 12, 0.11), rgba(255, 255, 255, 0.97) 52%, rgba(8, 145, 178, 0.08) 100%);
+}
+
+.dg-banner-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dg-owner-address {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dg-owner-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dg-owner-name {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--ink-0);
+}
+
+.dg-badge-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--ember-soft);
+  color: var(--ember);
+  border: 1px solid var(--line-strong);
+  animation: dgPulseTag 2.6s ease-in-out infinite;
+}
+
+@keyframes dgPulseTag {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.dg-address-text {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.dg-address-text span.dg-loc-pin {
+  color: var(--cyan);
+  font-weight: 900;
+}
+
+.dg-clock-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 8px 13px;
+}
+
+.dg-time-main {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--amber);
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+}
+
+.dg-date-sub {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.dg-spotlight-strip {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dg-spotlight-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-0);
+  flex: 1 1 240px;
+}
+
+.dg-spotlight-pill {
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 10.5px;
+  font-weight: 900;
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  border: 1px solid var(--line-cyan);
+  flex-shrink: 0;
+}
+
+.dg-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dg-mini-btn {
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 11px;
+  border-radius: var(--radius-sm);
+}
+
+@media print {
+  .dg-top-banner {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-badge-glow {
+    animation: none;
+  }
+}
+
 </style>
 </head>
 <body>
-
-<!-- TOP MOVING TICKER BAR -->
-<div class="dg-top-ticker" dir="rtl" aria-label="شريط معلومات المحل المتحرك">
-  <div class="dg-ticker-track">
-    <div class="dg-ticker-group">
-      <span class="dg-ticker-item">⚡ <strong>DEHAR GSM</strong> · ورشة صيانة وبيع</span>
-      <span class="dg-ticker-sep">•</span>
-      <span class="dg-ticker-item">👤 <strong>نورالدين دهار</strong> <span id="dgGreetingTicker">مرحباً بك</span></span>
-      <span class="dg-ticker-sep">•</span>
-      <span class="dg-ticker-item">📍 العنوان: بن عبد المالك رمضان — مستغانم</span>
-      <button type="button" class="dg-ticker-copy-btn" onclick="dgCopyShopAddress()">📋 نسخ العنوان</button>
-      <span class="dg-ticker-sep">•</span>
-      <span class="dg-ticker-item num" id="dgLiveTimeTicker">🕒 --:--:--</span>
-      <span class="dg-ticker-sep">•</span>
-      <span class="dg-ticker-item" id="dgLiveDateTicker">📅 جارٍ تحميل التاريخ...</span>
-      <span class="dg-ticker-sep">•</span>
-      <span class="dg-ticker-item" id="dgSpotlightTicker">صيانة دقيقة، قطع غيار مختارة، ومتابعة فورية للصندوق والمخزون.</span>
-    </div>
-
-    <div class="dg-ticker-group" aria-hidden="true">
-      <span class="dg-ticker-item">⚡ <strong>DEHAR GSM</strong> · ورشة صيانة وبيع</span>
-      <span class="dg-ticker-sep">•</span>
-      <span class="dg-ticker-item">👤 <strong>نورالدين دهار</strong> <span id="dgGreetingTickerDup">مرحباً بك</span></span>
-      <span class="dg-ticker-sep">•</span>
-      <span class="dg-ticker-item">📍 العنوان: بن عبد المالك رمضان — مستغانم</span>
-      <button type="button" class="dg-ticker-copy-btn" onclick="dgCopyShopAddress()">📋 نسخ العنوان</button>
-      <span class="dg-ticker-sep">•</span>
-      <span class="dg-ticker-item num" id="dgLiveTimeTickerDup">🕒 --:--:--</span>
-      <span class="dg-ticker-sep">•</span>
-      <span class="dg-ticker-item" id="dgLiveDateTickerDup">📅 جارٍ تحميل التاريخ...</span>
-      <span class="dg-ticker-sep">•</span>
-      <span class="dg-ticker-item" id="dgSpotlightTickerDup">صيانة دقيقة، قطع غيار مختارة، ومتابعة فورية للصندوق والمخزون.</span>
-    </div>
-  </div>
-</div>
 
 <header class="v25-header">
   <div class="v25-header-inner">
@@ -2224,6 +2263,43 @@ input:focus, select:focus, textarea:focus {
     </div>
   </div>
 </header>
+
+<!-- TOP BANNER SIGNAGE -->
+<div class="dg-top-banner" aria-label="لافتة معلومات المحل والوقت">
+  <div class="dg-banner-card">
+    <div class="dg-banner-top">
+      <div class="dg-owner-address">
+        <div class="dg-owner-line">
+          <span class="dg-owner-name">نورالدين دهار</span>
+          <span class="dg-badge-glow">⚡ DEHAR GSM · ورشة صيانة وبيع</span>
+          <span class="pill" id="dgGreetingBadge">مرحباً بك</span>
+        </div>
+        <div class="dg-address-text">
+          <span class="dg-loc-pin">📍 عنوان المحل:</span>
+          <span>بن عبد المالك رمضان — مستغانم</span>
+        </div>
+      </div>
+
+      <div class="dg-clock-box">
+        <div>
+          <div class="dg-time-main num" id="dgLiveTime">--:--:--</div>
+          <div class="dg-date-sub" id="dgLiveDate">جارٍ تحميل التاريخ...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dg-spotlight-strip">
+      <div class="dg-spotlight-msg">
+        <span class="dg-spotlight-pill">لفتة سريعة</span>
+        <span id="dgSpotlightText">صيانة دقيقة، قطع غيار مختارة، ومتابعة فورية للصندوق والمخزون.</span>
+      </div>
+      <div class="dg-banner-actions">
+        <button type="button" class="secondary dg-mini-btn" id="dgNextSpotlightBtn">🔄 تنويه آخر</button>
+        <button type="button" class="secondary dg-mini-btn" id="dgCopyAddressBtn">📋 نسخ العنوان</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <main class="v25-main">
   <!-- HOME PAGE -->
@@ -3774,9 +3850,7 @@ function maybeNotifyLowStock() {
       const key = 'dehar_low_stock_sent_' + today() + '_' + p.id + '_' + p.qty;
       if (localStorage.getItem(key)) continue;
       localStorage.setItem(key, '1');
-      sendOwnerNotification('low_stock', `⚠️ DEHAR GSM — مخزون منخفض: ${p.name}
-المتوفر: ${p.qty}
-حد التنبيه: ${p.min}`, { productId: p.id, name: p.name, qty: p.qty, min: p.min });
+      sendOwnerNotification('low_stock', `⚠️ DEHAR GSM — مخزون منخفض: ${p.name}\nالمتوفر: ${p.qty}\nحد التنبيه: ${p.min}`, { productId: p.id, name: p.name, qty: p.qty, min: p.min });
     }
   }
 }
@@ -3791,10 +3865,7 @@ async function sendReadyWhatsApp(r) {
   const c = getAutomationCfg();
   const target = normalizePhone(r.phone);
   const rem = Math.max(0, (+r.price || 0) - (+r.paid || 0));
-  const text = `DEHAR GSM ✅
-مرحباً ${r.customer || 'زبوننا الكريم'}، جهازكم (${r.device}) جاهز للاستلام.
-الحالة: جاهز
-المبلغ المتبقي: ${rem} دج.`;
+  const text = `DEHAR GSM ✅\nمرحباً ${r.customer || 'زبوننا الكريم'}، جهازكم (${r.device}) جاهز للاستلام.\nالحالة: جاهز\nالمبلغ المتبقي: ${rem} دج.`;
   if (c.notifyCustomerReady && c.whatsAppWebhook && target) {
     try {
       const res = await fetch(c.whatsAppWebhook, {
@@ -3827,11 +3898,7 @@ window.setRepairStatus = (id, newStatus) => {
   if (newStatus === 'جاهز') {
     const cfg = getAutomationCfg();
     if (cfg.notifyRepairReady !== false) {
-      sendOwnerNotification('repair_ready', `🔧 DEHAR GSM — إصلاح جاهز للاستلام
-التذكرة: ${r.ticketNo || r.id}
-الجهاز: ${r.device}
-الزبون: ${r.customer || '—'}
-المتبقي: ${Math.max(0, (+r.price || 0) - (+r.paid || 0))} دج`, { ticket: r.ticketNo || r.id, device: r.device, customer: r.customer || '', remaining: Math.max(0, (+r.price || 0) - (+r.paid || 0)) });
+      sendOwnerNotification('repair_ready', `🔧 DEHAR GSM — إصلاح جاهز للاستلام\nالتذكرة: ${r.ticketNo || r.id}\nالجهاز: ${r.device}\nالزبون: ${r.customer || '—'}\nالمتبقي: ${Math.max(0, (+r.price || 0) - (+r.paid || 0))} دج`, { ticket: r.ticketNo || r.id, device: r.device, customer: r.customer || '', remaining: Math.max(0, (+r.price || 0) - (+r.paid || 0)) });
     }
     sendReadyWhatsApp(r);
   }
@@ -4225,11 +4292,7 @@ $('#repairForm').onsubmit = e => {
   save();
   const acfg = getAutomationCfg();
   if (acfg.notifyNewRepair) {
-    sendOwnerNotification('new_repair', `🆕 DEHAR GSM — إصلاح جديد
-التذكرة: ${ticketNo}
-الجهاز: ${r.device}
-العطل: ${r.issue || '—'}
-الزبون: ${r.customer || '—'}`, { ticket: ticketNo, device: r.device, issue: r.issue || '', customer: r.customer || '' });
+    sendOwnerNotification('new_repair', `🆕 DEHAR GSM — إصلاح جديد\nالتذكرة: ${ticketNo}\nالجهاز: ${r.device}\nالعطل: ${r.issue || '—'}\nالزبون: ${r.customer || '—'}`, { ticket: ticketNo, device: r.device, issue: r.issue || '', customer: r.customer || '' });
   }
   msg(part ? '✅ سُجل الإصلاح وخُصمت القطعة من المخزون' : '✅ تم تسجيل الإصلاح');
 };
@@ -4438,9 +4501,7 @@ window.editCredit = id => {
 
 window.repairActions = id => {
   const r = state.repairs.find(x => x.id === id); if (!r) return;
-  const action = prompt('اختر العملية:
-1 تعديل السعر الإجمالي
-2 إرسال رسالة WhatsApp للزبون');
+  const action = prompt('اختر العملية:\n1 تعديل السعر الإجمالي\n2 إرسال رسالة WhatsApp للزبون');
   if (action === '1') {
     const v = prompt('السعر الإجمالي الجديد بالدج:', String(r.price || 0));
     if (v !== null && v.trim() !== '' && Number.isFinite(+v) && +v >= 0) { r.price = +v; save(); msg('تم تحديث السعر'); }
@@ -4600,1134 +4661,980 @@ window.recordActions = (kind, id) => {
     addMenuBtn('🧾 طباعة وصل الإصلاح', () => printRepair(id));
     addMenuBtn('🏷️ طباعة ملصق 60×40', () => printRepairLabel(id));
     addMenuBtn('📲 واتساب / تعديل السعر', () => repairActions(id));
-    addMenuBtn('✏️ تعديل بيانات الإصلاح', () => editRepair(id));
-    addMenuBtn('🗑️ حذف الإصلاح', () => deleteRecord('repair', id), true);
+    addMenuBtn('✏️ تعديل بيانات التذكرة', () => editRepair(id));
+    addMenuBtn('🗑️ حذف تذكرة الإصلاح', () => deleteRecord('repair', id), true);
   } else if (kind === 'expense') {
     addMenuBtn('✏️ تعديل المصروف', () => editExpense(id));
     addMenuBtn('🗑️ حذف المصروف', () => deleteRecord('expense', id), true);
   } else if (kind === 'credit') {
-    if ((+item.balance || 0) > 0) addMenuBtn('💳 تسجيل تسديد دين', () => payCredit(id));
-    addMenuBtn('✏️ تعديل الكريدي', () => editCredit(id));
-    addMenuBtn('🗑️ حذف الكريدي', () => deleteRecord('credit', id), true);
+    if ((+item.balance || 0) > 0) addMenuBtn('💵 تسجيل تسديد', () => payCredit(id));
+    addMenuBtn('✏️ تعديل الدين', () => editCredit(id));
+    addMenuBtn('🗑️ حذف الدين', () => deleteRecord('credit', id), true);
   }
-  $('#recordActionMenu').classList.add('open');
+  $('#recordActionMenu')?.classList.add('open');
 };
 
-window.deleteRecord = (kind, id) => {
-  if (!confirm('نقل هذا السجل إلى سلة المحذوفات؟ يمكنك استرجاعه لاحقاً.')) return;
+function deleteRecord(kind, id) {
+  if (!confirm('حذف هذا السجل؟ يمكنك استرجاعه من سلة المحذوفات.')) return;
   if (kind === 'product') {
-    const idx = state.products.findIndex(x => x.id === id);
-    if (idx > -1) { const p = state.products[idx]; moveToTrash('products', p, p.name); addStockMove(p.id, p.name, -(+p.qty || 0), 'حذف منتج', 'نُقل إلى سلة المحذوفات'); state.products.splice(idx, 1); addActivity('حذف منتج', p.name); }
+    const i = state.products.findIndex(x => x.id === id);
+    if (i > -1) { const [removed] = state.products.splice(i, 1); moveToTrash('products', removed, removed.name); addActivity('حذف منتج', removed.name); save(); msg('تم نقل المنتج إلى سلة المحذوفات'); }
   } else if (kind === 'sale') {
-    const idx = state.sales.findIndex(x => x.id === id);
-    if (idx > -1) { const s = state.sales[idx]; moveToTrash('sales', s, `${s.name} (${fmt(s.total)})`); const p = state.products.find(v => v.id === s.productId); if (p) { p.qty += (+s.qty || 0); addStockMove(p.id, p.name, +s.qty || 0, 'إلغاء بيع', 'حذف عملية البيع'); } if (+s.paid > 0) recordCash(-(+s.paid), 'إلغاء بيع', s.name); state.customers = (state.customers || []).filter(c => !(c.sourceType === 'sale' && c.sourceId === s.id)); state.sales.splice(idx, 1); addActivity('حذف بيع', s.name); }
+    const i = state.sales.findIndex(x => x.id === id);
+    if (i > -1) { const [s] = state.sales.splice(i, 1); const p = state.products.find(x => x.id === s.productId || (x.name === s.name)); if (p) { p.qty = (+p.qty || 0) + (+s.qty || 0); addStockMove(p.id, p.name, +s.qty || 0, 'إلغاء بيع', 'حذف عملية بيع'); } if ((+s.paid || 0) > 0) recordCash(-(+s.paid || 0), 'إلغاء مقبوض بيع', s.name); moveToTrash('sales', s, s.name + ' · ' + fmt(s.total)); addActivity('حذف عملية بيع', s.name); save(); msg('تم حذف البيع وإرجاع الكمية للمخزون'); }
   } else if (kind === 'repair') {
-    const idx = state.repairs.findIndex(x => x.id === id);
-    if (idx > -1) { const r = state.repairs[idx]; moveToTrash('repairs', r, `${r.ticketNo || r.id} · ${r.device}`); (r.partsUsed || []).forEach(u => { const p = state.products.find(v => String(v.id) === String(u.productId)); if (p) { p.qty += (+u.qty || 0); addStockMove(p.id, p.name, +u.qty || 0, 'إرجاع قطعة', 'حذف الإصلاح ' + (r.ticketNo || r.id)); } }); if (+r.paid > 0) recordCash(-(+r.paid), 'إلغاء دفعة إصلاح', r.ticketNo || r.device); state.repairs.splice(idx, 1); addActivity('حذف إصلاح', r.ticketNo || String(r.id)); }
+    const i = state.repairs.findIndex(x => x.id === id);
+    if (i > -1) { const [r] = state.repairs.splice(i, 1); (r.partsUsed || []).forEach(u => { const p = state.products.find(x => String(x.id) === String(u.productId)); if (p) { p.qty = (+p.qty || 0) + (+u.qty || 0); addStockMove(p.id, p.name, +u.qty || 0, 'إرجاع قطعة إصلاح', 'حذف تذكرة ' + (r.ticketNo || r.id)); } }); if ((+r.paid || 0) > 0) recordCash(-(+r.paid || 0), 'إلغاء مقبوض إصلاح', r.ticketNo || r.device); moveToTrash('repairs', r, (r.ticketNo || r.id) + ' · ' + r.device); addActivity('حذف إصلاح', r.ticketNo || String(id)); save(); msg('تم حذف تذكرة الإصلاح'); }
   } else if (kind === 'expense') {
-    const idx = state.expenses.findIndex(x => x.id === id);
-    if (idx > -1) { const ex = state.expenses[idx]; moveToTrash('expenses', ex, `${ex.label} (${fmt(ex.amount)})`); if (+ex.amount > 0) recordCash(+ex.amount, 'إلغاء مصروف', ex.label); state.expenses.splice(idx, 1); addActivity('حذف مصروف', ex.label); }
+    const i = state.expenses.findIndex(x => x.id === id);
+    if (i > -1) { const [removed] = state.expenses.splice(i, 1); if ((+removed.amount || 0) > 0) recordCash(+removed.amount, 'إلغاء مصروف', removed.label); moveToTrash('expenses', removed, removed.label + ' · ' + fmt(removed.amount)); addActivity('حذف مصروف', removed.label); save(); msg('تم حذف المصروف'); }
   } else if (kind === 'credit') {
-    const idx = (state.customers || []).findIndex(x => x.id === id);
-    if (idx > -1) { const c = state.customers[idx]; moveToTrash('customers', c, `${c.name} (${fmt(c.balance)})`); state.customers.splice(idx, 1); addActivity('حذف كريدي', c.name); }
+    state.customers = state.customers || [];
+    const i = state.customers.findIndex(x => x.id === id);
+    if (i > -1) { const [removed] = state.customers.splice(i, 1); moveToTrash('customers', removed, removed.name + ' · ' + fmt(removed.balance)); addActivity('حذف كريدي', removed.name); save(); msg('تم حذف سجل الكريدي'); }
   }
-  save();
-  msg('تم النقل إلى سلة المحذوفات');
-};
+}
 
-window.deleteSimpleRecord = (col, id) => {
-  const arr = state[col] || [];
-  const idx = arr.findIndex(x => String(x.id) === String(id));
-  if (idx === -1) return;
-  if (!confirm('نقل هذا السجل إلى سلة المحذوفات؟')) return;
-  const item = arr[idx];
-  moveToTrash(col, item, item.name || item.productName || item.label || item.model || 'سجل');
-  arr.splice(idx, 1);
-  addActivity('حذف سجل', TRASH_LABELS[col] || col);
-  save();
-  msg('تم النقل إلى سلة المحذوفات');
-};
-
-window.editSimpleRecord = (col, id) => {
-  const arr = state[col] || [];
-  const x = arr.find(v => String(v.id) === String(id));
-  if (!x) return;
-  if (col === 'equipment') {
-    const name = prompt('اسم المعدة:', x.name || ''); if (name === null) return;
-    const cost = askNonNegative('سعر الشراء (دج)', x.cost || 0); if (cost === null) return;
-    const notes = prompt('الحالة / ملاحظات:', x.notes || ''); if (notes === null) return;
-    x.name = name.trim(); x.cost = cost; x.notes = notes.trim();
-  } else if (col === 'diagnostics') {
-    const model = prompt('موديل الهاتف:', x.model || ''); if (model === null) return;
-    const fault = prompt('العطل:', x.fault || ''); if (fault === null) return;
-    const solution = prompt('الحل الذي نجح:', x.solution || ''); if (solution === null) return;
-    const parts = prompt('القطع / ملاحظات:', x.parts || ''); if (parts === null) return;
-    x.model = model.trim(); x.fault = fault.trim(); x.solution = solution.trim(); x.parts = parts.trim();
-  } else if (col === 'suppliers') {
-    const name = prompt('اسم المورد:', x.name || ''); if (name === null) return;
-    const phone = prompt('هاتف المورد:', x.phone || ''); if (phone === null) return;
-    const balance = askNonNegative('رصيد المستحقات للمورد (دج)', x.balance || 0); if (balance === null) return;
-    x.name = name.trim(); x.phone = phone.trim(); x.balance = balance;
-  } else if (col === 'purchases') {
-    const supplier = prompt('اسم المورد:', x.supplier || ''); if (supplier === null) return;
-    const productName = prompt('اسم المنتج:', x.productName || ''); if (productName === null) return;
-    const unitCost = askNonNegative('سعر الشراء للوحدة (دج)', x.unitCost || 0); if (unitCost === null) return;
-    const qty = Math.max(1, +x.qty || 1);
-    const oldTotal = +x.total || 0;
-    const newTotal = qty * unitCost;
-    const diff = newTotal - oldTotal;
-    x.supplier = supplier.trim(); x.productName = productName.trim(); x.unitCost = unitCost; x.total = newTotal;
-    const sup = (state.suppliers || []).find(s => s.name.toLowerCase() === x.supplier.toLowerCase());
-    if (sup && diff) sup.balance = Math.max(0, (+sup.balance || 0) + diff);
+window.editSimpleRecord = function (type, id) {
+  if (type === 'suppliers') {
+    const s = (state.suppliers || []).find(x => String(x.id) === String(id)); if (!s) return;
+    const name = prompt('اسم المورّد:', s.name || ''); if (name === null || !name.trim()) return;
+    const phone = prompt('رقم هاتف المورّد:', s.phone || ''); if (phone === null) return;
+    const bal = askNonNegative('الرصيد المستحق للمورّد (دج)', s.balance || 0); if (bal === null) return;
+    s.name = name.trim(); s.phone = phone.trim(); s.balance = bal; s.lastDate = today();
+    addActivity('تعديل مورّد', s.name); save(); msg('تم تحديث بيانات المورّد');
+  } else if (type === 'purchases') {
+    const p = (state.purchases || []).find(x => String(x.id) === String(id)); if (!p) return;
+    const qty = askNonNegative('الكمية المشتراة', p.qty); if (qty === null || qty < 1) return;
+    const unitCost = askNonNegative('سعر الشراء للوحدة (دج)', p.unitCost); if (unitCost === null) return;
+    const paid = askNonNegative('المبلغ المدفوع للمورّد (دج)', p.paid || 0); if (paid === null) return;
+    const newTotal = qty * unitCost; if (paid > newTotal) return msg('المدفوع أكبر من إجمالي الفاتورة');
+    const qtyDiff = qty - (+p.qty || 0);
+    const prod = state.products.find(x => String(x.id) === String(p.productId) || x.name === p.productName);
+    if (prod && qtyDiff !== 0) { if ((+prod.qty || 0) + qtyDiff < 0) return msg('الكمية في المخزون لا تكفي لتقليل الفاتورة'); prod.qty = (+prod.qty || 0) + qtyDiff; addStockMove(prod.id, prod.name, qtyDiff, 'تعديل فاتورة شراء', p.supplier || ''); }
+    const oldDue = Math.max(0, (+p.total || 0) - (+p.paid || 0));
+    const newDue = Math.max(0, newTotal - paid);
+    const sup = (state.suppliers || []).find(s => s.name === p.supplier);
+    if (sup) sup.balance = Math.max(0, (+sup.balance || 0) - oldDue + newDue);
+    const paidDiff = paid - (+p.paid || 0);
+    if (paidDiff) recordCash(-paidDiff, 'تسوية تعديل شراء', p.productName || '');
+    p.qty = qty; p.unitCost = unitCost; p.total = newTotal; p.paid = paid; p.due = newDue;
+    addActivity('تعديل فاتورة شراء', (p.productName || '') + ' · ' + fmt(newTotal)); save(); msg('تم تعديل فاتورة الشراء');
+  } else if (type === 'equipment') {
+    const eq = (state.equipment || []).find(x => String(x.id) === String(id)); if (!eq) return;
+    const name = prompt('اسم الأداة / المعدة:', eq.name || ''); if (name === null || !name.trim()) return;
+    const cost = askNonNegative('سعر الشراء (دج)', eq.cost || 0); if (cost === null) return;
+    const notes = prompt('ملاحظات:', eq.notes || ''); if (notes === null) return;
+    eq.name = name.trim(); eq.cost = cost; eq.notes = notes.trim();
+    addActivity('تعديل معدة', eq.name); save(); msg('تم تحديث المعدة');
+  } else if (type === 'diagnostics') {
+    const d = (state.diagnostics || []).find(x => String(x.id) === String(id)); if (!d) return;
+    const model = prompt('موديل الهاتف:', d.model || ''); if (model === null || !model.trim()) return;
+    const fault = prompt('العطل:', d.fault || ''); if (fault === null || !fault.trim()) return;
+    const solution = prompt('الحل:', d.solution || ''); if (solution === null || !solution.trim()) return;
+    const parts = prompt('القطع / ملاحظات:', d.parts || ''); if (parts === null) return;
+    d.model = model.trim(); d.fault = fault.trim(); d.solution = solution.trim(); d.parts = parts.trim();
+    addActivity('تعديل عطل وحل', d.model + ' · ' + d.fault); save(); msg('تم تحديث سجل العطل');
   }
-  addActivity('تعديل سجل', TRASH_LABELS[col] || col);
-  save();
-  msg('✅ تم حفظ التعديل');
 };
 
-/* Reports, Backups, Export/Import & Theme */
-$('#runReport').onclick = () => {
-  const from = $('#reportFrom').value || '0000-00-00';
-  const to = $('#reportTo').value || '9999-99-99';
-  const s = state.sales.filter(x => x.date >= from && x.date <= to);
-  const r = state.repairs.filter(x => x.date >= from && x.date <= to);
-  const e = state.expenses.filter(x => x.date >= from && x.date <= to);
-  const sTot = s.reduce((a, x) => a + (+x.total || 0), 0);
-  const sProf = s.reduce((a, x) => a + (+x.profit || 0), 0);
-  const rPaid = r.reduce((a, x) => a + (+x.paid || 0), 0);
-  const rProf = r.filter(x => x.status === 'تم التسليم' || x.status === 'Livré').reduce((a, x) => a + ((+x.price || 0) - (+x.partsCost || 0)), 0);
-  const eTot = e.reduce((a, x) => a + (+x.amount || 0), 0);
-  const netP = sProf + rProf - eTot;
-  $('#reportResults').innerHTML = `<div class="v10-grid"><div class="v10-stat"><small>إجمالي المبيعات</small><b>${fmt(sTot)}</b></div><div class="v10-stat"><small>ربح المبيعات</small><b>${fmt(sProf)}</b></div><div class="v10-stat"><small>مقبوضات الإصلاحات</small><b>${fmt(rPaid)}</b></div><div class="v10-stat"><small>ربح الإصلاحات المسلمة</small><b>${fmt(rProf)}</b></div><div class="v10-stat"><small>المصاريف</small><b>${fmt(eTot)}</b></div><div class="v10-stat"><small>صافي الربح التقديري</small><b class="${netP >= 0 ? 'v10-positive' : 'v10-negative'}">${fmt(netP)}</b></div></div>`;
+window.deleteSimpleRecord = function (type, id) {
+  if (!confirm('حذف هذا السجل؟ يمكنك استرجاعه من سلة المحذوفات.')) return;
+  if (type === 'suppliers') {
+    const idx = (state.suppliers || []).findIndex(x => String(x.id) === String(id)); if (idx === -1) return;
+    const [removed] = state.suppliers.splice(idx, 1); moveToTrash('suppliers', removed, removed.name);
+  } else if (type === 'purchases') {
+    const idx = (state.purchases || []).findIndex(x => String(x.id) === String(id)); if (idx === -1) return;
+    const [removed] = state.purchases.splice(idx, 1);
+    const prod = state.products.find(x => String(x.id) === String(removed.productId) || x.name === removed.productName);
+    if (prod) { prod.qty = Math.max(0, (+prod.qty || 0) - (+removed.qty || 0)); addStockMove(prod.id, prod.name, -(+removed.qty || 0), 'إلغاء فاتورة شراء', removed.supplier || ''); }
+    const due = Math.max(0, (+removed.total || 0) - (+removed.paid || 0));
+    const sup = (state.suppliers || []).find(s => s.name === removed.supplier);
+    if (sup && due > 0) sup.balance = Math.max(0, (+sup.balance || 0) - due);
+    if ((+removed.paid || 0) > 0) recordCash(+removed.paid, 'إلغاء دفعة شراء', removed.productName || '');
+    moveToTrash('purchases', removed, (removed.productName || 'شراء') + ' · ' + fmt(removed.total));
+  } else if (type === 'equipment') {
+    const idx = (state.equipment || []).findIndex(x => String(x.id) === String(id)); if (idx === -1) return;
+    const [removed] = state.equipment.splice(idx, 1); moveToTrash('equipment', removed, removed.name);
+  } else if (type === 'diagnostics') {
+    const idx = (state.diagnostics || []).findIndex(x => String(x.id) === String(id)); if (idx === -1) return;
+    const [removed] = state.diagnostics.splice(idx, 1); moveToTrash('diagnostics', removed, removed.model + ' · ' + removed.fault);
+  }
+  addActivity('حذف سجل', type); save(); msg('تم نقل السجل إلى سلة المحذوفات');
 };
 
-$('#makeBackup').onclick = () => { makeAutoBackup(true); renderBackupPicker(); msg('تم حفظ نسخة احتياطية'); };
-$('#restoreBackup').onclick = () => {
-  const sel = $('#backupPicker').value;
-  if (!sel) return msg('اختر نسخة أولاً');
-  const arr = readAutoBackups();
-  const hit = arr.find(x => String(x.id || x.date) === sel);
-  if (!hit || !hit.data) return msg('تعذر العثور على النسخة');
-  if (!confirm('استعادة النسخة المؤرخة ' + hit.date + '؟ سيتم حفظ نسخة حالية أولاً.')) return;
-  makeAutoBackup(true);
-  localStorage.setItem(KEY, JSON.stringify(hit.data));
-  state = loadState();
-  save();
-  msg('تمت استعادة النسخة');
-};
-
+/* Export / Import / Reset */
 $('#export').onclick = () => {
-  const b = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(b);
-  a.download = `dehar-gsm-${today()}.json`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  a.href = url; a.download = `dehar-gsm-backup-${today()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  msg('تم تصدير النسخة الاحتياطية');
 };
 
-$('#importFile').onchange = e => {
+$('#importFile').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      const p = JSON.parse(r.result);
-      if (!p || !Array.isArray(p.products)) return msg('ملف غير صالح');
-      makeAutoBackup(true);
-      state = { ...EMPTY_STATE, ...p };
-      save();
-      msg('تم الاستيراد بنجاح');
-    } catch (_) { msg('خطأ في قراءة الملف'); }
-  };
-  r.readAsText(f);
+  try {
+    const parsed = JSON.parse(await f.text());
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.products) || !Array.isArray(parsed.sales) || !Array.isArray(parsed.repairs) || !Array.isArray(parsed.expenses)) {
+      return msg('⚠️ ملف نسخة احتياطية غير صالح');
+    }
+    state = { ...EMPTY_STATE, ...parsed, products: parsed.products, sales: parsed.sales, repairs: parsed.repairs, expenses: parsed.expenses, customers: Array.isArray(parsed.customers) ? parsed.customers : [], inventoryMoves: Array.isArray(parsed.inventoryMoves) ? parsed.inventoryMoves : [], suppliers: Array.isArray(parsed.suppliers) ? parsed.suppliers : [], purchases: Array.isArray(parsed.purchases) ? parsed.purchases : [], activity: Array.isArray(parsed.activity) ? parsed.activity : [], cashEntries: Array.isArray(parsed.cashEntries) ? parsed.cashEntries : [], cashOpenings: parsed.cashOpenings && typeof parsed.cashOpenings === 'object' ? parsed.cashOpenings : {}, equipment: Array.isArray(parsed.equipment) ? parsed.equipment : [], diagnostics: Array.isArray(parsed.diagnostics) ? parsed.diagnostics : [], settings: parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {}, trash: Array.isArray(parsed.trash) ? parsed.trash : [], v20Closings: Array.isArray(parsed.v20Closings) ? parsed.v20Closings : [] };
+    save(); msg('✅ تم استيراد النسخة الاحتياطية');
+  } catch (_) { msg('⚠️ تعذر قراءة الملف'); }
+  e.target.value = '';
 };
 
 $('#reset').onclick = () => {
-  if (!confirm('هل تريد تصفير جميع بيانات المحل؟ سيتم حفظ نسخة احتياطية تلقائية قبل التصفير.')) return;
-  makeAutoBackup(true);
+  if (!confirm('تصفير جميع البيانات الحالية؟')) return;
   state = typeof structuredClone === 'function' ? structuredClone(EMPTY_STATE) : JSON.parse(JSON.stringify(EMPTY_STATE));
-  save();
-  msg('تم تصفير البيانات');
+  save(); msg('تم التصفير');
 };
 
-function applyTheme(t) {
-  document.body.classList.toggle('light-mode', t === 'light');
-  $('#themeToggle').textContent = t === 'light' ? '🌙 داكن' : '☀️ فاتح';
-  localStorage.setItem('dehar_theme', t);
+$('#makeBackup').onclick = () => { makeAutoBackup(true); renderBackupPicker(); msg('تم حفظ نسخة احتياطية محلية'); };
+$('#restoreBackup').onclick = () => {
+  const pick = $('#backupPicker').value; if (!pick) return msg('اختر نسخة أولاً');
+  const found = readAutoBackups().find(x => String(x.id || x.date) === String(pick));
+  if (!found || !found.data) return msg('لم يتم العثور على النسخة');
+  if (!confirm('استعادة النسخة من تاريخ ' + found.date + '؟')) return;
+  state = { ...EMPTY_STATE, ...found.data };
+  save(); msg('تمت الاستعادة');
+};
+$('#runReport').onclick = runAdvancedReport;
+$('#stockFilter').addEventListener('input', render);
+$('#posSearch').addEventListener('input', render);
+$('#repairLookup').addEventListener('input', render);
+
+/* Barcode Scan */
+$('#barcodeScan')?.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const code = e.target.value.trim().toLowerCase(); if (!code) return;
+  const prod = state.products.find(p => (p.barcode || '').trim().toLowerCase() === code || String(p.id) === code);
+  e.target.value = '';
+  if (!prod) return msg('لم يتم العثور على منتج بهذا الباركود');
+  if ((+prod.qty || 0) <= 0) return msg('المنتج غير متوفر في المخزون');
+  openSaleModal(prod.id);
+});
+
+/* Cloud Sync */
+const CLOUD_CFG_KEY = 'dehar_cloud_cfg_v1';
+let cloudTimer = null, cloudPulling = false;
+function getCloudCfg() { try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}'); } catch (_) { return {}; } }
+function setCloudStatus(text, ok) { const el = $('#cloudStatus'); if (!el) return; el.textContent = text; el.style.color = ok ? 'var(--emerald)' : ''; }
+function cloudUrl(cfg) { const base = (cfg.url || '').replace(/\/+$/, ''); const room = (cfg.room || 'dehar_gsm').replace(/[^a-zA-Z0-9_-]/g, '_'); return base ? `${base}/dehar_rooms/${room}.json` : ''; }
+
+async function pushCloud(showToast) {
+  const cfg = getCloudCfg(); const url = cloudUrl(cfg); if (!url || cloudPulling) return;
+  try {
+    state._cloudTs = state._cloudTs || Date.now();
+    const res = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    setCloudStatus('متصل ✓', true);
+    if (showToast) msg('تمت المزامنة مع السحابة');
+  } catch (_) { setCloudStatus('تعذر الرفع', false); if (showToast) msg('تعذر الاتصال بقاعدة البيانات'); }
 }
 
-$('#themeToggle').onclick = () => applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
+async function pullCloud(showToast) {
+  const cfg = getCloudCfg(); const url = cloudUrl(cfg); if (!url) { setCloudStatus('محلي فقط', false); return; }
+  try {
+    const res = await fetch(url); if (!res.ok) throw new Error('HTTP ' + res.status);
+    const remote = await res.json();
+    if (remote && typeof remote === 'object' && Array.isArray(remote.products)) {
+      const localTs = +state._cloudTs || 0, remoteTs = +remote._cloudTs || 0;
+      if (remoteTs > localTs) {
+        cloudPulling = true;
+        state = { ...EMPTY_STATE, ...remote, _cloudTs: remoteTs };
+        localStorage.setItem(KEY, JSON.stringify(state));
+        render();
+        cloudPulling = false;
+        if (showToast) msg('تم جلب أحدث البيانات من السحابة');
+      } else if (localTs > remoteTs) { await pushCloud(false); if (showToast) msg('تم رفع بياناتك الأحدث إلى السحابة'); }
+      else if (showToast) msg('البيانات متطابقة بالفعل');
+    } else if (showToast) { await pushCloud(true); }
+    setCloudStatus('متصل ✓', true);
+  } catch (_) { cloudPulling = false; setCloudStatus('غير متصل', false); if (showToast) msg('تعذر جلب البيانات من السحابة'); }
+}
+
+function startCloudLoop() { if (cloudTimer) clearInterval(cloudTimer); const cfg = getCloudCfg(); if (cfg.url) { pullCloud(false); cloudTimer = setInterval(() => pullCloud(false), 12000); } else setCloudStatus('محلي فقط', false); }
+$('#cloudSaveBtn').onclick = () => { const url = ($('#cloudDbUrl').value || '').trim(), room = ($('#cloudRoom').value || 'dehar_gsm').trim(); if (!url) return msg('أدخل رابط قاعدة البيانات أولاً'); localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, room })); state._cloudTs = Date.now(); localStorage.setItem(KEY, JSON.stringify(state)); startCloudLoop(); pushCloud(true); };
+$('#cloudSyncNowBtn').onclick = () => pullCloud(true);
+$('#cloudClearBtn').onclick = () => { localStorage.removeItem(CLOUD_CFG_KEY); if (cloudTimer) clearInterval(cloudTimer); setCloudStatus('محلي فقط', false); msg('تم إيقاف المزامنة السحابية'); };
+
+/* V11 Tools */
+function renderV11() {
+  const day = today();
+  state.cashOpenings = state.cashOpenings || {};
+  state.cashEntries = state.cashEntries || [];
+  state.equipment = state.equipment || [];
+  state.diagnostics = state.diagnostics || [];
+  state.settings = state.settings || {};
+  const opening = +state.cashOpenings[day] || 0;
+  if ($('#cashOpeningInput') && document.activeElement !== $('#cashOpeningInput')) $('#cashOpeningInput').value = opening || '';
+  const salesCash = state.sales.filter(x => x.date === day).reduce((a, x) => a + (+(x.paid ?? x.total) || 0), 0);
+  const repCash = (state.repairs || []).reduce((a, r) => a + (r.payments || []).filter(p => p.date === day).reduce((s, p) => s + (+p.amount || 0), 0), 0);
+  const expCash = state.expenses.filter(x => x.date === day).reduce((a, x) => a + (+x.amount || 0), 0);
+  const manualMoves = state.cashEntries.filter(x => x.date === day);
+  const manualSum = manualMoves.reduce((a, x) => a + (+x.amount || 0), 0);
+  const expected = opening + salesCash + repCash - expCash + manualSum;
+  if ($('#cashSummary')) $('#cashSummary').innerHTML = `<div class="v11-grid"><div class="v11-card"><small>رصيد بداية اليوم</small><b>${fmt(opening)}</b></div><div class="v11-card"><small>الرصيد المتوقع في الصندوق</small><b>${fmt(expected)}</b></div></div>`;
+  if ($('#cashMovesList')) $('#cashMovesList').innerHTML = manualMoves.length ? manualMoves.slice().reverse().map(m => `<div class="item"><span><b>${escapeHTML(m.detail || 'حركة صندوق')}</b><small>${escapeHTML(m.type)} · ${escapeHTML(m.time || '')}</small></span><b class="${+m.amount >= 0 ? 'v10-positive' : 'v10-negative'}">${+m.amount >= 0 ? '+' : ''}${fmt(m.amount)}</b></div>`).join('') : '<div class="v11-muted">لا توجد حركات يدوية مسجلة اليوم.</div>';
+  if ($('#dailyGoalInput') && document.activeElement !== $('#dailyGoalInput')) $('#dailyGoalInput').value = state.settings.dailyGoal || '';
+  if ($('#weeklyGoalInput') && document.activeElement !== $('#weeklyGoalInput')) $('#weeklyGoalInput').value = state.settings.weeklyGoal || '';
+  const sp = state.sales.filter(x => x.date === day).reduce((a, x) => a + (+x.profit || 0), 0);
+  const rp = state.repairs.filter(x => x.status === 'تم التسليم' && (x.deliveredAt || x.date) === day).reduce((a, x) => a + ((+x.price || 0) - (+x.partsCost || 0)), 0);
+  const ex = state.expenses.filter(x => x.date === day).reduce((a, x) => a + (+x.amount || 0), 0);
+  const dayProfit = sp + rp - ex;
+  const weekDays = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); weekDays.push(d.toISOString().slice(0, 10)); }
+  const weekProfit = weekDays.reduce((sum, dk) => sum + state.sales.filter(x => x.date === dk).reduce((a, x) => a + (+x.profit || 0), 0) + state.repairs.filter(x => (x.deliveredAt || (x.status === 'تم التسليم' ? x.date : '')) === dk).reduce((a, x) => a + ((+x.price || 0) - (+x.partsCost || 0)), 0) - state.expenses.filter(x => x.date === dk).reduce((a, x) => a + (+x.amount || 0), 0), 0);
+  const dg = +state.settings.dailyGoal || 0, wg = +state.settings.weeklyGoal || 0;
+  if ($('#goalProgress')) $('#goalProgress').innerHTML = `<div class="v11-grid" style="margin-top:8px"><div class="v11-card"><small>ربح اليوم / الهدف</small><b>${fmt(dayProfit)}</b><span class="v11-muted">${dg ? Math.min(100, Math.round(dayProfit / dg * 100)) + '% من ' + fmt(dg) : 'لم يحدد هدف يومي'}</span></div><div class="v11-card"><small>ربح 7 أيام / الهدف</small><b>${fmt(weekProfit)}</b><span class="v11-muted">${wg ? Math.min(100, Math.round(weekProfit / wg * 100)) + '% من ' + fmt(wg) : 'لم يحدد هدف أسبوعي'}</span></div></div>`;
+  if ($('#equipmentList')) $('#equipmentList').innerHTML = state.equipment.length ? state.equipment.slice().reverse().map(x => `<div class="item"><span><b>${escapeHTML(x.name)}</b><small>${escapeHTML(x.notes || '')} · ${escapeHTML(x.date || '')}</small></span><div style="text-align:left"><b>${fmt(x.cost)}</b><div class="hub-actions"><button class="secondary v10-smallbtn" onclick="editSimpleRecord('equipment','${String(x.id)}')">تعديل</button><button class="secondary v10-smallbtn" onclick="deleteSimpleRecord('equipment','${String(x.id)}')">حذف</button></div></div></div>`).join('') : '<div class="v11-muted">لم تُسجّل معدات بعد.</div>';
+  if ($('#diagnosticsList')) $('#diagnosticsList').innerHTML = state.diagnostics.length ? state.diagnostics.slice().reverse().map(x => `<div class="item"><span><b>${escapeHTML(x.model)} — ${escapeHTML(x.fault)}</b><small>الحل: ${escapeHTML(x.solution)}</small>${x.parts ? `<small>القطع: ${escapeHTML(x.parts)}</small>` : ''}</span><div class="hub-actions"><button class="secondary v10-smallbtn" onclick="editSimpleRecord('diagnostics','${String(x.id)}')">تعديل</button><button class="secondary v10-smallbtn" onclick="deleteSimpleRecord('diagnostics','${String(x.id)}')">حذف</button></div></div>`).join('') : '<div class="v11-muted">أضف الأعطال وحلولها لتكوين مرجع سريع داخل المحل.</div>';
+}
+
+$('#cashOpeningSave')?.addEventListener('click', () => { state.cashOpenings[today()] = Math.max(0, +$('#cashOpeningInput').value || 0); addActivity('رصيد بداية الصندوق', fmt(state.cashOpenings[today()])); save(); msg('تم حفظ رصيد بداية اليوم'); });
+$('#cashAddIn')?.addEventListener('click', () => { const amt = Math.max(0, +$('#cashMoveAmount').value || 0), lbl = ($('#cashMoveLabel').value || '').trim() || 'إدخال نقدي'; if (!amt) return msg('أدخل مبلغاً صحيحاً'); state.cashEntries.push({ id: Date.now(), date: today(), time: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }), amount: amt, type: 'إدخال', detail: lbl }); $('#cashMoveAmount').value = ''; $('#cashMoveLabel').value = ''; addActivity('إدخال صندوق', lbl + ' · ' + fmt(amt)); save(); msg('تم تسجيل الإدخال'); });
+$('#cashAddOut')?.addEventListener('click', () => { const amt = Math.max(0, +$('#cashMoveAmount').value || 0), lbl = ($('#cashMoveLabel').value || '').trim() || 'إخراج نقدي'; if (!amt) return msg('أدخل مبلغاً صحيحاً'); state.cashEntries.push({ id: Date.now(), date: today(), time: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }), amount: -amt, type: 'إخراج', detail: lbl }); $('#cashMoveAmount').value = ''; $('#cashMoveLabel').value = ''; addActivity('إخراج صندوق', lbl + ' · ' + fmt(amt)); save(); msg('تم تسجيل الإخراج'); });
+$('#cashCloseDay')?.addEventListener('click', () => { const day = today(), opening = +(state.cashOpenings?.[day] || 0), salesCash = state.sales.filter(x => x.date === day).reduce((a, x) => a + (+(x.paid ?? x.total) || 0), 0), repCash = (state.repairs || []).reduce((a, r) => a + (r.payments || []).filter(p => p.date === day).reduce((s, p) => s + (+p.amount || 0), 0), 0), expCash = state.expenses.filter(x => x.date === day).reduce((a, x) => a + (+x.amount || 0), 0), manualSum = (state.cashEntries || []).filter(x => x.date === day).reduce((a, x) => a + (+x.amount || 0), 0), expected = opening + salesCash + repCash - expCash + manualSum; triggerThermalPrint(`<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>ملخص الصندوق — ${day}</b></p><div class="line"></div><p>رصيد البداية: <b>${fmt(opening)}</b></p><p>مقبوضات المبيعات: <b>${fmt(salesCash)}</b></p><p>مقبوضات الإصلاحات: <b>${fmt(repCash)}</b></p><p>المصاريف: <b>${fmt(expCash)}</b></p><p>حركات يدوية: <b>${fmt(manualSum)}</b></p><div class="line"></div><div class="price">${fmt(expected)}</div><p style="text-align:center">الرصيد المتوقع في الصندوق</p></div>`); });
+$('#saveGoals')?.addEventListener('click', () => { state.settings.dailyGoal = Math.max(0, +$('#dailyGoalInput').value || 0); state.settings.weeklyGoal = Math.max(0, +$('#weeklyGoalInput').value || 0); addActivity('تحديث الأهداف', 'يومي ' + fmt(state.settings.dailyGoal) + ' · أسبوعي ' + fmt(state.settings.weeklyGoal)); save(); msg('تم حفظ أهداف المحل'); });
+$('#equipmentForm')?.addEventListener('submit', e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); state.equipment.push({ id: Date.now(), name: d.name.trim(), cost: +d.cost || 0, date: d.date || today(), notes: (d.notes || '').trim() }); addActivity('إضافة معدة', d.name.trim()); e.target.reset(); $('#equipmentForm [name="date"]').value = today(); save(); msg('تمت إضافة المعدة'); });
+$('#diagnosticForm')?.addEventListener('submit', e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); state.diagnostics.push({ id: Date.now(), model: d.model.trim(), fault: d.fault.trim(), solution: d.solution.trim(), parts: (d.parts || '').trim(), date: today() }); addActivity('حفظ عطل وحل', d.model.trim() + ' · ' + d.fault.trim()); e.target.reset(); save(); msg('تم حفظ الحل في دفتر الأعطال'); });
+
+function hashPin(pin) { let h = 2166136261; for (let i = 0; i < pin.length; i++) { h ^= pin.charCodeAt(i); h = Math.imul(h, 16777619); } return String(h >>> 0); }
+function showLockIfNeeded() { const ov = $('#appLockOverlay'); if (!ov) return; if (state.settings?.pinHash && sessionStorage.getItem('dehar_unlocked') !== '1') { ov.style.display = 'flex'; setTimeout(() => $('#unlockPinInput')?.focus(), 80); } else ov.style.display = 'none'; }
+$('#setAppPin')?.addEventListener('click', () => { const pin = ($('#appPinInput').value || '').trim(); if (!pin) { delete state.settings.pinHash; sessionStorage.removeItem('dehar_unlocked'); $('#appPinInput').value = ''; save(); return msg('تم إلغاء رمز القفل'); } if (!/^\d{4,8}$/.test(pin)) return msg('أدخل 4 إلى 8 أرقام'); state.settings.pinHash = hashPin(pin); sessionStorage.setItem('dehar_unlocked', '1'); $('#appPinInput').value = ''; save(); msg('تم حفظ رمز القفل'); });
+$('#lockAppNow')?.addEventListener('click', () => { if (!state.settings?.pinHash) return msg('عيّن رمزاً أولاً'); sessionStorage.removeItem('dehar_unlocked'); showLockIfNeeded(); });
+$('#unlockAppBtn')?.addEventListener('click', () => { const pin = ($('#unlockPinInput').value || '').trim(); if (hashPin(pin) === state.settings?.pinHash) { sessionStorage.setItem('dehar_unlocked', '1'); $('#unlockPinInput').value = ''; showLockIfNeeded(); msg('مرحباً بك'); } else msg('رمز غير صحيح'); });
+$('#unlockPinInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') $('#unlockAppBtn')?.click(); });
 
 /* Smart Assistant */
-window.openSmartAssistant = () => $('#smartAssistantBg')?.classList.add('open');
-window.closeSmartAssistant = () => $('#smartAssistantBg')?.classList.remove('open');
+window.openSmartAssistant = function () { $('#smartAssistantBg')?.classList.add('open'); setTimeout(() => $('#smartAssistantInput')?.focus(), 80); };
+window.closeSmartAssistant = function () { $('#smartAssistantBg')?.classList.remove('open'); };
+
+function localSmartReply(q) {
+  const s = (q || '').trim(), t = today();
+  const salesToday = state.sales.filter(x => x.date === t);
+  const salesSum = salesToday.reduce((a, x) => a + (+x.total || 0), 0);
+  const salesProf = salesToday.reduce((a, x) => a + (+x.profit || 0), 0);
+  const expSum = state.expenses.filter(x => x.date === t).reduce((a, x) => a + (+x.amount || 0), 0);
+  const repProf = state.repairs.filter(x => x.status === 'تم التسليم' && (x.deliveredAt || x.date) === t).reduce((a, x) => a + ((+x.price || 0) - (+x.partsCost || 0)), 0);
+  const low = state.products.filter(p => +p.qty <= (+p.min || 0));
+  const debts = (state.customers || []).filter(c => +c.balance > 0);
+  const overdue = state.repairs.filter(r => !['تم التسليم', 'Livré'].includes(r.status) && Math.floor((Date.now() - new Date((r.date || t) + 'T12:00:00').getTime()) / 86400000) >= 3);
+  if (/دين|كريدي|مستحق/.test(s)) {
+    if (!debts.length) return 'لا توجد ديون مفتوحة على الزبائن حالياً.';
+    return 'الديون المفتوحة (' + fmt(debts.reduce((a, c) => a + (+c.balance || 0), 0)) + '):\n' + debts.slice(0, 8).map(c => '• ' + c.name + ': ' + fmt(c.balance)).join('\n');
+  }
+  if (/شراء|أشتري|نقص|مخزون/.test(s)) {
+    if (!low.length) return 'المخزون جيد ولا توجد سلع بلغت حد التنبيه.';
+    return 'سلع يُنصح بشراؤها:\n' + low.slice(0, 10).map(p => '• ' + p.name + ' (المتبقي: ' + p.qty + ' / الحد: ' + p.min + ')').join('\n');
+  }
+  if (/إصلاح|متأخر|صيانة/.test(s)) {
+    if (!overdue.length) return 'لا توجد إصلاحات متأخرة لأكثر من 3 أيام.';
+    return 'إصلاحات تحتاج متابعة:\n' + overdue.slice(0, 8).map(r => '• ' + (r.ticketNo || r.id) + ' — ' + r.device + ' (' + r.status + ')').join('\n');
+  }
+  if (/أكثر|مبيع|رائج/.test(s)) {
+    const map = {}; state.sales.forEach(x => { map[x.name] = (map[x.name] || 0) + (+x.qty || 0); });
+    const top = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    return top.length ? 'الأكثر مبيعاً:\n' + top.map(([n, qv], i) => (i + 1) + '. ' + n + ' (' + qv + ' قطعة)').join('\n') : 'لا توجد مبيعات مسجلة بعد.';
+  }
+  return `ملخص اليوم (${t}):\n• المبيعات: ${fmt(salesSum)} (ربح ${fmt(salesProf)})\n• ربح الإصلاحات المسلّمة: ${fmt(repProf)}\n• المصاريف: ${fmt(expSum)}\n• صافي اليوم: ${fmt(salesProf + repProf - expSum)}\n• سلع منخفضة المخزون: ${low.length} · ديون مفتوحة: ${debts.length}`;
+}
 
 window.askSmart = async function (preset) {
   const inp = $('#smartAssistantInput');
-  const q = (preset || inp?.value || '').trim();
-  if (!q) return;
-  if (inp && !preset) inp.value = '';
-  const ansEl = $('#smartAssistantAnswer');
-  if (ansEl) ansEl.textContent = 'جارٍ التحليل...';
+  const q = (typeof preset === 'string' ? preset : inp?.value || '').trim() || 'اعطني ملخص اليوم';
+  if (inp && typeof preset !== 'string') inp.value = '';
+  const ans = $('#smartAssistantAnswer'); if (!ans) return;
+  ans.textContent = localSmartReply(q);
   if (getAutomationCfg().aiEndpoint) {
-    try {
-      const remote = await askAIService(q);
-      if (remote) { ansEl.textContent = remote; return; }
-    } catch (_) {}
+    try { const remote = await askAIService(q); if (remote) ans.textContent = remote; } catch (_) {}
   }
-  const day = today();
-  const sDay = state.sales.filter(x => x.date === day);
-  const sSum = sDay.reduce((a, x) => a + (+x.total || 0), 0);
-  const pSum = sDay.reduce((a, x) => a + (+x.profit || 0), 0);
-  const low = state.products.filter(x => +x.qty <= +x.min);
-  const debts = (state.customers || []).filter(x => +x.balance > 0);
-  const overdue = state.repairs.filter(x => !['تم التسليم', 'Livré'].includes(x.status) && ((Date.now() - new Date((x.date || day) + 'T12:00:00').getTime()) / 86400000) >= 3);
-  const topMap = {};
-  state.sales.forEach(x => { topMap[x.name] = (topMap[x.name] || 0) + (+x.qty || 1); });
-  const top = Object.entries(topMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  let reply = '';
-  if (/ملخص|يوم|ربح|مبيعات/.test(q)) {
-    reply = `ملخص اليوم (${day}):
-• المبيعات: ${fmt(sSum)} (${sDay.length} عمليات)
-• ربح المبيعات: ${fmt(pSum)}
-• منتجات منخفضة: ${low.length}
-• ديون مفتوحة: ${debts.length}
-• إصلاحات متأخرة (3+ أيام): ${overdue.length}`;
-  } else if (/شراء|أشتري|مخزون|ناقص/.test(q)) {
-    reply = low.length ? 'منتجات تحتاج إعادة شراء:
-' + low.map(x => `• ${x.name}: متوفر ${x.qty} (الحد ${x.min})`).join('
-') : 'المخزون جيد؛ لا توجد منتجات تحت حد التنبيه.';
-  } else if (/دين|كريدي|ديون/.test(q)) {
-    const totD = debts.reduce((a, x) => a + (+x.balance || 0), 0);
-    reply = debts.length ? `إجمالي الديون المستحقة: ${fmt(totD)}
-` + debts.slice(0, 8).map(x => `• ${x.name}: ${fmt(x.balance)}`).join('
-') : 'لا توجد ديون مفتوحة حالياً.';
-  } else if (/إصلاح|متأخر/.test(q)) {
-    reply = overdue.length ? 'إصلاحات مضى عليها 3 أيام أو أكثر:
-' + overdue.map(x => `• ${x.ticketNo || x.id} — ${x.device} (${x.customer || '—'}) · ${x.date}`).join('
-') : 'لا توجد إصلاحات متأخرة.';
-  } else if (/أكثر|مبيع/.test(q)) {
-    reply = top.length ? 'الأكثر مبيعاً:
-' + top.map(([n, c], i) => `${i + 1}. ${n} (${c} قطعة)`).join('
-') : 'لا توجد مبيعات كافية بعد.';
-  } else {
-    reply = `إجمالي المنتجات: ${state.products.length} · منخفض: ${low.length} · مبيعات اليوم: ${fmt(sSum)} · ديون مفتوحة: ${debts.length}.`;
-  }
-  ansEl.textContent = reply;
 };
 
-/* Cash Desk, Goals, Equipment, Diagnostics & Lock */
-function renderV11() {
-  const d = today();
-  state.cashOpenings = state.cashOpenings || {};
-  const opening = +state.cashOpenings[d] || 0;
-  if ($('#cashOpeningInput') && document.activeElement !== $('#cashOpeningInput')) $('#cashOpeningInput').value = opening || '';
-  const moves = (state.cashEntries || []).filter(x => x.date === d);
-  const delta = moves.reduce((a, x) => a + (+x.amount || 0), 0);
-  const expected = opening + delta;
-  if ($('#cashSummary')) $('#cashSummary').innerHTML = `<div class="v11-grid"><div class="v11-card"><small>رصيد بداية اليوم</small><b>${fmt(opening)}</b></div><div class="v11-card"><small>صافي حركة اليوم</small><b class="${delta >= 0 ? 'v10-positive' : 'v10-negative'}">${fmt(delta)}</b></div><div class="v11-card"><small>الرصيد المتوقع في الصندوق</small><b>${fmt(expected)}</b></div><div class="v11-card"><small>عدد الحركات</small><b>${moves.length}</b></div></div>`;
-  if ($('#cashMovesList')) $('#cashMovesList').innerHTML = moves.length ? moves.slice().reverse().map(m => `<div class="item"><span><b>${escapeHTML(m.detail || m.type)}</b><small>${m.type} · ${m.time || ''}</small></span><b class="${+m.amount >= 0 ? 'v10-positive' : 'v10-negative'}">${+m.amount >= 0 ? '+' : ''}${fmt(m.amount)}</b></div>`).join('') : '<div class="empty">لا توجد حركات صندوق مسجلة اليوم.</div>';
-
-  state.settings = state.settings || {};
-  const dg = +state.settings.dailyGoal || 0;
-  const wg = +state.settings.weeklyGoal || 0;
-  if ($('#dailyGoalInput') && document.activeElement !== $('#dailyGoalInput')) $('#dailyGoalInput').value = dg || '';
-  if ($('#weeklyGoalInput') && document.activeElement !== $('#weeklyGoalInput')) $('#weeklyGoalInput').value = wg || '';
-  const todayProfit = (+($('#salesProfit')?.textContent || '').replace(/[^0-9-]/g, '') || 0) + (+($('#repairProfit')?.textContent || '').replace(/[^0-9-]/g, '') || 0) - (+($('#expenses')?.textContent || '').replace(/[^0-9-]/g, '') || 0);
-  const weekProfit = +($('#weeklyProfitTotal')?.textContent || '').replace(/[^0-9-]/g, '') || 0;
-  if ($('#goalProgress')) {
-    const dp = dg > 0 ? Math.min(100, Math.round((todayProfit / dg) * 100)) : 0;
-    const wp = wg > 0 ? Math.min(100, Math.round((weekProfit / wg) * 100)) : 0;
-    $('#goalProgress').innerHTML = `<div class="v11-grid" style="margin-top:10px"><div class="v11-card"><small>هدف اليوم (${fmt(dg)})</small><b>${fmt(todayProfit)} · ${dp}%</b></div><div class="v11-card"><small>هدف الأسبوع (${fmt(wg)})</small><b>${fmt(weekProfit)} · ${wp}%</b></div></div>`;
-  }
-
-  const eq = state.equipment || [];
-  if ($('#equipmentList')) $('#equipmentList').innerHTML = eq.length ? eq.slice().reverse().map(x => `<div class="item"><span><b>${escapeHTML(x.name)}</b><small>${escapeHTML(x.notes || '')} · ${x.date || ''}</small></span><div><b>${fmt(x.cost)}</b><div class="hub-actions"><button class="secondary v10-smallbtn" onclick="editSimpleRecord('equipment','${String(x.id)}')">تعديل</button><button class="secondary v10-smallbtn" onclick="deleteSimpleRecord('equipment','${String(x.id)}')">حذف</button></div></div></div>`).join('') : '<div class="empty">لم تُضف معدات بعد.</div>';
-
-  const diag = state.diagnostics || [];
-  if ($('#diagnosticsList')) $('#diagnosticsList').innerHTML = diag.length ? diag.slice().reverse().map(x => `<div class="item"><span><b>${escapeHTML(x.model)} — ${escapeHTML(x.fault)}</b><small>الحل: ${escapeHTML(x.solution)}</small>${x.parts ? `<small>القطع: ${escapeHTML(x.parts)}</small>` : ''}</span><div class="hub-actions"><button class="secondary v10-smallbtn" onclick="editSimpleRecord('diagnostics','${String(x.id)}')">تعديل</button><button class="secondary v10-smallbtn" onclick="deleteSimpleRecord('diagnostics','${String(x.id)}')">حذف</button></div></div>`).join('') : '<div class="empty">أرشيف الأعطال فارغ؛ سجّل الحلول التي تنجح معك لتوفير الوقت.</div>';
-}
-
-$('#cashOpeningSave')?.addEventListener('click', () => {
-  const v = +$('#cashOpeningInput').value || 0;
-  state.cashOpenings = state.cashOpenings || {};
-  state.cashOpenings[today()] = v;
-  addActivity('رصيد بداية الصندوق', fmt(v));
-  save();
-  msg('تم حفظ رصيد البداية');
-});
-
-function addManualCashMove(sign) {
-  const label = ($('#cashMoveLabel').value || '').trim();
-  const amt = +$('#cashMoveAmount').value || 0;
-  if (amt <= 0) return msg('أدخل مبلغاً صحيحاً');
-  const desc = label || (sign > 0 ? 'إدخال نقدي' : 'إخراج نقدي');
-  recordCash(sign * amt, sign > 0 ? 'إدخال نقدي' : 'إخراج نقدي', desc);
-  if (sign < 0) state.expenses.push({ id: Date.now(), label: desc, amount: amt, date: today() });
-  addActivity('حركة صندوق', desc + ' · ' + (sign > 0 ? '+' : '-') + fmt(amt));
-  $('#cashMoveLabel').value = '';
-  $('#cashMoveAmount').value = '';
-  save();
-  msg('تم تسجيل حركة الصندوق');
-}
-
-$('#cashAddIn')?.addEventListener('click', () => addManualCashMove(1));
-$('#cashAddOut')?.addEventListener('click', () => addManualCashMove(-1));
-$('#cashCloseDay')?.addEventListener('click', () => {
-  const d = today();
-  const opening = +(state.cashOpenings?.[d] || 0);
-  const moves = (state.cashEntries || []).filter(x => x.date === d);
-  const delta = moves.reduce((a, x) => a + (+x.amount || 0), 0);
-  triggerThermalPrint(`<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>ملخص الصندوق — ${d}</b></p><div class="line"></div><p>رصيد البداية: ${fmt(opening)}</p><p>صافي الحركة: ${fmt(delta)}</p><p>الرصيد المتوقع: <b>${fmt(opening + delta)}</b></p><p>عدد الحركات: ${moves.length}</p></div>`);
-});
-
-$('#saveGoals')?.addEventListener('click', () => {
-  state.settings = state.settings || {};
-  state.settings.dailyGoal = +$('#dailyGoalInput').value || 0;
-  state.settings.weeklyGoal = +$('#weeklyGoalInput').value || 0;
-  addActivity('تحديث الأهداف', `يومي ${fmt(state.settings.dailyGoal)} · أسبوعي ${fmt(state.settings.weeklyGoal)}`);
-  save();
-  msg('تم حفظ الأهداف');
-});
-
-$('#equipmentForm')?.addEventListener('submit', e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
-  state.equipment = state.equipment || [];
-  state.equipment.push({ id: Date.now(), name: d.name.trim(), cost: +d.cost || 0, date: d.date || today(), notes: (d.notes || '').trim() });
-  addActivity('إضافة معدة', d.name.trim());
-  e.target.reset();
-  $('#equipmentForm [name="date"]').value = today();
-  save();
-  msg('تمت الإضافة للمعدات');
-});
-
-$('#diagnosticForm')?.addEventListener('submit', e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
-  state.diagnostics = state.diagnostics || [];
-  state.diagnostics.push({ id: Date.now(), model: d.model.trim(), fault: d.fault.trim(), solution: d.solution.trim(), parts: (d.parts || '').trim(), date: today() });
-  addActivity('إضافة حل عطل', d.model.trim() + ' — ' + d.fault.trim());
-  e.target.reset();
-  save();
-  msg('تم الحفظ في أرشيف الأعطال');
-});
-
-async function hashPin(pin) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('dehar_pin_v1:' + pin));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
-$('#setAppPin')?.addEventListener('click', async () => {
-  const pin = ($('#appPinInput').value || '').trim();
-  state.settings = state.settings || {};
-  if (!pin) { delete state.settings.pinHash; $('#appPinInput').value = ''; save(); return msg('تم إلغاء رمز القفل'); }
-  if (!/^\d{4,8}$/.test(pin)) return msg('أدخل 4 إلى 8 أرقام');
-  state.settings.pinHash = await hashPin(pin);
-  $('#appPinInput').value = '';
-  save();
-  msg('تم تعيين رمز القفل');
-});
-
-function showLock(on) {
-  const ov = $('#appLockOverlay');
-  if (!ov) return;
-  ov.style.display = on ? 'flex' : 'none';
-  if (on) setTimeout(() => $('#unlockPinInput')?.focus(), 80);
-}
-
-$('#lockAppNow')?.addEventListener('click', () => {
-  if (!state.settings?.pinHash) return msg('عيّن رمزاً أولاً');
-  showLock(true);
-});
-
-async function tryUnlock() {
-  const pin = ($('#unlockPinInput').value || '').trim();
-  if (await hashPin(pin) === state.settings?.pinHash) { $('#unlockPinInput').value = ''; showLock(false); }
-  else { msg('الرمز غير صحيح'); $('#unlockPinInput').value = ''; }
-}
-
-$('#unlockAppBtn')?.addEventListener('click', tryUnlock);
-$('#unlockPinInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
-
-/* Cloud Sync (Firebase RTDB) */
-const CLOUD_CFG_KEY = 'dehar_cloud_cfg_v1';
-let cloudTimer = null, cloudPullTimer = null, cloudBusy = false;
-
-function getCloudCfg() {
-  try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}'); } catch (_) { return {}; }
-}
-
-function setCloudStatus(t, isErr) {
-  const el = $('#cloudStatus');
-  if (!el) return;
-  el.textContent = t;
-  el.style.color = isErr ? 'var(--rose)' : 'var(--emerald)';
-}
-
-function cleanDbUrl(u) { return (u || '').trim().replace(/\/+$/, ''); }
-function cleanRoom(r) { return (r || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_'); }
-
-function loadCloudInputs() {
-  const c = getCloudCfg();
-  if ($('#cloudDbUrl')) $('#cloudDbUrl').value = c.url || '';
-  if ($('#cloudRoom')) $('#cloudRoom').value = c.room || '';
-  setCloudStatus(c.url && c.room ? 'مرتبط بالسحابة' : 'محلي فقط', false);
-}
-
-function mergeState(local, remote) {
-  if (!remote || typeof remote !== 'object') return local;
-  const rTs = +remote._cloudTs || 0, lTs = +local._cloudTs || 0;
-  const out = { ...local };
-  const arrays = ['products', 'sales', 'repairs', 'expenses', 'customers', 'inventoryMoves', 'suppliers', 'purchases', 'activity', 'cashEntries', 'equipment', 'diagnostics'];
-  for (const k of arrays) {
-    const la = Array.isArray(local[k]) ? local[k] : [];
-    const ra = Array.isArray(remote[k]) ? remote[k] : [];
-    if (!ra.length) { out[k] = la; continue; }
-    if (!la.length) { out[k] = ra; continue; }
-    const map = new Map();
-    for (const item of (rTs > lTs ? la : ra)) { if (item && item.id != null) map.set(String(item.id), item); }
-    for (const item of (rTs > lTs ? ra : la)) { if (item && item.id != null) map.set(String(item.id), item); }
-    out[k] = map.size ? [...map.values()] : (rTs > lTs ? ra : la);
-  }
-  out.cashOpenings = { ...(remote.cashOpenings || {}), ...(local.cashOpenings || {}) };
-  out.settings = { ...(remote.settings || {}), ...(local.settings || {}) };
-  out._cloudTs = Math.max(lTs, rTs, Date.now());
-  return out;
-}
-
-async function pushCloud(manual) {
-  const c = getCloudCfg();
-  const url = cleanDbUrl(c.url), room = cleanRoom(c.room);
-  if (!url || !room || cloudBusy) return;
-  cloudBusy = true;
-  try {
-    state._cloudTs = state._cloudTs || Date.now();
-    const res = await fetch(`${url}/shops/${room}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state) });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    localStorage.setItem(KEY, JSON.stringify(state));
-    setCloudStatus('تمت المزامنة ✓', false);
-    if (manual) msg('تمت المزامنة مع السحابة');
-  } catch (_) {
-    setCloudStatus('تعذر المزامنة', true);
-    if (manual) msg('تحقق من رابط قاعدة البيانات وقواعد الوصول');
-  } finally { cloudBusy = false; }
-}
-
-async function pullCloud(silent) {
-  const c = getCloudCfg();
-  const url = cleanDbUrl(c.url), room = cleanRoom(c.room);
-  if (!url || !room || cloudBusy) return;
-  cloudBusy = true;
-  try {
-    const res = await fetch(`${url}/shops/${room}.json`);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const remote = await res.json();
-    if (remote && typeof remote === 'object') {
-      const before = JSON.stringify(state);
-      state = mergeState(state, remote);
-      const after = JSON.stringify(state);
-      localStorage.setItem(KEY, after);
-      if (before !== after) render();
-    }
-    setCloudStatus('متصل ومزامن ✓', false);
-    if (!silent) msg('تم جلب أحدث البيانات');
-  } catch (_) {
-    setCloudStatus('تعذر الاتصال', true);
-    if (!silent) msg('تعذر الجلب من السحابة');
-  } finally { cloudBusy = false; }
-}
-
-function startCloudLoop() {
-  clearInterval(cloudTimer); clearInterval(cloudPullTimer);
-  const c = getCloudCfg();
-  if (!cleanDbUrl(c.url) || !cleanRoom(c.room)) return;
-  pullCloud(true);
-  cloudPullTimer = setInterval(() => pullCloud(true), 25000);
-  cloudTimer = setInterval(() => pushCloud(false), 45000);
-}
-
-$('#cloudSaveBtn')?.addEventListener('click', () => {
-  const url = cleanDbUrl($('#cloudDbUrl').value), room = cleanRoom($('#cloudRoom').value);
-  if (!url || !url.startsWith('https://')) return msg('أدخل رابط قاعدة بيانات يبدأ بـ https://');
-  if (!room) return msg('أدخل معرّف المحل');
-  localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, room }));
-  setCloudStatus('جارٍ الربط...', false);
-  startCloudLoop();
-  pushCloud(true);
-});
-
-$('#cloudSyncNowBtn')?.addEventListener('click', async () => { await pullCloud(true); await pushCloud(false); });
-$('#cloudClearBtn')?.addEventListener('click', () => {
-  localStorage.removeItem(CLOUD_CFG_KEY);
-  clearInterval(cloudTimer); clearInterval(cloudPullTimer);
-  if ($('#cloudDbUrl')) $('#cloudDbUrl').value = '';
-  if ($('#cloudRoom')) $('#cloudRoom').value = '';
-  setCloudStatus('محلي فقط', false);
-  msg('تم إيقاف المزامنة السحابية');
-});
-
-loadCloudInputs();
-startCloudLoop();
-
-/* V18 Pulse & V19 Finance & Alerts */
-function v18CalcPulse() {
-  const now = new Date(), dStr = today(), monthPrefix = dStr.slice(0, 7), weekAgo = new Date(now.getTime() - 6 * 86400000).toISOString().slice(0, 10);
-  const sales = state.sales || [], repairs = state.repairs || [], expenses = state.expenses || [], products = state.products || [], customers = state.customers || [];
-  const monthSales = sales.filter(s => (s.date || '').startsWith(monthPrefix)).reduce((a, b) => a + (+b.total || 0), 0);
-  const monthRepairs = repairs.filter(r => (r.date || '').startsWith(monthPrefix)).reduce((a, b) => a + (+b.paid || 0), 0);
-  const monthExpenses = expenses.filter(e => (e.date || '').startsWith(monthPrefix)).reduce((a, b) => a + (+e.amount || 0), 0);
-  const weekSales = sales.filter(s => (s.date || '') >= weekAgo).reduce((a, b) => a + (+b.total || 0), 0);
-  const weekRepairs = repairs.filter(r => (r.date || '') >= weekAgo).reduce((a, b) => a + (+r.paid || 0), 0);
-  const weekExpenses = expenses.filter(e => (e.date || '') >= weekAgo).reduce((a, b) => a + (+e.amount || 0), 0);
-  const stockCost = products.reduce((a, p) => a + (+p.qty || 0) * (+p.buy || 0), 0);
-  const stockSell = products.reduce((a, p) => a + (+p.qty || 0) * (+p.sell || 0), 0);
-  const lowStock = products.filter(p => +p.qty <= (+p.min || 0));
-  const openDebts = customers.reduce((a, c) => a + (+c.balance || 0), 0);
-  const pendingRepairs = repairs.filter(r => r.status !== 'تم التسليم');
-  const overdueRepairs = pendingRepairs.filter(r => { const age = (Date.now() - new Date((r.date || dStr) + 'T00:00:00').getTime()) / 86400000; return age >= 3; });
-  return { monthNet: monthSales + monthRepairs - monthExpenses, weekNet: weekSales + weekRepairs - weekExpenses, stockCost, stockSell, lowStock, openDebts, pendingRepairs, overdueRepairs };
-}
-
-window.v18RenderPulse = function () {
-  const grid = $('#businessPulseGrid'), recEl = $('#businessRecommendation');
-  if (!grid || !recEl) return;
-  const m = v18CalcPulse();
-  grid.innerHTML = `<div class="v18-metric"><small>صافي الشهر</small><b style="color:${m.monthNet >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fmt(m.monthNet)}</b></div><div class="v18-metric"><small>صافي 7 أيام</small><b style="color:${m.weekNet >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fmt(m.weekNet)}</b></div><div class="v18-metric"><small>قيمة المخزون (تكلفة)</small><b>${fmt(m.stockCost)}</b></div><div class="v18-metric"><small>ديون الزبائن</small><b style="color:var(--amber)">${fmt(m.openDebts)}</b></div>`;
-  const lines = [];
-  if (m.lowStock.length) lines.push('• تنبيه مخزون: ' + m.lowStock.slice(0, 3).map(p => `${p.name} (${p.qty})`).join('، ') + (m.lowStock.length > 3 ? ` و${m.lowStock.length - 3} أخرى` : '') + '.');
-  if (m.overdueRepairs.length) lines.push(`• يوجد ${m.overdueRepairs.length} إصلاح مضى عليه 3 أيام أو أكثر دون تسليم.`);
-  if (m.openDebts > 0) lines.push(`• إجمالي الديون غير المحصلة لدى الزبائن: ${fmt(m.openDebts)}.`);
-  if (!lines.length) lines.push('• وضع المحل مستقر حالياً: لا توجد نواقص حرجة أو تأخيرات لافتة.');
-  recEl.textContent = lines.join('
-');
-};
-
-window.askSmartAdvanced = async function (promptText) {
-  const m = v18CalcPulse();
-  const ans = $('#smartAssistantAnswer');
-  openSmartAssistant();
-  if (ans) ans.textContent = 'جارٍ التحليل...';
-  if (getAutomationCfg().aiEndpoint) {
-    try { const r = await askAIService(promptText); if (r) { ans.textContent = r; return; } } catch (_) {}
-  }
-  const res = [];
-  res.push('تشخيص سريع لنشاط DEHAR GSM:');
-  res.push(`- صافي آخر 7 أيام: ${fmt(m.weekNet)} | صافي الشهر: ${fmt(m.monthNet)}`);
-  res.push(`- رأس المال في المخزون (تكلفة): ${fmt(m.stockCost)} (قيمة البيع: ${fmt(m.stockSell)})`);
-  res.push(m.lowStock.length ? `- أولوية الشراء: ${m.lowStock.slice(0, 5).map(p => `${p.name} (${p.qty}/${p.min})`).join('، ')}` : '- المخزون متوازن ولا يحتاج شراء عاجلاً.');
-  res.push(m.overdueRepairs.length ? `- إصلاحات متأخرة (${m.overdueRepairs.length}): ${m.overdueRepairs.slice(0, 4).map(r => `${r.device} (${r.customer || 'زبون'})`).join('، ')}` : '- لا توجد إصلاحات متأخرة.');
-  res.push(m.openDebts > 0 ? `- متابعة التحصيل: ${fmt(m.openDebts)} مستحقة لدى الزبائن.` : '- لا توجد ديون مفتوحة.');
-  if (ans) ans.textContent = res.join('
-');
-};
-
+/* Reserve Capital & Pulse */
 function getSalesInPeriod(period) {
-  const sales = state.sales || [], now = new Date(), todayStr = today(), weekAgo = new Date(now.getTime() - 6 * 86400000).toISOString().slice(0, 10), monthStr = todayStr.slice(0, 7);
-  return sales.filter(s => {
-    const d = s.date || '';
-    if (!d) return false;
-    if (period === 'today') return d === todayStr;
-    if (period === '7') return d >= weekAgo && d <= todayStr;
-    if (period === 'month') return d.startsWith(monthStr);
-    return true;
-  });
+  const now = new Date(), t = today();
+  if (period === 'today') return state.sales.filter(s => s.date === t);
+  if (period === '7') { const cut = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6).toISOString().slice(0, 10); return state.sales.filter(s => s.date >= cut && s.date <= t); }
+  if (period === 'month') { const prefix = t.slice(0, 7); return state.sales.filter(s => String(s.date || '').startsWith(prefix)); }
+  return state.sales.slice();
 }
 
-function calcReplenishmentReserve(period) {
-  const rows = getSalesInPeriod(period || 'month'), prodMap = new Map((state.products || []).map(p => [String(p.id), p])), byProduct = new Map();
-  let reserveCapital = 0, salesTotal = 0, grossProfit = 0, qtyTotal = 0;
+function computeReplenishmentReserve(period) {
+  const rows = getSalesInPeriod(period || 'month');
+  const prodById = new Map((state.products || []).map(p => [String(p.id), p]));
+  const prodByName = new Map((state.products || []).map(p => [String(p.name || '').trim().toLowerCase(), p]));
+  let reserveCapital = 0, salesTotal = 0, grossProfit = 0, qtyTotal = 0, estimatedCount = 0;
+  const byProduct = new Map();
   for (const s of rows) {
-    const qty = Math.max(0, +s.qty || 0), total = +s.total || (qty * (+s.price || 0)), prod = prodMap.get(String(s.productId));
-    let unitCost = 0;
-    if (s.cost != null && s.cost !== '' && Number.isFinite(+s.cost)) unitCost = Math.max(0, +s.cost);
-    else if (prod && prod.buy != null && Number.isFinite(+prod.buy)) unitCost = Math.max(0, +prod.buy);
-    else if (s.profit != null && Number.isFinite(+s.profit) && qty > 0) unitCost = Math.max(0, (total - (+s.profit)) / qty);
-    const lineCost = qty * unitCost, lineProfit = total - lineCost;
-    reserveCapital += lineCost; salesTotal += total; grossProfit += lineProfit; qtyTotal += qty;
-    const key = String(s.productId || s.name || 'item'), label = (s.name || prod?.name || 'منتج').trim();
-    const cur = byProduct.get(key) || { name: label, qty: 0, reserve: 0, sales: 0 };
-    cur.qty += qty; cur.reserve += lineCost; cur.sales += total;
+    const qty = Math.max(0, +s.qty || 0), total = +s.total || (qty * (+s.price || 0));
+    const matched = prodById.get(String(s.productId)) || prodByName.get(String(s.name || '').trim().toLowerCase());
+    let unitCost = Number.isFinite(+s.cost) && +s.cost > 0 ? +s.cost : (matched && +matched.buy > 0 ? +matched.buy : 0);
+    let isEstimated = false;
+    if (!unitCost && total > 0 && Number.isFinite(+s.profit)) { unitCost = Math.max(0, (total - (+s.profit || 0)) / Math.max(1, qty)); isEstimated = true; }
+    if (isEstimated) estimatedCount++;
+    const lineReserve = unitCost * qty, lineProfit = Number.isFinite(+s.profit) ? +s.profit : (total - lineReserve);
+    reserveCapital += lineReserve; salesTotal += total; grossProfit += lineProfit; qtyTotal += qty;
+    const key = String(s.productId || s.name || 'item');
+    const cur = byProduct.get(key) || { name: s.name || (matched && matched.name) || 'منتج', qty: 0, reserve: 0, sales: 0, estimated: false };
+    cur.qty += qty; cur.reserve += lineReserve; cur.sales += total; cur.estimated = cur.estimated || isEstimated;
     byProduct.set(key, cur);
   }
-  return { reserveCapital, salesTotal, grossProfit, qtyTotal, count: rows.length, breakdown: [...byProduct.values()].sort((a, b) => b.reserve - a.reserve) };
+  return { reserveCapital, salesTotal, grossProfit, qtyTotal, salesCount: rows.length, estimatedCount, items: [...byProduct.values()].sort((a, b) => b.reserve - a.reserve) };
 }
 
-window.renderReplenishmentReserve = function () {
-  const panel = $('#replenishmentReservePanel'); if (!panel) return;
-  const sel = $('#reservePeriod'), period = sel ? sel.value : 'month', res = calcReplenishmentReserve(period);
-  $('#reserveCapitalTotal').textContent = fmt(res.reserveCapital);
-  $('#reserveSalesTotal').textContent = fmt(res.salesTotal);
-  $('#reserveGrossProfit').textContent = fmt(res.grossProfit);
-  $('#reserveQtyTotal').textContent = String(res.qtyTotal);
-  const periodNames = { today: 'اليوم', '7': 'آخر 7 أيام', month: 'هذا الشهر', all: 'كل السجلات' };
-  $('#reserveCapitalMeta').textContent = res.count ? `${res.count} عملية بيع في (${periodNames[period] || period}) · هامش الربح: ${fmt(res.grossProfit)}` : `لا توجد مبيعات مسجلة في (${periodNames[period] || period}).`;
-  const box = $('#reserveProductBreakdown');
-  if (!res.breakdown.length) box.innerHTML = '<div class="empty">لا توجد مبيعات في هذه الفترة.</div>';
-  else box.innerHTML = res.breakdown.map(item => `<div class="reserve-product"><div><b>${escapeHTML(item.name)}</b><small>مباع: ${item.qty} · مبيعات: ${fmt(item.sales)}</small></div><b>${fmt(item.reserve)}</b></div>`).join('');
-};
+function renderReplenishmentReserve() {
+  const totalEl = $('#reserveCapitalTotal'); if (!totalEl) return;
+  const period = $('#reservePeriod')?.value || 'month';
+  const r = computeReplenishmentReserve(period);
+  const labels = { today: 'اليوم', '7': 'آخر 7 أيام', month: 'هذا الشهر', all: 'كل السجلات' };
+  totalEl.textContent = fmt(r.reserveCapital);
+  $('#reserveSalesTotal').textContent = fmt(r.salesTotal);
+  $('#reserveGrossProfit').textContent = fmt(r.grossProfit);
+  $('#reserveQtyTotal').textContent = String(r.qtyTotal);
+  $('#reserveCapitalMeta').textContent = r.salesCount ? `من ${r.salesCount} عملية بيع خلال ${labels[period] || 'الفترة'}${r.estimatedCount ? ' (بعض التكاليف تقديرية)' : ''}` : `لا توجد مبيعات مسجلة خلال ${labels[period] || 'الفترة'}.`;
+  const listEl = $('#reserveProductBreakdown');
+  if (listEl) {
+    listEl.innerHTML = r.items.length ? r.items.slice(0, 12).map(it => `<div class="reserve-product"><div><b>${escapeHTML(it.name)}</b><small>مباع: ${it.qty} · مبيعات: ${fmt(it.sales)}${it.estimated ? ' · تكلفة تقديرية' : ''}</small></div><b>${fmt(it.reserve)}</b></div>`).join('') : '<div class="empty">لا توجد مبيعات في هذه الفترة.</div>';
+  }
+}
 
 $('#reservePeriod')?.addEventListener('change', renderReplenishmentReserve);
 
-function getMonthTotals(monthKey) {
-  const sales = (state.sales || []).filter(s => (s.date || '').startsWith(monthKey)).reduce((a, b) => a + (+b.total || 0), 0);
-  const repairs = (state.repairs || []).filter(r => (r.date || '').startsWith(monthKey)).reduce((a, b) => a + (+b.paid || 0), 0);
-  const expenses = (state.expenses || []).filter(e => (e.date || '').startsWith(monthKey)).reduce((a, b) => a + (+e.amount || 0), 0);
-  return { sales, repairs, expenses, income: sales + repairs, net: sales + repairs - expenses };
+function v18Metrics() {
+  const t = today(), prefix = t.slice(0, 7);
+  const salesMonth = state.sales.filter(s => String(s.date || '').startsWith(prefix));
+  const repairsMonth = state.repairs.filter(r => String((r.deliveredAt || r.date) || '').startsWith(prefix) && r.status === 'تم التسليم');
+  const expensesMonth = state.expenses.filter(e => String(e.date || '').startsWith(prefix));
+  const rev = salesMonth.reduce((a, s) => a + (+s.total || 0), 0) + repairsMonth.reduce((a, r) => a + (+r.price || 0), 0);
+  const prof = salesMonth.reduce((a, s) => a + (+s.profit || 0), 0) + repairsMonth.reduce((a, r) => a + ((+r.price || 0) - (+r.partsCost || 0)), 0) - expensesMonth.reduce((a, e) => a + (+e.amount || 0), 0);
+  const low = state.products.filter(p => (+p.qty || 0) <= (+p.min || 0));
+  const debts = (state.customers || []).reduce((a, c) => a + (+c.balance || 0), 0);
+  const overdue = state.repairs.filter(r => !['تم التسليم', 'Livré'].includes(r.status) && Math.floor((Date.now() - new Date((r.date || t) + 'T12:00:00').getTime()) / 86400000) >= 3);
+  return { rev, prof, low, debts, overdue, reserve: computeReplenishmentReserve('month').reserveCapital };
 }
 
-function expectedCashToday() {
-  const d = today(), open = +((state.cashOpenings && state.cashOpenings[d]) || 0);
-  const moves = (state.cashEntries || []).filter(m => m.date === d).reduce((a, b) => a + (+b.amount || 0), 0);
-  return open + moves;
+function v18RenderPulse() {
+  const grid = $('#businessPulseGrid'), rec = $('#businessRecommendation'); if (!grid || !rec) return;
+  const m = v18Metrics();
+  grid.innerHTML = `<div class="v18-metric"><small>إيرادات الشهر</small><b>${fmt(m.rev)}</b></div><div class="v18-metric"><small>صافي ربح الشهر</small><b style="color:${m.prof >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fmt(m.prof)}</b></div><div class="v18-metric"><small>نواقص المخزون</small><b style="color:${m.low.length ? 'var(--amber)' : 'var(--emerald)'}">${m.low.length}</b></div><div class="v18-metric"><small>ديون الزبائن</small><b style="color:${m.debts > 0 ? 'var(--rose)' : 'var(--emerald)'}">${fmt(m.debts)}</b></div>`;
+  const tips = [];
+  if (m.low.length) tips.push(`• أعد تزويد ${m.low.length} منتج منخفض المخزون (${m.low.slice(0, 3).map(p => p.name).join('، ')}) واحتفظ بـ ${fmt(m.reserve)} لإعادة الشراء.`);
+  if (m.overdue.length) tips.push(`• هناك ${m.overdue.length} إصلاح مفتوح منذ 3 أيام أو أكثر؛ تواصل مع الزبائن لتسريع التسليم.`);
+  if (m.debts > 0) tips.push(`• إجمالي الديون المستحقة للزبائن ${fmt(m.debts)}؛ راجع سجل الكريدي لتحصيل الدفعات.`);
+  if (!tips.length) tips.push('• أداء المحل متوازن حالياً؛ ركّز على المنتجات الأكثر ربحية وتحديث أسعار التكلفة باستمرار.');
+  rec.textContent = tips.join('\n');
 }
 
-window.renderV19Finance = function () {
-  const panel = $('#v19FinanceStudio'); if (!panel) return;
-  const invCost = (state.products || []).reduce((a, p) => a + Math.max(0, +p.qty || 0) * Math.max(0, +p.buy || 0), 0);
-  const receivables = (state.customers || []).reduce((a, c) => a + Math.max(0, +c.balance || 0), 0);
-  const payables = (state.suppliers || []).reduce((a, s) => a + Math.max(0, +s.balance || 0), 0);
-  const reserve = calcReplenishmentReserve('month').reserveCapital;
-  state.settings = state.settings || {};
-  const hasActual = state.settings.actualCash != null && state.settings.actualCash !== '' && Number.isFinite(+state.settings.actualCash);
-  const actualCash = hasActual ? Math.max(0, +state.settings.actualCash) : 0;
-  const expCash = expectedCashToday();
-  const workingCapital = actualCash + invCost + receivables - payables;
-  const freeCash = actualCash - reserve - payables;
-  $('#v19InventoryValue').textContent = fmt(invCost);
-  $('#v19Receivables').textContent = fmt(receivables);
-  $('#v19Payables').textContent = fmt(payables);
-  $('#v19Reserve').textContent = fmt(reserve);
-  $('#v19WorkingCapital').textContent = fmt(workingCapital);
-  $('#v19LedgerCash').textContent = fmt(expCash);
-  if (!hasActual) {
-    $('#v19FreeCash').textContent = '—';
-    $('#v19FreeCashHint').textContent = 'أدخل رصيد النقد الفعلي لاحتساب السيولة الحرة بعد احتياطي إعادة الشراء وديون الموردين.';
-    $('#v19CashDiff').textContent = '—';
-    $('#v19CashStamp').textContent = 'لم يتم إدخال جرد نقدي بعد. بعد عدّ النقود أدخل المبلغ واحفظه.';
+window.askSmartAdvanced = async function (promptText) {
+  openSmartAssistant();
+  const ans = $('#smartAssistantAnswer'), m = v18Metrics(), t = today();
+  const salesToday = state.sales.filter(s => s.date === t).reduce((a, s) => a + (+s.total || 0), 0);
+  const profitToday = state.sales.filter(s => s.date === t).reduce((a, s) => a + (+s.profit || 0), 0) + state.repairs.filter(r => r.status === 'تم التسليم' && (r.deliveredAt || r.date) === t).reduce((a, r) => a + ((+r.price || 0) - (+r.partsCost || 0)), 0) - state.expenses.filter(e => e.date === t).reduce((a, e) => a + (+e.amount || 0), 0);
+  let reply = '';
+  if (/رأس المال|إعادة شراء/.test(promptText)) {
+    const r = computeReplenishmentReserve('month');
+    reply = `رأس المال الواجب الاحتفاظ به لإعادة شراء مبيعات هذا الشهر: ${fmt(r.reserveCapital)}\n• قيمة المبيعات: ${fmt(r.salesTotal)}\n• إجمالي الربح: ${fmt(r.grossProfit)}\n• القطع المباعة: ${r.qtyTotal}`;
+  } else if (/شراء|أشتري/.test(promptText)) {
+    reply = m.low.length ? `المنتجات المقترح شراؤها (${m.low.length}):\n` + m.low.slice(0, 8).map(p => `• ${p.name}: متوفر ${p.qty} (الحد ${p.min})`).join('\n') : 'لا توجد منتجات منخفضة المخزون حالياً.';
+  } else if (/متأخر/.test(promptText)) {
+    reply = m.overdue.length ? `الإصلاحات المتأخرة (${m.overdue.length}):\n` + m.overdue.slice(0, 8).map(r => `• ${r.device} — ${r.customer || 'زبون'} (${r.status})`).join('\n') : 'لا توجد إصلاحات متأخرة.';
+  } else if (/مديونية|ديون/.test(promptText)) {
+    const open = (state.customers || []).filter(c => +c.balance > 0).sort((a, b) => (+b.balance || 0) - (+a.balance || 0));
+    reply = open.length ? `إجمالي الديون: ${fmt(m.debts)}\n` + open.slice(0, 8).map(c => `• ${c.name}: ${fmt(c.balance)}`).join('\n') : 'لا توجد ديون مفتوحة على الزبائن.';
   } else {
-    $('#v19FreeCash').textContent = fmt(freeCash);
-    $('#v19FreeCash').style.color = freeCash >= 0 ? 'var(--emerald)' : 'var(--rose)';
-    $('#v19FreeCashHint').textContent = freeCash >= 0 ? 'مبلغ تقديري متاح قبل السحب أو التوسع بعد تغطية إعادة الشراء وديون الموردين.' : 'الالتزامات واحتياطي إعادة الشراء تتجاوز النقد الفعلي الحالي.';
-    const diff = actualCash - expCash;
-    $('#v19CashDiff').textContent = (diff >= 0 ? '+' : '') + fmt(diff);
-    $('#v19CashDiff').style.color = diff === 0 ? 'var(--ink-0)' : (diff > 0 ? 'var(--emerald)' : 'var(--rose)');
-    $('#v19CashStamp').textContent = 'آخر تحديث للنقد الفعلي: ' + (state.settings.actualCashUpdated || 'محفوظ') + ' (يُحدّث يدوياً عند الجرد).';
+    reply = `تحليل أداء المحل:\n• مبيعات اليوم: ${fmt(salesToday)} | صافي ربح اليوم: ${fmt(profitToday)}\n• إيرادات الشهر: ${fmt(m.rev)} | صافي ربح الشهر: ${fmt(m.prof)}\n• احتياطي إعادة شراء الشهر: ${fmt(m.reserve)}\n\nأهم الخطوات:\n1. ${m.low.length ? 'توفير النواقص: ' + m.low.slice(0, 2).map(p => p.name).join('، ') : 'الحفاظ على مستويات المخزون'}\n2. ${m.overdue.length ? 'متابعة ' + m.overdue.length + ' إصلاح متأخر' : 'إغلاق الإصلاحات الجاهزة أولاً بأول'}\n3. ${m.debts > 0 ? 'تحصيل جزء من الديون (' + fmt(m.debts) + ')' : 'مراجعة هوامش الربح للسلع الجديدة'}`;
   }
-  const inp = $('#v19ActualCash');
-  if (inp && document.activeElement !== inp && hasActual) inp.value = String(actualCash);
-  const now = new Date(), curM = now.toISOString().slice(0, 7), prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 1), prevM = prevDate.toISOString().slice(0, 7);
-  const curT = getMonthTotals(curM), prevT = getMonthTotals(prevM), maxInc = Math.max(1, curT.income, prevT.income);
-  $('#v19MonthCompare').innerHTML = `<div><small>هذا الشهر (${curM}) — الدخل</small><b>${fmt(curT.income)}</b><div class="v19-finance-bar"><i style="width:${Math.round((curT.income / maxInc) * 100)}%"></i></div><small style="margin-top:6px">مصاريف: ${fmt(curT.expenses)} · صافي: <b style="color:${curT.net >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fmt(curT.net)}</b></small></div><div><small>الشهر الماضي (${prevM}) — الدخل</small><b>${fmt(prevT.income)}</b><div class="v19-finance-bar"><i style="width:${Math.round((prevT.income / maxInc) * 100)}%;opacity:.65"></i></div><small style="margin-top:6px">مصاريف: ${fmt(prevT.expenses)} · صافي: <b style="color:${prevT.net >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fmt(prevT.net)}</b></small></div>`;
+  if (ans) ans.textContent = reply;
+  if (getAutomationCfg().aiEndpoint) {
+    try { const remote = await askAIService(promptText); if (remote && ans) ans.textContent = remote; } catch (_) {}
+  }
 };
+
+/* V19 Finance, Alerts & Notifications */
+const V19_PREFS_KEY = 'dehar_v19_prefs_v1';
+function getV19Prefs() { try { return JSON.parse(localStorage.getItem(V19_PREFS_KEY) || '{}'); } catch (_) { return {}; } }
+function saveV19Prefs(p) { try { localStorage.setItem(V19_PREFS_KEY, JSON.stringify(p)); } catch (_) {} }
+function loadAdvancedNotificationPrefs() {
+  const p = getV19Prefs();
+  ['notifyDailyDigest', 'notifyOverdueRepairs', 'notifyDebts', 'notifyWarranty'].forEach(id => { const el = $('#' + id); if (el) el.checked = p[id] !== false; });
+}
+window.saveAdvancedNotificationPrefs = function () {
+  const p = getV19Prefs();
+  ['notifyDailyDigest', 'notifyOverdueRepairs', 'notifyDebts', 'notifyWarranty'].forEach(id => { const el = $('#' + id); if (el) p[id] = !!el.checked; });
+  saveV19Prefs(p); msg('تم حفظ تفضيلات التنبيهات');
+};
+window.requestLocalNotifications = async function () {
+  if (!('Notification' in window)) return msg('هذا المتصفح لا يدعم إشعارات الجهاز');
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') { new Notification('DEHAR GSM', { body: 'تم تفعيل تنبيهات الجهاز بنجاح.' }); msg('تم تفعيل إشعارات الجهاز'); }
+  else msg('لم يتم منح إذن الإشعارات');
+};
+
+function computeFinanceSnapshot() {
+  const t = today(), monthPrefix = t.slice(0, 7);
+  const d = new Date(t + 'T12:00:00'); d.setMonth(d.getMonth() - 1);
+  const prevMonthPrefix = d.toISOString().slice(0, 7);
+  const inventoryCost = (state.products || []).reduce((s, p) => s + Math.max(0, +p.qty || 0) * Math.max(0, +p.buy || 0), 0);
+  const receivables = (state.customers || []).reduce((s, c) => s + Math.max(0, +c.balance || 0), 0);
+  const payables = (state.suppliers || []).reduce((s, v) => s + Math.max(0, +v.balance || 0), 0);
+  const reserve = computeReplenishmentReserve('month').reserveCapital;
+  const actualCashRaw = state.settings?.actualCash;
+  const actualCash = (actualCashRaw === '' || actualCashRaw === null || actualCashRaw === undefined || !Number.isFinite(+actualCashRaw)) ? null : Math.max(0, +actualCashRaw);
+  const workingCapital = actualCash === null ? null : (actualCash + inventoryCost + receivables - payables);
+  const freeCash = actualCash === null ? null : (actualCash - reserve - payables);
+  const opening = +(state.cashOpenings?.[t] || 0);
+  const salesCash = (state.sales || []).filter(x => x.date === t).reduce((s, x) => s + (+(x.paid ?? x.total) || 0), 0);
+  const repCash = (state.repairs || []).reduce((s, r) => s + (r.payments || []).filter(p => p.date === t).reduce((a, p) => a + (+p.amount || 0), 0), 0);
+  const expCash = (state.expenses || []).filter(x => x.date === t).reduce((s, x) => s + (+x.amount || 0), 0);
+  const manualCash = (state.cashEntries || []).filter(x => x.date === t).reduce((s, x) => s + (+x.amount || 0), 0);
+  const ledgerCash = opening + salesCash + repCash - expCash + manualCash;
+  const cashDiff = actualCash === null ? null : (actualCash - ledgerCash);
+  const monthStats = pfx => {
+    const sales = (state.sales || []).filter(x => String(x.date || '').startsWith(pfx));
+    const reps = (state.repairs || []).filter(r => r.status === 'تم التسليم' && String((r.deliveredAt || r.date) || '').startsWith(pfx));
+    const exps = (state.expenses || []).filter(e => String(e.date || '').startsWith(pfx));
+    const rev = sales.reduce((s, x) => s + (+x.total || 0), 0) + reps.reduce((s, r) => s + (+r.price || 0), 0);
+    const exp = exps.reduce((s, e) => s + (+e.amount || 0), 0);
+    const net = sales.reduce((s, x) => s + (+x.profit || 0), 0) + reps.reduce((s, r) => s + ((+r.price || 0) - (+r.partsCost || 0)), 0) - exp;
+    return { rev, exp, net };
+  };
+  return { actualCash, actualCashAt: state.settings?.actualCashAt || '', inventoryCost, receivables, payables, reserve, workingCapital, freeCash, ledgerCash, cashDiff, curMonth: monthStats(monthPrefix), prevMonth: monthStats(prevMonthPrefix) };
+}
+
+function renderV19Finance() {
+  const freeEl = $('#v19FreeCash'); if (!freeEl) return;
+  const f = computeFinanceSnapshot();
+  $('#v19InventoryValue').textContent = fmt(f.inventoryCost);
+  $('#v19Receivables').textContent = fmt(f.receivables);
+  $('#v19Payables').textContent = fmt(f.payables);
+  $('#v19Reserve').textContent = fmt(f.reserve);
+  $('#v19WorkingCapital').textContent = f.workingCapital === null ? '—' : fmt(f.workingCapital);
+  $('#v19LedgerCash').textContent = fmt(f.ledgerCash);
+  const diffEl = $('#v19CashDiff');
+  if (diffEl) {
+    if (f.cashDiff === null) { diffEl.textContent = '—'; diffEl.style.color = ''; }
+    else { diffEl.textContent = (f.cashDiff >= 0 ? '+' : '') + fmt(f.cashDiff); diffEl.style.color = f.cashDiff < 0 ? 'var(--rose)' : 'var(--emerald)'; }
+  }
+  const hintEl = $('#v19FreeCashHint'), stampEl = $('#v19CashStamp'), inp = $('#v19ActualCash');
+  if (inp && document.activeElement !== inp) inp.value = f.actualCash === null ? '' : String(f.actualCash);
+  if (f.freeCash === null) {
+    freeEl.textContent = '—'; freeEl.style.color = '';
+    if (hintEl) hintEl.textContent = 'أدخل رصيد النقد الفعلي لتبدأ الحسابات.';
+    if (stampEl) stampEl.textContent = 'هذا الرقم يدوي ويُحفظ في إعدادات التطبيق. حدّثه بعد عدّ النقود.';
+  } else {
+    freeEl.textContent = fmt(f.freeCash); freeEl.style.color = f.freeCash < 0 ? 'var(--rose)' : 'var(--emerald)';
+    if (hintEl) hintEl.textContent = f.freeCash < 0 ? 'تنبيه: السيولة الحرة أقل من احتياطي إعادة الشراء وديون الموردين.' : 'تقدير المبلغ المتاح بعد حجز تكلفة إعادة الشراء وديون الموردين.';
+    if (stampEl) stampEl.textContent = f.actualCashAt ? `آخر جرد يدوي: ${f.actualCashAt.replace('T', ' ').slice(0, 16)}` : 'تم حفظ رصيد النقد الفعلي.';
+  }
+  const cmp = $('#v19MonthCompare');
+  if (cmp) {
+    const maxR = Math.max(1, f.curMonth.rev, f.prevMonth.rev), maxN = Math.max(1, Math.abs(f.curMonth.net), Math.abs(f.prevMonth.net));
+    cmp.innerHTML = `<div><small>إيرادات هذا الشهر</small><b>${fmt(f.curMonth.rev)}</b><div class="v19-finance-bar"><i style="width:${Math.min(100, Math.round(f.curMonth.rev / maxR * 100))}%"></i></div><small style="margin-top:6px">الشهر الماضي: ${fmt(f.prevMonth.rev)}</small></div><div><small>صافي ربح هذا الشهر</small><b style="color:${f.curMonth.net >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fmt(f.curMonth.net)}</b><div class="v19-finance-bar"><i style="width:${Math.min(100, Math.round(Math.abs(f.curMonth.net) / maxN * 100))}%"></i></div><small style="margin-top:6px">الشهر الماضي: ${fmt(f.prevMonth.net)}</small></div>`;
+  }
+}
 
 $('#v19SaveActualCash')?.addEventListener('click', () => {
   const raw = ($('#v19ActualCash')?.value || '').trim();
   if (raw === '' || !Number.isFinite(+raw) || +raw < 0) return msg('أدخل مبلغاً صحيحاً غير سالب');
   state.settings = state.settings || {};
-  state.settings.actualCash = +raw;
-  state.settings.actualCashUpdated = today() + ' ' + new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
-  addActivity('تحديث جرد الصندوق', fmt(+raw));
-  save();
-  msg('تم حفظ رصيد الصندوق الفعلي');
+  state.settings.actualCash = Math.round(+raw);
+  state.settings.actualCashAt = new Date().toISOString();
+  addActivity('جرد الصندوق الفعلي', fmt(state.settings.actualCash));
+  save(); msg('تم حفظ جرد الصندوق');
 });
 
-$('#v19PrintFinance')?.addEventListener('click', () => {
-  const invCost = (state.products || []).reduce((a, p) => a + Math.max(0, +p.qty || 0) * Math.max(0, +p.buy || 0), 0);
-  const receivables = (state.customers || []).reduce((a, c) => a + Math.max(0, +c.balance || 0), 0);
-  const payables = (state.suppliers || []).reduce((a, s) => a + Math.max(0, +s.balance || 0), 0);
-  const reserve = calcReplenishmentReserve('month').reserveCapital;
-  const hasActual = state.settings && state.settings.actualCash != null && state.settings.actualCash !== '';
-  const actualCash = hasActual ? +state.settings.actualCash : 0;
-  triggerThermalPrint(`<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>تقرير مالي مختصر — ${today()}</b></p><div class="line"></div><p>النقد الفعلي: ${hasActual ? fmt(actualCash) : 'غير مدخل'}</p><p>تكلفة المخزون: ${fmt(invCost)}</p><p>ديون الزبائن: ${fmt(receivables)}</p><p>ديون الموردين: ${fmt(payables)}</p><p>احتياطي إعادة شراء الشهر: ${fmt(reserve)}</p>${hasActual ? `<p><b>السيولة الحرة التقديرية: ${fmt(actualCash - reserve - payables)}</b></p>` : ''}</div>`);
-});
-
-function collectUnifiedAlerts() {
-  const alerts = [], dStr = today(), nowMs = Date.now();
-  (state.products || []).forEach(p => { const q = +p.qty || 0, min = +p.min || 0; if (q <= min) alerts.push({ icon: '📦', title: q === 0 ? `نفد المخزون: ${p.name}` : `مخزون منخفض: ${p.name}`, meta: `المتوفر ${q} · حد التنبيه ${min}`, action: () => goPage('stock') }); });
-  (state.repairs || []).forEach(r => {
-    if (r.status === 'تم التسليم') return;
-    const ageDays = Math.floor((nowMs - new Date((r.date || dStr) + 'T00:00:00').getTime()) / 86400000);
-    if (ageDays >= 3) alerts.push({ icon: '🔧', title: `إصلاح متأخر (${ageDays} أيام): ${r.device || 'هاتف'}`, meta: `${r.customer || 'زبون'} · الحالة: ${r.status || 'قيد الإصلاح'}`, action: () => goPage('repairs') });
-  });
-  (state.customers || []).filter(c => (+c.balance || 0) > 0).sort((a, b) => (+b.balance || 0) - (+a.balance || 0)).slice(0, 6).forEach(c => { alerts.push({ icon: '💳', title: `دين مستحق: ${c.name}`, meta: `المتبقي ${fmt(c.balance)} · ${c.description || ''}`, action: () => goPage('more') }); });
-  (state.repairs || []).forEach(r => { if (!r.warrantyUntil) return; const left = Math.ceil((new Date(r.warrantyUntil + 'T23:59:59').getTime() - nowMs) / 86400000); if (left >= 0 && left <= 7) alerts.push({ icon: '🛡️', title: `ضمان ينتهي خلال ${left} أيام: ${r.device || 'هاتف'}`, meta: `${r.customer || 'زبون'} · حتى ${r.warrantyUntil}`, action: () => goPage('repairs') }); });
-  return alerts;
+function buildFinanceSummaryHtml() {
+  const f = computeFinanceSnapshot();
+  return `<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>تقرير السيولة ورأس المال — ${today()}</b></p><div class="line"></div><p>النقد الفعلي المسجل: <b>${f.actualCash === null ? 'غير مدخل' : fmt(f.actualCash)}</b></p><p>قيمة المخزون بالتكلفة: <b>${fmt(f.inventoryCost)}</b></p><p>ديون الزبائن المستحقة: <b>${fmt(f.receivables)}</b></p><p>ديون الموردين: <b>${fmt(f.payables)}</b></p><p>احتياطي إعادة شراء الشهر: <b>${fmt(f.reserve)}</b></p><p>صافي رأس المال العامل: <b>${f.workingCapital === null ? '—' : fmt(f.workingCapital)}</b></p><div class="line"></div><div class="price">${f.freeCash === null ? '—' : fmt(f.freeCash)}</div><p style="text-align:center">السيولة الحرة التقديرية</p></div>`;
 }
+$('#v19PrintFinance')?.addEventListener('click', () => triggerThermalPrint(buildFinanceSummaryHtml()));
 
-window.renderV19Alerts = function () {
-  const listEl = $('#v19AlertsList'), countEl = $('#v19AlertCount'); if (!listEl) return;
-  const alerts = collectUnifiedAlerts();
-  if (countEl) countEl.textContent = String(alerts.length);
-  if (!alerts.length) { listEl.innerHTML = '<div class="empty">لا توجد تنبيهات عاجلة حالياً.</div>'; return; }
-  listEl.innerHTML = '';
-  alerts.slice(0, 12).forEach(a => {
-    const row = document.createElement('div'); row.className = 'v19-alert-row';
-    const ic = document.createElement('div'); ic.className = 'v19-alert-icon'; ic.textContent = a.icon;
-    const body = document.createElement('div'); body.style.flex = '1';
-    const b = document.createElement('b'); b.textContent = a.title;
-    const sm = document.createElement('small'); sm.textContent = a.meta;
-    body.append(b, sm);
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'secondary v10-smallbtn'; btn.textContent = 'عرض'; btn.onclick = a.action;
-    row.append(ic, body, btn); listEl.appendChild(row);
-  });
-};
-
-window.requestLocalNotifications = async function () {
-  if (!('Notification' in window)) return msg('هذا المتصفح لا يدعم إشعارات النظام');
-  const perm = await Notification.requestPermission();
-  if (perm !== 'granted') return msg('لم يتم منح إذن الإشعارات');
-  const alerts = collectUnifiedAlerts();
-  new Notification('DEHAR GSM', { body: alerts.length ? `يوجد ${alerts.length} تنبيه للمتابعة في المحل.` : 'تم تفعيل إشعارات المحل بنجاح.' });
-  msg('تم تفعيل إشعارات الجهاز');
-};
-
-window.saveAdvancedNotificationPrefs = function () {
-  state.settings = state.settings || {};
-  state.settings.notifPrefs = {
-    dailyDigest: !!$('#notifyDailyDigest')?.checked,
-    overdueRepairs: !!$('#notifyOverdueRepairs')?.checked,
-    debts: !!$('#notifyDebts')?.checked,
-    warranty: !!$('#notifyWarranty')?.checked
-  };
-  save();
-  msg('تم حفظ تفضيلات التنبيهات');
-};
-
-function runScheduledBrowserAlerts() {
-  const prefs = state.settings?.notifPrefs || {}, d = today();
-  if (prefs.dailyDigest && state.settings.lastDigestDate !== d && getAutomationCfg().whatsAppWebhook) {
-    state.settings.lastDigestDate = d;
-    const m = v18CalcPulse();
-    sendOwnerNotification('daily_digest', `📊 ملخص DEHAR GSM (${d})
-صافي 7 أيام: ${fmt(m.weekNet)}
-صافي الشهر: ${fmt(m.monthNet)}
-ديون مفتوحة: ${fmt(m.openDebts)}
-نواقص المخزون: ${m.lowStock.length}`);
-    save();
+function renderV19Alerts() {
+  const listEl = $('#v19AlertsList'), badge = $('#v19AlertCount'); if (!listEl) return;
+  const prefs = getV19Prefs(), t = today(), items = [];
+  const low = (state.products || []).filter(p => (+p.qty || 0) <= (+p.min || 0));
+  if (low.length) items.push({ icon: '📦', title: `نقص مخزون في ${low.length} منتج`, sub: low.slice(0, 3).map(p => `${p.name} (${p.qty})`).join('، ') });
+  if (prefs.notifyOverdueRepairs !== false) {
+    const overdue = (state.repairs || []).filter(r => !['تم التسليم', 'Livré'].includes(r.status) && Math.floor((Date.now() - new Date((r.date || t) + 'T12:00:00').getTime()) / 86400000) >= 3);
+    if (overdue.length) items.push({ icon: '🔧', title: `${overdue.length} إصلاح مفتوح منذ 3 أيام أو أكثر`, sub: overdue.slice(0, 3).map(r => `${r.device} (${r.customer || 'زبون'})`).join('، ') });
   }
-  if ('Notification' in window && Notification.permission === 'granted' && state.settings.lastBrowserAlertDate !== d) {
-    const alerts = collectUnifiedAlerts().filter(a => (a.icon === '🔧' && prefs.overdueRepairs) || (a.icon === '💳' && prefs.debts) || (a.icon === '🛡️' && prefs.warranty));
-    if (alerts.length) {
-      state.settings.lastBrowserAlertDate = d;
-      new Notification('تنبيهات DEHAR GSM', { body: alerts.slice(0, 2).map(x => x.title).join(' · ') });
-      save();
-    }
+  if (prefs.notifyDebts !== false) {
+    const openCredits = (state.customers || []).filter(c => (+c.balance || 0) > 0);
+    const totalDebt = openCredits.reduce((s, c) => s + (+c.balance || 0), 0);
+    if (totalDebt > 0) items.push({ icon: '💳', title: `ديون مستحقة للزبائن: ${fmt(totalDebt)}`, sub: `${openCredits.length} سجل مفتوح` });
+  }
+  const supDue = (state.suppliers || []).filter(v => (+v.balance || 0) > 0);
+  if (supDue.length) items.push({ icon: '🏪', title: `مستحقات للموردين: ${fmt(supDue.reduce((s, v) => s + (+v.balance || 0), 0))}`, sub: supDue.slice(0, 3).map(v => v.name).join('، ') });
+  if (prefs.notifyWarranty !== false) {
+    const soon = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+    const expW = (state.repairs || []).filter(r => r.warrantyUntil && r.warrantyUntil >= t && r.warrantyUntil <= soon);
+    if (expW.length) items.push({ icon: '🛡️', title: `${expW.length} ضمان ينتهي خلال 7 أيام`, sub: expW.slice(0, 3).map(r => `${r.device} (${r.warrantyUntil})`).join('، ') });
+  }
+  if (badge) badge.textContent = String(items.length);
+  if (!items.length) { listEl.innerHTML = '<div class="empty">لا توجد تنبيهات عاجلة حالياً.</div>'; return; }
+  listEl.innerHTML = items.map(it => `<div class="v19-alert-row"><div class="v19-alert-icon">${it.icon}</div><div><b>${escapeHTML(it.title)}</b><small>${escapeHTML(it.sub)}</small></div></div>`).join('');
+  if ('Notification' in window && Notification.permission === 'granted' && prefs.notifyDailyDigest !== false) {
+    const nKey = 'dehar_v19_notif_' + t;
+    if (!localStorage.getItem(nKey)) { try { new Notification('DEHAR GSM', { body: items[0].title + ' — ' + items[0].sub }); localStorage.setItem(nKey, '1'); } catch (_) {} }
   }
 }
 
-/* Brands & Phone Models */
-const PHONE_BRANDS = {
-  'Samsung': ['Galaxy A05', 'Galaxy A05s', 'Galaxy A14', 'Galaxy A15', 'Galaxy A16', 'Galaxy A24', 'Galaxy A25', 'Galaxy A34', 'Galaxy A35', 'Galaxy A54', 'Galaxy A55', 'Galaxy S21', 'Galaxy S22', 'Galaxy S23', 'Galaxy S24', 'Galaxy M14', 'Galaxy M34'],
-  'Redmi / Xiaomi': ['Redmi 9A', 'Redmi 9C', 'Redmi 10', 'Redmi 12', 'Redmi 12C', 'Redmi 13C', 'Redmi 14C', 'Redmi Note 11', 'Redmi Note 12', 'Redmi Note 13', 'Redmi Note 14', 'Poco X5', 'Poco X6', 'Poco M5', 'Poco C65'],
-  'iPhone': ['iPhone X', 'iPhone XR', 'iPhone XS', 'iPhone 11', 'iPhone 12', 'iPhone 12 Pro', 'iPhone 13', 'iPhone 13 Pro', 'iPhone 14', 'iPhone 14 Pro', 'iPhone 15', 'iPhone 15 Pro', 'iPhone 16'],
-  'Oppo': ['Oppo A15', 'Oppo A16', 'Oppo A17', 'Oppo A18', 'Oppo A38', 'Oppo A57', 'Oppo A58', 'Oppo A78', 'Oppo Reno 8', 'Oppo Reno 10', 'Oppo Reno 11'],
-  'Realme': ['Realme C21', 'Realme C25', 'Realme C33', 'Realme C35', 'Realme C53', 'Realme C55', 'Realme C67', 'Realme 10', 'Realme 11', 'Realme 12'],
-  'Tecno / Infinix': ['Tecno Spark 10', 'Tecno Spark 20', 'Tecno Pop 7', 'Tecno Pop 8', 'Infinix Hot 30', 'Infinix Hot 40', 'Infinix Smart 8', 'Infinix Note 30', 'Infinix Note 40'],
-  'Huawei / Honor': ['Huawei Y7a', 'Huawei Y9a', 'Honor X6a', 'Honor X7b', 'Honor X8b', 'Honor 90']
-};
-
-function populateAllPhoneModels() {
-  const dl = $('#allPhoneModels'); if (!dl) return;
-  const all = [];
-  Object.entries(PHONE_BRANDS).forEach(([brand, models]) => models.forEach(m => all.push(`${brand} ${m}`)));
-  dl.innerHTML = all.map(x => `<option value="${escapeHTML(x)}">`).join('');
-}
-
-function buildBrandPills(containerId, inputId) {
-  const wrap = $(containerId), inp = $(inputId); if (!wrap || !inp) return;
-  const brands = Object.keys(PHONE_BRANDS);
-  wrap.innerHTML = brands.map((b, i) => `<button type="button" class="v20-bpill ${i === 0 ? 'active' : ''}" data-brand="${escapeHTML(b)}">${escapeHTML(b)}</button>`).join('');
-  wrap.querySelectorAll('.v20-bpill').forEach(btn => {
-    btn.onclick = () => {
-      wrap.querySelectorAll('.v20-bpill').forEach(x => x.classList.remove('active'));
-      btn.classList.add('active');
-      const b = btn.dataset.brand;
-      const listEl = $('#allPhoneModels');
-      if (listEl && PHONE_BRANDS[b]) listEl.innerHTML = PHONE_BRANDS[b].map(m => `<option value="${escapeHTML(b + ' ' + m)}">`).join('');
-      if (!inp.value.trim()) inp.placeholder = `موديل ${b} (مثال: ${PHONE_BRANDS[b][0]})`;
-      inp.focus();
-    };
-  });
-}
-
-function wireMarginPreview(buyId, sellId, outId) {
-  const b = $(buyId), s = $(sellId), o = $(outId); if (!b || !s || !o) return;
-  const upd = () => {
-    const bv = +b.value || 0, sv = +s.value || 0;
-    if (!bv && !sv) { o.textContent = '💡 أدخل سعر الشراء والبيع لحساب صافي الفائدة في القطعة الواحدة تلقائياً'; return; }
-    const diff = sv - bv;
-    o.innerHTML = `صافي الفائدة للقطعة: <b style="color:${diff >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fmt(diff)}</b>`;
-  };
-  b.addEventListener('input', upd); s.addEventListener('input', upd);
-}
-
-window.v20PickIssue = function (txt) { const el = $('#issueText'); if (!el) return; el.value = txt; el.focus(); };
-
-function recalcRepairFormAuto() {
-  const partSel = $('#repairStockPart'), qtyInp = $('#repairStockPartQty'), partSellInp = $('#repairPartSellPrice'), laborInp = $('#repairLaborPrice'), costInp = $('#repairPartsCost'), totalInp = $('#repairTotalPrice'), netOut = $('#v20RepairNetProfitPreview'), calcOut = $('#v20RepairCalcTotalPreview'), paidInp = $('#repairPaidInput'), paidHid = $('#repairPaid'), prevOut = $('#repairPaidPreview');
-  if (!partSel || !totalInp) return;
-  const part = state.products.find(p => String(p.id) === String(partSel.value)), qty = Math.max(1, +qtyInp?.value || 1);
-  if (part && document.activeElement !== partSellInp && !partSellInp.dataset.touched) partSellInp.value = +part.sell || 0;
-  if (part && document.activeElement !== costInp && !costInp.dataset.touched) costInp.value = (+part.buy || 0) * qty;
-  const partSell = +partSellInp?.value || 0, labor = +laborInp?.value || 0, partsCost = +costInp?.value || 0, computedTotal = part ? (partSell * qty + labor) : (labor > 0 ? labor : (+totalInp.dataset.manualVal || 0));
-  if (document.activeElement !== totalInp && !totalInp.dataset.manualMode) totalInp.value = computedTotal || '';
-  const finalTotal = +totalInp.value || 0, netProfit = finalTotal - partsCost;
-  if (calcOut) calcOut.textContent = fmt(computedTotal);
-  if (netOut) { netOut.textContent = fmt(netProfit); netOut.style.color = netProfit >= 0 ? 'var(--emerald)' : 'var(--rose)'; }
-  const paid = +paidInp?.value || 0;
-  if (paidHid) paidHid.value = paid;
-  if (prevOut) prevOut.textContent = 'المتبقي: ' + fmt(Math.max(0, finalTotal - paid));
-}
-
-['#repairStockPart', '#repairStockPartQty', '#repairPartSellPrice', '#repairLaborPrice', '#repairPartsCost', '#repairPaidInput'].forEach(sel => {
-  const el = $(sel); if (!el) return;
-  el.addEventListener('input', () => {
-    if (sel === '#repairPartSellPrice') el.dataset.touched = '1';
-    if (sel === '#repairPartsCost') el.dataset.touched = '1';
-    if (sel === '#repairStockPart') { $('#repairPartSellPrice').dataset.touched = ''; $('#repairPartsCost').dataset.touched = ''; $('#repairTotalPrice').dataset.manualMode = ''; }
-    recalcRepairFormAuto();
-  });
-  el.addEventListener('change', recalcRepairFormAuto);
+$('#v19ActivityFilter')?.addEventListener('input', e => {
+  const q = (e.target.value || '').trim().toLowerCase(), box = $('#activityList'); if (!box) return;
+  const rows = (state.activity || []).slice().reverse().filter(a => !q || `${a.type || ''} ${a.detail || ''} ${a.date || ''}`.toLowerCase().includes(q));
+  box.innerHTML = rows.length ? rows.slice(0, 25).map(a => `<div class="item"><span><b>${escapeHTML(a.type)}</b><small>${escapeHTML(a.detail)}</small></span><small>${escapeHTML(a.date)} ${escapeHTML(a.time || '')}</small></div>`).join('') : '<div class="empty">لا توجد عمليات مطابقة.</div>';
 });
 
-$('#repairTotalPrice')?.addEventListener('input', function () { this.dataset.manualMode = '1'; this.dataset.manualVal = this.value; recalcRepairFormAuto(); });
+/* V20 Enhancements */
+let v20ActiveRepairFilter = 'all';
+function v20CalcRepairForm() {
+  const part = state.products.find(p => String(p.id) === ($('#repairStockPart')?.value || ''));
+  const qty = Math.max(1, +$('#repairStockPartQty')?.value || 1);
+  const partSell = +$('#repairPartSellPrice')?.value || 0;
+  const labor = +$('#repairLaborPrice')?.value || 0;
+  const manualCost = +$('#repairPartsCost')?.value || 0;
+  const costTotal = part ? ((+part.buy || 0) * qty) : manualCost;
+  const calcTotal = part ? (partSell * qty + labor) : (labor || (+$('#repairTotalPrice')?.value || 0));
+  const netProfit = calcTotal - costTotal;
+  if ($('#v20RepairCalcTotalPreview')) $('#v20RepairCalcTotalPreview').textContent = fmt(calcTotal);
+  if ($('#v20RepairNetProfitPreview')) {
+    $('#v20RepairNetProfitPreview').textContent = fmt(netProfit);
+    $('#v20RepairNetProfitPreview').style.color = netProfit >= 0 ? 'var(--emerald)' : 'var(--rose)';
+  }
+  const priceInp = $('#repairTotalPrice');
+  if (priceInp && document.activeElement !== priceInp && (part || labor > 0)) priceInp.value = calcTotal;
+  const paid = +$('#repairPaid')?.value || 0;
+  const finalPrice = +(priceInp?.value || calcTotal) || 0;
+  if ($('#repairPaidPreview')) $('#repairPaidPreview').textContent = 'المتبقي: ' + fmt(Math.max(0, finalPrice - paid));
+}
 
-window.applyRepairStatusFilter = function () {
-  const rows = document.querySelectorAll('#repairsList .repair-record'); if (!rows.length) return;
-  rows.forEach(row => {
-    const txt = row.textContent || '', isDone = txt.includes('تم التسليم'), isReady = txt.includes('جاهز') && !isDone, isProg = txt.includes('قيد الإصلاح'), hasDebt = txt.includes('الباقي');
+['repairStockPart', 'repairPartSellPrice', 'repairLaborPrice', 'repairStockPartQty', 'repairPartsCost', 'repairTotalPrice'].forEach(id => {
+  const el = $('#' + id);
+  if (el) { el.addEventListener('input', v20CalcRepairForm); el.addEventListener('change', v20CalcRepairForm); }
+});
+
+window.v20PickIssue = function (txt) {
+  const inp = $('#issueText'); if (!inp) return;
+  inp.value = txt; inp.focus();
+  inp.dispatchEvent(new Event('input', { bubbles: true }));
+};
+
+function v20ApplyRepairFilter() {
+  const listEl = $('#repairsList'); if (!listEl) return;
+  const cards = [...listEl.querySelectorAll('article.repair-record')];
+  if (!cards.length) return;
+  const q = ($('#repairLookup')?.value || '').trim().toLowerCase();
+  const matching = state.repairs.filter(r => !q || String(r.id).includes(q) || (r.customer || '').toLowerCase().includes(q) || (r.device || '').toLowerCase().includes(q) || (r.ticketNo || '').toLowerCase().includes(q)).slice().reverse();
+  let visibleCount = 0;
+  cards.forEach((card, idx) => {
+    const rec = matching[idx]; if (!rec) return;
+    const rem = Math.max(0, (+rec.price || 0) - (+rec.paid || 0));
+    const st = rec.status || 'قيد الإصلاح';
     let show = true;
-    if (activeRepairFilter === 'قيد الإصلاح') show = isProg;
-    else if (activeRepairFilter === 'جاهز') show = isReady;
-    else if (activeRepairFilter === 'تم التسليم') show = isDone;
-    else if (activeRepairFilter === 'debt') show = hasDebt;
-    row.style.display = show ? '' : 'none';
+    if (v20ActiveRepairFilter === 'debt') show = rem > 0;
+    else if (v20ActiveRepairFilter !== 'all') show = (st === v20ActiveRepairFilter);
+    card.style.display = show ? '' : 'none';
+    if (show) visibleCount++;
   });
-};
+  if (visibleCount === 0) listEl.insertAdjacentHTML('beforeend', '<div class="empty" id="v20FilterEmptyMsg">لا توجد إصلاحات تطابق هذا الفلتر.</div>');
+}
 
 document.querySelectorAll('#v20RepairFilterTabs .v20-ftab').forEach(btn => {
-  btn.onclick = () => {
+  btn.addEventListener('click', () => {
     document.querySelectorAll('#v20RepairFilterTabs .v20-ftab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    activeRepairFilter = btn.dataset.rf;
-    applyRepairStatusFilter();
-  };
+    v20ActiveRepairFilter = btn.dataset.rf || 'all';
+    $('#v20FilterEmptyMsg')?.remove();
+    v20ApplyRepairFilter();
+  });
 });
 
-window.v20RefreshDrawer = function () {
-  const d = today(); state.cashOpenings = state.cashOpenings || {};
-  const opening = +state.cashOpenings[d] || 0, salesDay = state.sales.filter(x => x.date === d).reduce((a, x) => a + (+x.total || 0), 0), repPaidDay = state.repairs.filter(x => x.date === d).reduce((a, x) => a + (+x.paid || 0), 0), expDay = state.expenses.filter(x => x.date === d).reduce((a, x) => a + (+x.amount || 0), 0), sp = state.sales.filter(x => x.date === d).reduce((a, x) => a + (+x.profit || 0), 0), rp = state.repairs.filter(x => x.status === 'تم التسليم' && (x.deliveredAt || x.date) === d).reduce((a, x) => a + ((+x.price || 0) - (+x.partsCost || 0)), 0);
-  const netToday = sp + rp - expDay, finalDrawer = opening + salesDay + repPaidDay - expDay + Math.max(0, sp + rp);
-  if ($('#v20ShowOpen')) $('#v20ShowOpen').textContent = fmt(opening);
-  if ($('#v20ShowFinalCash')) $('#v20ShowFinalCash').textContent = fmt(finalDrawer);
-  if ($('#v20OpeningCash') && document.activeElement !== $('#v20OpeningCash') && opening > 0 && !$('#v20OpeningCash').value) $('#v20OpeningCash').value = opening;
-  const archBox = $('#v20ClosingsArchiveList'), archs = state.v20Closings || [];
-  if (archBox) archBox.innerHTML = archs.length ? archs.slice().reverse().map(a => `<div class="item"><span><b>إغلاق ${escapeHTML(a.date)}</b><small>بداية ${fmt(a.opening)} · فائدة ${fmt(a.netProfit)}</small></span><b style="color:var(--emerald)">${fmt(a.finalDrawer)}</b></div>`).join('') : '<div class="empty">لم تقم بأرشفة إغلاق يومي بعد.</div>';
-  return { opening, salesDay, repPaidDay, expDay, netToday, finalDrawer };
-};
+function v20ComputeDrawer() {
+  const day = today();
+  const opening = +(state.cashOpenings?.[day] || 0);
+  const salesCash = state.sales.filter(x => x.date === day).reduce((a, x) => a + (+(x.paid ?? x.total) || 0), 0);
+  const repCash = (state.repairs || []).reduce((a, r) => a + (r.payments || []).filter(p => p.date === day).reduce((s, p) => s + (+p.amount || 0), 0), 0);
+  const expCash = state.expenses.filter(x => x.date === day).reduce((a, x) => a + (+x.amount || 0), 0);
+  const manualCash = (state.cashEntries || []).filter(x => x.date === day).reduce((a, x) => a + (+x.amount || 0), 0);
+  const sp = state.sales.filter(x => x.date === day).reduce((a, x) => a + (+x.profit || 0), 0);
+  const rp = state.repairs.filter(x => x.status === 'تم التسليم' && (x.deliveredAt || x.date) === day).reduce((a, x) => a + ((+x.price || 0) - (+x.partsCost || 0)), 0);
+  const netProfit = sp + rp - expCash;
+  const drawerNow = opening + salesCash + repCash - expCash + manualCash;
+  const finalCashPlusProfit = opening + netProfit;
+  return { day, opening, salesCash, repCash, expCash, manualCash, sp, rp, netProfit, drawerNow, finalCashPlusProfit };
+}
+
+function v20RefreshDrawer() {
+  const d = v20ComputeDrawer();
+  if ($('#v20ShowOpen')) $('#v20ShowOpen').textContent = fmt(d.opening);
+  if ($('#v20ShowFinalCash')) $('#v20ShowFinalCash').textContent = fmt(d.finalCashPlusProfit);
+  const openInp = $('#v20OpeningCash');
+  if (openInp && document.activeElement !== openInp) openInp.value = d.opening > 0 ? String(d.opening) : '';
+  const archList = $('#v20ClosingsArchiveList');
+  const archives = state.v20Closings || [];
+  if (archList) {
+    archList.innerHTML = archives.length ? archives.slice().reverse().map(a => `<div class="item"><span><b>📅 إغلاق ${escapeHTML(a.date)}</b><small>بداية: ${fmt(a.opening)} · فائدة اليوم: ${fmt(a.netProfit)}</small></span><b style="color:var(--emerald)">${fmt(a.finalCashPlusProfit)}</b></div>`).join('') : '<div class="empty">لم تقم بأرشفة إغلاق يومي بعد.</div>';
+  }
+}
 
 $('#v20SaveOpeningBtn')?.addEventListener('click', () => {
-  const v = +$('#v20OpeningCash')?.value || 0;
+  const val = Math.max(0, +($('#v20OpeningCash')?.value) || 0);
   state.cashOpenings = state.cashOpenings || {};
-  state.cashOpenings[today()] = v;
-  if ($('#cashOpeningInput')) $('#cashOpeningInput').value = v;
-  addActivity('تحديد مال بداية اليوم', fmt(v));
+  state.cashOpenings[today()] = val;
+  if ($('#cashOpeningInput')) $('#cashOpeningInput').value = val || '';
+  addActivity('تحديد مال بداية اليوم', fmt(val));
   save();
   msg('✅ تم حفظ مال بداية اليوم');
 });
 
 $('#v20ArchiveDayBtn')?.addEventListener('click', () => {
-  const info = v20RefreshDrawer(), d = today();
+  const d = v20ComputeDrawer();
   state.v20Closings = state.v20Closings || [];
-  const idx = state.v20Closings.findIndex(x => x.date === d);
-  const rec = { date: d, opening: info.opening, salesDay: info.salesDay, repPaidDay: info.repPaidDay, expDay: info.expDay, netProfit: info.netToday, finalDrawer: info.finalDrawer, savedAt: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }) };
-  if (idx >= 0) state.v20Closings[idx] = rec; else state.v20Closings.push(rec);
-  addActivity('أرشفة إغلاق اليوم', d + ' · ' + fmt(info.finalDrawer));
+  const snap = { date: d.day, closedAt: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }), opening: d.opening, salesCash: d.salesCash, repCash: d.repCash, expCash: d.expCash, netProfit: d.netProfit, drawerNow: d.drawerNow, finalCashPlusProfit: d.finalCashPlusProfit };
+  const idx = state.v20Closings.findIndex(x => x.date === d.day);
+  if (idx >= 0) state.v20Closings[idx] = snap; else state.v20Closings.push(snap);
+  addActivity('إغلاق وأرشفة اليوم', `${d.day} · الصافي ${fmt(d.netProfit)}`);
   save();
-  msg('📥 تمت أرشفة إغلاق اليوم');
+  msg('📥 تمت أرشفة إغلاق اليوم بنجاح');
 });
 
 $('#v20CopyWhatsAppReport')?.addEventListener('click', () => {
-  const info = v20RefreshDrawer(), d = today();
-  const txt = `📊 *تقرير إغلاق DEHAR GSM — ${d}*
-━━━━━━━━━━━━━━━
-🏦 مال بداية اليوم: *${fmt(info.opening)}*
-🛒 مبيعات اليوم: *${fmt(info.salesDay)}*
-🔧 مقبوضات الإصلاحات: *${fmt(info.repPaidDay)}*
-💸 مصاريف اليوم: *${fmt(info.expDay)}*
-✨ صافي الفائدة اليوم: *${fmt(info.netToday)}*
-💰 الصندوق النهائي + الفائدة: *${fmt(info.finalDrawer)}*`;
+  const d = v20ComputeDrawer();
+  const txt = `📊 *تقرير إغلاق اليوم — DEHAR GSM*\n📅 التاريخ: ${d.day}\n━━━━━━━━━━━━━━━\n🏦 مال بداية اليوم: *${fmt(d.opening)}*\n💰 مبيعات اليوم (مقبوض): *${fmt(d.salesCash)}*\n🔧 مقبوضات الإصلاحات: *${fmt(d.repCash)}*\n💸 مصاريف اليوم: *${fmt(d.expCash)}*\n━━━━━━━━━━━━━━━\n📈 ربح المبيعات: *${fmt(d.sp)}*\n🛠️ ربح الإصلاحات: *${fmt(d.rp)}*\n✨ *صافي الفائدة اليوم: ${fmt(d.netProfit)}*\n💼 *الصندوق النهائي + الفائدة: ${fmt(d.finalCashPlusProfit)}*`;
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => msg('📲 تم نسخ تقرير واتساب')).catch(() => prompt('انسخ التقرير:', txt));
   else prompt('انسخ التقرير:', txt);
 });
 
 document.querySelectorAll('#v20HomeTabs .v20-htab').forEach(tab => {
-  tab.onclick = () => {
+  tab.addEventListener('click', () => {
     document.querySelectorAll('#v20HomeTabs .v20-htab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.v20-home-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('#home .v20-home-pane').forEach(p => p.classList.remove('active'));
     tab.classList.add('active');
     const target = $('#' + tab.dataset.hpane);
     if (target) target.classList.add('active');
-  };
-});
-
-$('#globalSearch')?.addEventListener('input', function () {
-  const q = this.value.trim().toLowerCase(), box = $('#globalSearchResults');
-  if (!box) return;
-  if (!q) { box.innerHTML = 'اكتب للبحث في سجلات المحل.'; return; }
-  const hits = [];
-  state.products.filter(p => p.name.toLowerCase().includes(q) || (p.model || '').toLowerCase().includes(q)).slice(0, 5).forEach(p => hits.push(`<div class="item"><span>📦 <b>${escapeHTML(p.name)}</b><small>متوفر ${p.qty} · بيع ${fmt(p.sell)}</small></span><button type="button" class="secondary v10-smallbtn" onclick="goPage('stock')">المخزون</button></div>`));
-  state.repairs.filter(r => (r.device || '').toLowerCase().includes(q) || (r.customer || '').toLowerCase().includes(q) || (r.ticketNo || '').toLowerCase().includes(q)).slice(0, 5).forEach(r => hits.push(`<div class="item"><span>🔧 <b>${escapeHTML(r.device)}</b><small>${escapeHTML(r.customer || '')} · ${escapeHTML(r.status)}</small></span><button type="button" class="secondary v10-smallbtn" onclick="goPage('repairs')">الإصلاح</button></div>`));
-  (state.customers || []).filter(c => (c.name || '').toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q)).slice(0, 5).forEach(c => hits.push(`<div class="item"><span>💳 <b>${escapeHTML(c.name)}</b><small>متبقي ${fmt(c.balance)}</small></span><button type="button" class="secondary v10-smallbtn" onclick="goPage('more')">الكريدي</button></div>`));
-  box.innerHTML = hits.length ? hits.join('') : '<div class="empty">لا توجد نتائج مطابقة.</div>';
-});
-
-/* V21 Stock Filter & More Hub */
-let v21StockMode = 'all';
-window.v21FilterStockMode = function (mode) {
-  v21StockMode = mode;
-  const rows = document.querySelectorAll('#productsList .item');
-  rows.forEach(row => {
-    if (mode === 'all') { row.style.display = ''; return; }
-    const pillTxt = row.querySelector('.pill')?.textContent || '';
-    const qty = parseInt(pillTxt, 10);
-    row.style.display = (Number.isFinite(qty) && qty <= 2) ? '' : 'none';
   });
-  msg(mode === 'low' ? 'عرض السلع المنخفضة / النافدة' : 'عرض كل سلع المخزون');
-};
+});
 
-window.updateStockSummaryBar = function () {
-  const prods = state.products || [], lowCount = prods.filter(p => (+p.qty || 0) <= (+p.min || 0)).length, sellVal = prods.reduce((a, p) => a + (+p.qty || 0) * (+p.sell || 0), 0);
-  if ($('#v21StockTotalCount')) $('#v21StockTotalCount').textContent = String(prods.length);
-  if ($('#v21StockLowCount')) $('#v21StockLowCount').textContent = String(lowCount);
-  if ($('#v21StockSellValue')) $('#v21StockSellValue').textContent = fmt(sellVal);
-};
+const ALL_BRANDS = ['Samsung', 'iPhone', 'Redmi / Xiaomi', 'Oppo', 'Realme', 'Tecno / Infinix', 'Huawei / Honor'];
+const MODEL_SUGGESTIONS = ['Galaxy A05 / A05s', 'Galaxy A14 / A15', 'Galaxy A24 / A25', 'Galaxy A34 / A35', 'Galaxy A54 / A55', 'Galaxy S23 / S24 Ultra', 'iPhone X / XR / XS', 'iPhone 11', 'iPhone 12 / 12 Pro', 'iPhone 13 / 13 Pro', 'iPhone 14 / 14 Pro', 'iPhone 15 / 15 Pro', 'iPhone 16 / 16 Pro', 'Redmi 12 / 13C', 'Redmi Note 12 / 13', 'Oppo A18 / A38 / A58', 'Realme C53 / C55 / Note 50', 'Tecno Spark 10 / 20', 'Infinix Hot 30 / 40'];
+if ($('#allPhoneModels')) $('#allPhoneModels').innerHTML = MODEL_SUGGESTIONS.map(m => `<option value="${escapeHTML(m)}">`).join('');
 
-const V21_MORE_TILES = [
-  { id: 'v19FinanceStudio', glyph: '💼', label: 'السيولة ورأس المال', badge: 'جرد وكاش' },
-  { id: 'v22PrintStudio', glyph: '🖨️', label: 'الطباعة الحرارية', badge: 'فواتير وملصقات' },
-  { id: 'v19AlertsCenter', glyph: '🔔', label: 'التنبيهات', badge: 'متابعة فورية' },
-  { id: 'customerHubSearch', glyph: '👥', label: 'دفتر الزبائن', badge: 'ملف موحد', focusInput: true },
-  { id: 'creditForm', glyph: '💳', label: 'كريدي الزبائن', badge: 'الديون' },
-  { id: 'purchaseForm', glyph: '🏪', label: 'المشتريات والموردون', badge: 'تزويد المخزون' },
-  { id: 'expenseForm', glyph: '💸', label: 'المصاريف', badge: 'تسجيل سريع' },
-  { id: 'cashOpeningInput', glyph: '💵', label: 'الصندوق اليومي', badge: 'حركة الكاش' },
-  { id: 'runReport', glyph: '📊', label: 'تقارير الفترة', badge: 'أرباح وملخصات' },
-  { id: 'diagnosticForm', glyph: '🔬', label: 'أرشيف الأعطال', badge: 'حلول الصيانة' },
-  { id: 'equipmentForm', glyph: '🧰', label: 'معدات الورشة', badge: 'الأدوات' },
-  { id: 'trashList', glyph: '🧺', label: 'سلة المحذوفات', badge: 'استرجاع' },
-  { id: 'automationPanel', glyph: '🤖', label: 'الذكاء والأتمتة', badge: 'واتساب و AI' },
-  { id: 'cloudDbUrl', glyph: '☁️', label: 'المزامنة السحابية', badge: 'Firebase' },
-  { id: 'export', glyph: '🛡️', label: 'النسخ الاحتياطي', badge: 'JSON ومحلي' },
-  { id: 'appPinInput', glyph: '🔐', label: 'قفل التطبيق', badge: 'رمز سري' }
+function renderBrandPills(containerId, inputId) {
+  const box = $('#' + containerId), inp = $('#' + inputId); if (!box || !inp) return;
+  box.innerHTML = ALL_BRANDS.map(b => `<button type="button" class="v20-bpill" data-brand="${escapeHTML(b)}">${escapeHTML(b)}</button>`).join('');
+  box.querySelectorAll('.v20-bpill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      box.querySelectorAll('.v20-bpill').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      const brand = btn.dataset.brand, cur = inp.value.trim();
+      if (!cur) inp.value = brand + ' ';
+      else if (!cur.toLowerCase().includes(brand.split('/')[0].trim().toLowerCase())) inp.value = brand + ' ' + cur;
+      inp.focus();
+    });
+  });
+}
+renderBrandPills('freeBrandPills', 'freeProdModel');
+renderBrandPills('mBrandPills', 'mModel');
+
+function wireMarginPreview(buyId, sellId, outId) {
+  const b = $('#' + buyId), s = $('#' + sellId), out = $('#' + outId); if (!b || !s || !out) return;
+  const upd = () => {
+    const bv = +b.value || 0, sv = +s.value || 0;
+    if (!bv && !sv) { out.textContent = '💡 أدخل سعر الشراء والبيع لحساب صافي الفائدة في القطعة الواحدة تلقائياً'; return; }
+    const diff = sv - bv;
+    out.innerHTML = `💡 الفائدة في القطعة الواحدة: <b style="color:${diff >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${fmt(diff)}</b>`;
+  };
+  b.addEventListener('input', upd); s.addEventListener('input', upd);
+}
+wireMarginPreview('freeProdBuy', 'freeProdSell', 'freeProdMarginPreview');
+wireMarginPreview('mBuy', 'mSell', 'mModalMarginPreview');
+
+/* V21 More Hub & Stock Summary */
+const V21_MORE_ITEMS = [
+  { id: 'v19FinanceStudio', icon: '💼', label: 'السيولة ورأس المال', badge: 'مالي' },
+  { id: 'v22PrintStudio', icon: '🖨️', label: 'الطباعة الحرارية', badge: 'فواتير' },
+  { id: 'v19AlertsCenter', icon: '🔔', label: 'مركز التنبيهات', badge: 'تنبيه' },
+  { id: 'automationPanel', icon: '🤖', label: 'الذكاء وواتساب', badge: 'AI' },
+  { id: 'customerHubList', icon: '👥', label: 'دفتر الزبائن', badge: 'ملفات' },
+  { id: 'trashList', icon: '🧺', label: 'سلة المحذوفات', badge: 'استرجاع' },
+  { id: 'expenseForm', icon: '💸', label: 'مصاريف اليوم', badge: 'صرف' },
+  { id: 'creditForm', icon: '💳', label: 'كريدي الزبائن', badge: 'ديون' },
+  { id: 'purchaseForm', icon: '🏪', label: 'المشتريات والموردون', badge: 'توريد' },
+  { id: 'runReport', icon: '📊', label: 'تقارير الأرباح', badge: 'تحليل' },
+  { id: 'makeBackup', icon: '💾', label: 'النسخ الاحتياطي', badge: 'حفظ' },
+  { id: 'cashOpeningInput', icon: '💵', label: 'الصندوق اليومي', badge: 'نقد' }
 ];
-
-window.v21FocusMoreSection = function (targetId, isInput) {
-  const el = document.getElementById(targetId); if (!el) return;
-  const panel = el.closest('.panel') || el;
-  document.querySelectorAll('#more .panel').forEach(p => { if (p.id !== 'v21MoreHub') p.style.display = 'none'; });
-  panel.style.display = '';
-  document.querySelectorAll('#v21MoreIconGrid .v21-icon-tile').forEach(t => t.classList.toggle('active-focus', t.dataset.target === targetId));
-  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  if (isInput && typeof el.focus === 'function') setTimeout(() => el.focus(), 260);
-};
 
 window.v21ResetMoreFocus = function () {
   document.querySelectorAll('#more .panel').forEach(p => { p.style.display = ''; });
   document.querySelectorAll('#v21MoreIconGrid .v21-icon-tile').forEach(t => t.classList.remove('active-focus'));
-  msg('تم إظهار جميع أقسام الإدارة');
+  msg('تم عرض جميع أقسام الإدارة');
+};
+
+window.v21FocusMoreSection = function (targetId, tileEl) {
+  const target = document.getElementById(targetId);
+  const panel = target ? (target.closest('.panel') || target) : null;
+  document.querySelectorAll('#v21MoreIconGrid .v21-icon-tile').forEach(t => t.classList.remove('active-focus'));
+  if (tileEl) tileEl.classList.add('active-focus');
+  if (panel && panel.parentElement && panel.parentElement.id === 'more') {
+    document.querySelectorAll('#more .panel').forEach(p => { if (p.id !== 'v21MoreHub') p.style.display = (p === panel) ? '' : 'none'; });
+  }
+  const scrollTarget = panel || target;
+  if (scrollTarget) scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
 function renderV21MoreHub() {
   const grid = $('#v21MoreIconGrid'); if (!grid) return;
-  grid.innerHTML = V21_MORE_TILES.map(t => `<button type="button" class="v21-icon-tile" data-target="${t.id}" onclick="v21FocusMoreSection('${t.id}', ${!!t.focusInput})"><span class="v21-tile-glyph">${t.glyph}</span><span class="v21-tile-label">${t.label}</span><span class="v21-tile-badge">${t.badge}</span></button>`).join('');
+  grid.innerHTML = V21_MORE_ITEMS.map(item => `<button type="button" class="v21-icon-tile" data-v21-target="${item.id}"><span class="v21-tile-glyph">${item.icon}</span><span class="v21-tile-label">${escapeHTML(item.label)}</span><span class="v21-tile-badge">${escapeHTML(item.badge)}</span></button>`).join('');
+  grid.querySelectorAll('.v21-icon-tile').forEach(btn => { btn.addEventListener('click', () => v21FocusMoreSection(btn.dataset.v21Target, btn)); });
 }
 
-/* V22 Print Studio */
-window.populatePrintPicker = function () {
-  const sel = $('#v22PrintRecordPick'); if (!sel) return;
-  const prev = sel.value, opts = ['<option value="">— أحدث سجل تلقائياً —</option>'];
-  (state.repairs || []).slice(-12).reverse().forEach(r => opts.push(`<option value="repair:${r.id}">🔧 إصلاح ${escapeHTML(r.ticketNo || r.id)} · ${escapeHTML(r.device || '')}</option>`));
-  (state.sales || []).slice(-12).reverse().forEach(s => opts.push(`<option value="sale:${s.id}">🛍️ بيع #${s.id} · ${escapeHTML(s.name || '')}</option>`));
-  sel.innerHTML = opts.join('');
-  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+window.v21FilterStockMode = function (mode) {
+  const inp = $('#stockFilter'); if (!inp) return;
+  if (mode === 'low') { inp.value = ''; render(); const lowItems = state.products.filter(p => (+p.qty || 0) <= (+p.min || 0)); msg(lowItems.length ? `يوجد ${lowItems.length} صنف منخفض/نافد` : 'لا توجد أصناف منخفضة حالياً'); }
+  else { inp.value = ''; render(); }
 };
 
-function getPickedRecord(kind) {
-  const val = ($('#v22PrintRecordPick')?.value || '').trim();
-  if (val) {
-    const [k, id] = val.split(':');
-    if (k === 'repair' && kind === 'repair') { const r = (state.repairs || []).find(x => String(x.id) === String(id)); if (r) return r; }
-    if (k === 'sale' && kind === 'sale') { const s = (state.sales || []).find(x => String(x.id) === String(id)); if (s) return s; }
-  }
-  if (kind === 'repair') return (state.repairs || []).slice(-1)[0] || null;
-  if (kind === 'sale') return (state.sales || []).slice(-1)[0] || null;
-  if (kind === 'product') return (state.products || []).slice(-1)[0] || null;
-  return null;
+function updateStockSummaryBar() {
+  const totalEl = $('#v21StockTotalCount'), lowEl = $('#v21StockLowCount'), valEl = $('#v21StockSellValue'); if (!totalEl) return;
+  const prods = state.products || [];
+  const lowCount = prods.filter(p => (+p.qty || 0) <= (+p.min || 0)).length;
+  const sellVal = prods.reduce((s, p) => s + Math.max(0, +p.qty || 0) * Math.max(0, +p.sell || 0), 0);
+  totalEl.textContent = String(prods.length);
+  if (lowEl) lowEl.textContent = String(lowCount);
+  if (valEl) valEl.textContent = fmt(sellVal);
 }
 
-function showPrintPreview(htmlStr, doPrint) {
-  const box = $('#v22PrintPreviewBox'); if (box) box.innerHTML = htmlStr;
-  if (doPrint) triggerThermalPrint(htmlStr);
+/* V22/V24 Print Studio */
+function getSelectedOrLatestRepair() {
+  const pick = ($('#v22PrintRecordPick')?.value || '');
+  if (pick.startsWith('rep:')) { const id = pick.slice(4); const found = (state.repairs || []).find(r => String(r.id) === id); if (found) return found; }
+  return (state.repairs || []).slice().reverse()[0] || null;
 }
 
-$('#v22PrintLatestRepair')?.addEventListener('click', () => {
-  const r = getPickedRecord('repair'); if (!r) return msg('لا توجد تذاكر إصلاح للطباعة');
-  const rem = Math.max(0, (+r.price || 0) - (+r.paid || 0));
-  const html = `<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>وصل إصلاح هاتف</b></p><div class="thermal-meta"><span>التذكرة: ${escapeHTML(r.ticketNo || r.id)}</span><span>${escapeHTML(r.date || today())}</span></div><div class="line"></div><div class="thermal-box"><p><b>الزبون:</b> ${escapeHTML(r.customer || '—')}</p><p><b>الهاتف:</b> ${escapeHTML(r.device || '')}</p><p><b>العطل:</b> ${escapeHTML(r.issue || '—')}</p><p><b>الحالة:</b> ${escapeHTML(r.status || 'قيد الإصلاح')}</p></div><p><b>الإجمالي:</b> ${fmt(r.price)} · <b>المدفوع:</b> ${fmt(r.paid)}</p><p><b>المتبقي:</b> <b>${fmt(rem)}</b></p><div class="thermal-footer">شكراً لثقتكم بـ DEHAR GSM</div></div>`;
-  showPrintPreview(html, true);
-});
+function getSelectedOrLatestSale() {
+  const pick = ($('#v22PrintRecordPick')?.value || '');
+  if (pick.startsWith('sale:')) { const id = pick.slice(5); const found = (state.sales || []).find(s => String(s.id) === id); if (found) return found; }
+  return (state.sales || []).slice().reverse()[0] || null;
+}
 
-$('#v22PrintLatestLabel')?.addEventListener('click', () => {
-  const r = getPickedRecord('repair'); if (!r) return msg('لا توجد تذاكر إصلاح لطباعة ملصق');
-  const html = `<div class="print-ticket"><div class="repair-label"><h2>DEHAR GSM · ملصق إصلاح</h2><p><b>الزبون:</b> ${escapeHTML(r.customer || '—')}</p><p><b>الهاتف:</b> ${escapeHTML(r.device || '—')}</p><p><b>العطل:</b> ${escapeHTML(r.issue || '—')}</p><p><b>التذكرة:</b> ${escapeHTML(r.ticketNo || r.id)}</p><div class="label-price">السعر: ${fmt(r.price)}</div></div></div>`;
-  showPrintPreview(html, true);
-});
+function populatePrintPicker() {
+  const sel = $('#v22PrintRecordPick'); if (!sel) return;
+  const cur = sel.value;
+  const reps = (state.repairs || []).slice().reverse().slice(0, 15).map(r => `<option value="rep:${r.id}">إصلاح: ${escapeHTML(r.ticketNo || r.id)} — ${escapeHTML(r.device || '')}</option>`);
+  const sales = (state.sales || []).slice().reverse().slice(0, 15).map(s => `<option value="sale:${s.id}">بيع: ${escapeHTML(s.name || '')} (${fmt(s.total)})</option>`);
+  sel.innerHTML = '<option value="">— أحدث سجل تلقائياً —</option>' + reps.join('') + sales.join('');
+  if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
 
-$('#v22PrintLatestSale')?.addEventListener('click', () => {
-  const s = getPickedRecord('sale'); if (!s) return msg('لا توجد عمليات بيع للطباعة');
-  const rem = +s.credit || Math.max(0, (+s.total || 0) - (+(s.paid ?? s.total) || 0));
-  const html = `<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><div class="thermal-meta"><span>فاتورة بيع</span><span>${escapeHTML(s.date || today())}</span></div><div class="line"></div><div class="thermal-box"><p><b>المنتج:</b> ${escapeHTML(s.name || '')}</p><p><b>الكمية:</b> ${+s.qty || 1} × ${fmt(s.price)}</p><p><b>الزبون:</b> ${escapeHTML(s.customer || 'زبون عابر')}</p></div><p><b>الإجمالي:</b> ${fmt(s.total)} · <b>المدفوع:</b> ${fmt(s.paid ?? s.total)}</p><p><b>المتبقي:</b> ${fmt(rem)}</p><div class="thermal-footer">شكراً لتعاملكم مع DEHAR GSM</div></div>`;
-  showPrintPreview(html, true);
-});
+function showPrintPreview(html, isLabel) {
+  const box = $('#v22PrintPreviewBox');
+  if (box) box.innerHTML = isLabel ? `<div style="display:flex;justify-content:center;padding:6px">${html}</div>` : html;
+}
 
-$('#v22PrintBarcodeSample')?.addEventListener('click', () => {
-  const p = getPickedRecord('product'); if (!p) return msg('لا توجد منتجات في المخزون لطباعة باركود');
-  const code = p.barcode || String(p.id);
-  const html = `<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>${escapeHTML(p.name)}</b></p><div class="price">${fmt(p.sell)}</div><p style="text-align:center;font-size:9pt">SKU: ${escapeHTML(code)}</p>${code39Svg(code)}</div>`;
-  showPrintPreview(html, true);
-});
-
-$('#v22PrintDayClosing')?.addEventListener('click', () => {
-  const info = v20RefreshDrawer(), d = today();
-  const html = `<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>إغلاق صندوق اليوم — ${d}</b></p><div class="line"></div><p>مال بداية اليوم: ${fmt(info.opening)}</p><p>مبيعات اليوم: ${fmt(info.salesDay)}</p><p>مقبوضات الإصلاحات: ${fmt(info.repPaidDay)}</p><p>مصاريف اليوم: ${fmt(info.expDay)}</p><p>صافي الفائدة اليوم: <b>${fmt(info.netToday)}</b></p><p><b>الصندوق النهائي + الفائدة: ${fmt(info.finalDrawer)}</b></p></div>`;
-  showPrintPreview(html, true);
-});
-
-$('#v22PrintFinanceSummary')?.addEventListener('click', () => {
-  const invCost = (state.products || []).reduce((a, p) => a + Math.max(0, +p.qty || 0) * Math.max(0, +p.buy || 0), 0);
-  const receivables = (state.customers || []).reduce((a, c) => a + Math.max(0, +c.balance || 0), 0);
-  const payables = (state.suppliers || []).reduce((a, s) => a + Math.max(0, +s.balance || 0), 0);
-  const reserve = calcReplenishmentReserve('month').reserveCapital;
-  const html = `<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>تقرير السيولة ورأس المال — ${today()}</b></p><div class="line"></div><p>تكلفة المخزون: ${fmt(invCost)}</p><p>ديون الزبائن: ${fmt(receivables)}</p><p>ديون الموردين: ${fmt(payables)}</p><p>احتياطي إعادة شراء الشهر: ${fmt(reserve)}</p></div>`;
-  showPrintPreview(html, true);
-});
-
-$('#v24BtnPrintLastSale')?.addEventListener('click', () => {
-  const last = (state.sales || []).slice(-1)[0];
-  if (!last) return msg('لا توجد فواتير بيع مسجلة بعد');
-  printSale(last.id);
-});
-
-$('#v24BtnPrintFirstBarcode')?.addEventListener('click', () => {
-  const first = (state.products || []).slice(-1)[0];
-  if (!first) return msg('لا توجد منتجات في المخزون');
-  printProductLabel(first.id);
-});
-
-$('#v24BtnPrintLastRepair')?.addEventListener('click', () => {
-  const last = (state.repairs || []).slice(-1)[0];
-  if (!last) return msg('لا توجد تذاكر إصلاح مسجلة بعد');
-  printRepair(last.id);
-});
-
-$('#v24BtnPrintLastLabel')?.addEventListener('click', () => {
-  const last = (state.repairs || []).slice(-1)[0];
-  if (!last) return msg('لا توجد تذاكر إصلاح مسجلة بعد');
-  printRepairLabel(last.id);
-});
-
-/* Top Moving Ticker Controller */
-(function initDeharTopTicker() {
-  const spotlightMessages = [
-    "صيانة دقيقة، قطع غيار مختارة، ومتابعة فورية للصندوق والمخزون.",
-    "تسجيل فوري لأعطال الهواتف وطباعة وصولات وملصقات 60×40mm.",
-    "مراقبة مستمرة لرأس مال إعادة الشراء، الديون، وحركة الصندوق اليومية."
-  ];
-  let idx = 0;
-
-  function updateTickerClockAndGreeting() {
-    const now = new Date();
-    const hour = now.getHours();
-    let greet = "مرحباً بك";
-    if (hour >= 5 && hour < 12) greet = "صباح الخير";
-    else if (hour >= 12 && hour < 18) greet = "مساء الخير";
-    else greet = "مساء النور والبركة";
-
-    const timeStr = "🕒 " + now.toLocaleTimeString("ar-DZ", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit"
-    });
-    const dateStr = "📅 " + now.toLocaleDateString("ar-DZ", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
-
-    ["dgGreetingTicker", "dgGreetingTickerDup"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = greet;
-    });
-    ["dgLiveTimeTicker", "dgLiveTimeTickerDup"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = timeStr;
-    });
-    ["dgLiveDateTicker", "dgLiveDateTickerDup"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = dateStr;
-    });
+function v22RunPrintJob(mode) {
+  const paper = ($('#v22PrintPaperSize')?.value || '80mm');
+  const isLabelMode = (mode === 'label' || mode === 'barcode' || paper === '60x40');
+  if (mode === 'repair') {
+    const r = getSelectedOrLatestRepair(); if (!r) return msg('لا توجد تذاكر إصلاح للطباعة');
+    const rem = Math.max(0, (+r.price || 0) - (+r.paid || 0));
+    const html = `<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>وصل استلام / إصلاح هاتف</b></p><div class="thermal-meta"><span>التذكرة: ${escapeHTML(r.ticketNo || r.id)}</span><span>${escapeHTML(r.date || today())}</span></div><div class="line"></div><div class="thermal-box"><p><b>الزبون:</b> ${escapeHTML(r.customer || '—')}</p><p><b>الهاتف:</b> ${escapeHTML(r.device || '')}</p><p><b>العطل:</b> ${escapeHTML(r.issue || '—')}</p><p><b>الحالة:</b> ${escapeHTML(r.status || 'قيد الإصلاح')}</p></div><p><b>الإجمالي:</b> ${fmt(r.price)}</p><p><b>المدفوع:</b> ${fmt(r.paid)}</p><p><b>المتبقي:</b> ${fmt(rem)}</p><p><b>الضمان:</b> ${r.warrantyDays || 0} يوم ${r.warrantyUntil ? '· حتى ' + escapeHTML(r.warrantyUntil) : ''}</p><div class="thermal-footer">شكراً لثقتكم بـ DEHAR GSM · احتفظ بالوصل</div></div>`;
+    showPrintPreview(html, false); triggerThermalPrint(html);
+  } else if (mode === 'label') {
+    const r = getSelectedOrLatestRepair(); if (!r) return msg('لا توجد تذاكر إصلاح لطباعة ملصق');
+    const html = `<div class="repair-label"><h2>DEHAR GSM · ملصق</h2><p><b>الزبون:</b> ${escapeHTML(r.customer || '—')}</p><p><b>الهاتف:</b> ${escapeHTML(r.device || '—')}</p><p><b>العطل:</b> ${escapeHTML(r.issue || '—')}</p><p><b>التذكرة:</b> ${escapeHTML(r.ticketNo || r.id)}</p><div class="label-price">السعر: ${fmt(r.price)}</div></div>`;
+    showPrintPreview(html, true); triggerThermalPrint(`<div class="print-ticket">${html}</div>`);
+  } else if (mode === 'sale') {
+    const s = getSelectedOrLatestSale(); if (!s) return msg('لا توجد عمليات بيع للطباعة');
+    const rem = +s.credit || Math.max(0, (+s.total || 0) - (+(s.paid ?? s.total) || 0));
+    const html = `<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><div class="thermal-meta"><span>وصل بيع</span><span>${escapeHTML(s.date || today())}</span></div><div class="line"></div><div class="thermal-box"><p><b>المنتج:</b> ${escapeHTML(s.name || '')}</p><p><b>الكمية:</b> ${+s.qty || 1} × ${fmt(s.price)}</p><p><b>الزبون:</b> ${escapeHTML(s.customer || 'زبون عابر')}</p></div><p><b>الإجمالي:</b> ${fmt(s.total)}</p><p><b>المدفوع:</b> ${fmt(s.paid ?? s.total)}</p><p><b>المتبقي:</b> ${fmt(rem)}</p><div class="thermal-footer">شكراً لتعاملكم مع DEHAR GSM</div></div>`;
+    showPrintPreview(html, false); triggerThermalPrint(html);
+  } else if (mode === 'barcode') {
+    const prod = (state.products || []).find(p => p.barcode) || (state.products || [])[0];
+    if (!prod) return msg('أضف منتجاً في المخزون أولاً');
+    const code = prod.barcode || String(prod.id);
+    const html = `<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>${escapeHTML(prod.name)}</b></p><div class="price">${fmt(prod.sell)}</div><p style="text-align:center;font-size:9pt">SKU: ${escapeHTML(code)}</p>${code39Svg(code)}</div>`;
+    showPrintPreview(html, isLabelMode); triggerThermalPrint(html);
+  } else if (mode === 'closing') {
+    const d = v20ComputeDrawer();
+    const html = `<div class="print-ticket"><h2 style="text-align:center;margin:0">DEHAR GSM</h2><p style="text-align:center"><b>إغلاق صندوق اليوم — ${d.day}</b></p><div class="line"></div><p>بداية اليوم: <b>${fmt(d.opening)}</b></p><p>مقبوضات المبيعات: <b>${fmt(d.salesCash)}</b></p><p>مقبوضات الإصلاحات: <b>${fmt(d.repCash)}</b></p><p>المصاريف: <b>${fmt(d.expCash)}</b></p><p>صافي الفائدة: <b>${fmt(d.netProfit)}</b></p><div class="line"></div><div class="price">${fmt(d.finalCashPlusProfit)}</div><p style="text-align:center">الصندوق النهائي + الفائدة</p></div>`;
+    showPrintPreview(html, false); triggerThermalPrint(html);
+  } else if (mode === 'finance') {
+    const html = buildFinanceSummaryHtml();
+    showPrintPreview(html, false); triggerThermalPrint(html);
   }
+}
 
-  function rotateTickerSpotlight() {
-    idx = (idx + 1) % spotlightMessages.length;
-    ["dgSpotlightTicker", "dgSpotlightTickerDup"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = spotlightMessages[idx];
-    });
-  }
+$('#v22PrintLatestRepair')?.addEventListener('click', () => v22RunPrintJob('repair'));
+$('#v22PrintLatestLabel')?.addEventListener('click', () => v22RunPrintJob('label'));
+$('#v22PrintLatestSale')?.addEventListener('click', () => v22RunPrintJob('sale'));
+$('#v22PrintBarcodeSample')?.addEventListener('click', () => v22RunPrintJob('barcode'));
+$('#v22PrintDayClosing')?.addEventListener('click', () => v22RunPrintJob('closing'));
+$('#v22PrintFinanceSummary')?.addEventListener('click', () => v22RunPrintJob('finance'));
+$('#v24BtnPrintLastRepair')?.addEventListener('click', () => v22RunPrintJob('repair'));
+$('#v24BtnPrintLastLabel')?.addEventListener('click', () => v22RunPrintJob('label'));
+$('#v24BtnPrintLastSale')?.addEventListener('click', () => v22RunPrintJob('sale'));
+$('#v24BtnPrintFirstBarcode')?.addEventListener('click', () => v22RunPrintJob('barcode'));
 
-  window.dgCopyShopAddress = function () {
-    const addr = "بن عبد المالك رمضان — مستغانم";
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(addr).then(() => msg("📋 تم نسخ عنوان المحل")).catch(() => prompt("انسخ العنوان:", addr));
-    } else {
-      prompt("انسخ العنوان:", addr);
-    }
-  };
 
-  updateTickerClockAndGreeting();
-  setInterval(updateTickerClockAndGreeting, 1000);
-  setInterval(rotateTickerSpotlight, 7000);
-})();
+function runAdvancedReport() {
+  const fromEl = $('#reportFrom');
+  const toEl = $('#reportTo');
+  const box = $('#reportResults');
+  if (!box) return;
+  const from = (fromEl && fromEl.value) ? fromEl.value : today().slice(0, 7) + '-01';
+  const to = (toEl && toEl.value) ? toEl.value : today();
 
-/* Boot Initialization */
-$('#date').textContent = new Date().toLocaleDateString('ar-DZ', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-$('#reportFrom').value = today().slice(0, 8) + '01';
-$('#reportTo').value = today();
-if ($('#purchaseForm [name="date"]')) $('#purchaseForm [name="date"]').value = today();
-if ($('#equipmentForm [name="date"]')) $('#equipmentForm [name="date"]').value = today();
+  const inRange = d => !d || ((d >= from) && (d <= to));
+  const sales = (state.sales || []).filter(x => inRange(x.date));
+  const reps = (state.repairs || []).filter(r => r.status === 'تم التسليم' && inRange(r.deliveredAt || r.date));
+  const exps = (state.expenses || []).filter(e => inRange(e.date));
 
-applyTheme(localStorage.getItem('dehar_theme') || 'dark');
+  const salesTotal = sales.reduce((a, x) => a + (+x.total || 0), 0);
+  const salesProfit = sales.reduce((a, x) => a + (+x.profit || 0), 0);
+  const repTotal = reps.reduce((a, r) => a + (+r.price || 0), 0);
+  const repProfit = reps.reduce((a, r) => a + ((+r.price || 0) - (+r.partsCost || 0)), 0);
+  const expTotal = exps.reduce((a, e) => a + (+e.amount || 0), 0);
+  const netProfit = salesProfit + repProfit - expTotal;
+
+  box.innerHTML = `<div class="v10-grid">
+    <div class="v10-stat"><small>إجمالي المبيعات</small><b>${fmt(salesTotal)}</b></div>
+    <div class="v10-stat"><small>إجمالي الإصلاحات المسلّمة</small><b>${fmt(repTotal)}</b></div>
+    <div class="v10-stat"><small>إجمالي المصاريف</small><b class="v10-negative">${fmt(expTotal)}</b></div>
+    <div class="v10-stat"><small>صافي الربح للفترة</small><b class="${netProfit >= 0 ? 'v10-positive' : 'v10-negative'}">${fmt(netProfit)}</b></div>
+  </div>
+  <div class="hint" style="margin-top:8px">الفترة من <b>${escapeHTML(from)}</b> إلى <b>${escapeHTML(to)}</b> · عدد المبيعات: <b>${sales.length}</b> · الإصلاحات المسلّمة: <b>${reps.length}</b></div>`;
+}
+
+/* Global Search & Theme */
+$('#globalSearch')?.addEventListener('input', e => {
+  const q = (e.target.value || '').trim().toLowerCase(), box = $('#globalSearchResults'); if (!box) return;
+  if (!q) { box.className = 'empty'; box.textContent = 'اكتب للبحث في سجلات المحل.'; return; }
+  const out = [];
+  (state.products || []).filter(p => `${p.name || ''} ${p.model || ''} ${p.barcode || ''}`.toLowerCase().includes(q)).slice(0, 5).forEach(p => out.push(`<div class="item"><span><b>📦 ${escapeHTML(p.name)}</b><small>متوفر ${p.qty} · بيع ${fmt(p.sell)}</small></span><button type="button" class="secondary v10-smallbtn" onclick="goPage('stock')">المخزون</button></div>`));
+  (state.repairs || []).filter(r => `${r.ticketNo || r.id} ${r.customer || ''} ${r.phone || ''} ${r.device || ''} ${r.imei || ''}`.toLowerCase().includes(q)).slice(0, 5).forEach(r => out.push(`<div class="item"><span><b>🔧 ${escapeHTML(r.device)}</b><small>${escapeHTML(r.customer || 'زبون')} · ${escapeHTML(r.status || '')}</small></span><button type="button" class="secondary v10-smallbtn" onclick="goPage('repairs')">الإصلاحات</button></div>`));
+  (state.customers || []).filter(c => `${c.name || ''} ${c.phone || ''} ${c.description || ''}`.toLowerCase().includes(q)).slice(0, 5).forEach(c => out.push(`<div class="item"><span><b>💳 ${escapeHTML(c.name)}</b><small>متبقي ${fmt(c.balance)}</small></span><button type="button" class="secondary v10-smallbtn" onclick="goPage('more')">الكريدي</button></div>`));
+  box.className = out.length ? '' : 'empty';
+  box.innerHTML = out.length ? out.join('') : 'لا توجد نتائج مطابقة.';
+});
+
+const THEME_KEY = 'dehar_theme_v1';
+function applyTheme() {
+  const isLight = localStorage.getItem(THEME_KEY) === 'light';
+  document.body.classList.toggle('light-mode', isLight);
+  const btn = $('#themeToggle'); if (btn) btn.textContent = isLight ? '🌙 داكن' : '☀️ فاتح';
+}
+$('#themeToggle').onclick = () => {
+  localStorage.setItem(THEME_KEY, document.body.classList.contains('light-mode') ? 'dark' : 'light');
+  applyTheme();
+};
+applyTheme();
+
+/* Init */
+$('#date').textContent = new Date().toLocaleDateString('ar-DZ', { weekday: 'long', day: 'numeric', month: 'short' });
+$('#purchaseForm [name="date"]').value = today();
+$('#equipmentForm [name="date"]').value = today();
+const rFrom = $('#reportFrom'), rTo = $('#reportTo');
+if (rFrom && rTo) {
+  const firstOfMonth = new Date(); firstOfMonth.setDate(1);
+  rFrom.value = firstOfMonth.toISOString().slice(0, 10);
+  rTo.value = today();
+}
+const savedCloud = getCloudCfg();
+if ($('#cloudDbUrl')) $('#cloudDbUrl').value = savedCloud.url || '';
+if ($('#cloudRoom')) $('#cloudRoom').value = savedCloud.room || 'dehar_gsm';
+
 makeAutoBackup(false);
 renderCatalogTabs();
 renderCatalog();
-populateAllPhoneModels();
-buildBrandPills('#freeBrandPills', '#freeProdModel');
-buildBrandPills('#mBrandPills', '#mModel');
-wireMarginPreview('#freeProdBuy', '#freeProdSell', '#freeProdMarginPreview');
-wireMarginPreview('#mBuy', '#mSell', '#mModalMarginPreview');
 renderV21MoreHub();
+loadAdvancedNotificationPrefs();
 render();
-runScheduledBrowserAlerts();
+runAdvancedReport();
+showLockIfNeeded();
+startCloudLoop();
 
-const p = state.settings?.notifPrefs || {};
-if ($('#notifyDailyDigest')) $('#notifyDailyDigest').checked = !!p.dailyDigest;
-if ($('#notifyOverdueRepairs')) $('#notifyOverdueRepairs').checked = !!p.overdueRepairs;
-if ($('#notifyDebts')) $('#notifyDebts').checked = !!p.debts;
-if ($('#notifyWarranty')) $('#notifyWarranty').checked = !!p.warranty;
-if (state.settings?.pinHash) showLock(true);
+/* Top Banner Live Clock & Attention Spotlights */
+(function initDeharTopBanner() {
+  const timeEl = document.getElementById('dgLiveTime');
+  const dateEl = document.getElementById('dgLiveDate');
+  const greetEl = document.getElementById('dgGreetingBadge');
+  const spotEl = document.getElementById('dgSpotlightText');
+  const nextBtn = document.getElementById('dgNextSpotlightBtn');
+  const copyBtn = document.getElementById('dgCopyAddressBtn');
+
+  const baseSpotlights = [
+    '📍 بن عبد المالك رمضان — مستغانم | خدمة سريعة وموثوقة بإدارة نورالدين دهار.',
+    '🔧 تأكد من تسليم الأجهزة الجاهزة للزبائن وإرسال إشعار واتساب عند اكتمال الإصلاح.',
+    '📦 راقب نواقص الشاشات والبطاريات والكوابل واحتفظ برأس مال إعادة الشراء.',
+    '🏦 لا تنسَ تسجيل رصيد بداية الصندوق ومتابعة صافي الفائدة اليومية قبل الإغلاق.'
+  ];
+  let spotIdx = 0;
+
+  function updateClockAndGreeting() {
+    const now = new Date();
+    const h = now.getHours();
+    if (greetEl) {
+      if (h >= 5 && h < 12) greetEl.textContent = '☀️ صباح الخير يا نورالدين';
+      else if (h >= 12 && h < 18) greetEl.textContent = '🌤️ مساء الخير والبركة';
+      else greetEl.textContent = '🌙 فترة عمل مسائية نشطة';
+    }
+    if (timeEl) {
+      timeEl.textContent = now.toLocaleTimeString('ar-DZ', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }
+    if (dateEl) {
+      dateEl.textContent = now.toLocaleDateString('ar-DZ', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+  }
+
+  function cycleSpotlight() {
+    if (!spotEl) return;
+    const lowCount = (typeof state !== 'undefined' && Array.isArray(state.products))
+      ? state.products.filter(p => (+p.qty || 0) <= (+p.min || 0)).length
+      : 0;
+    const openRepairs = (typeof state !== 'undefined' && Array.isArray(state.repairs))
+      ? state.repairs.filter(r => !['تم التسليم', 'Livré'].includes(r.status)).length
+      : 0;
+
+    const dynamicTips = [
+      ...baseSpotlights,
+      `📊 نبض اللحظة: ${openRepairs} إصلاح قيد المتابعة و ${lowCount} صنف منخفض المخزون.`
+    ];
+    spotIdx = (spotIdx + 1) % dynamicTips.length;
+    spotEl.textContent = dynamicTips[spotIdx];
+  }
+
+  updateClockAndGreeting();
+  setInterval(updateClockAndGreeting, 1000);
+
+  if (nextBtn) nextBtn.addEventListener('click', cycleSpotlight);
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const fullInfo = 'DEHAR GSM — نورالدين دهار | العنوان: بن عبد المالك رمضان، مستغانم';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullInfo)
+          .then(() => typeof msg === 'function' && msg('📋 تم نسخ اسمك وعنوان المحل'))
+          .catch(() => typeof msg === 'function' && msg('بن عبد المالك رمضان — مستغانم'));
+      } else if (typeof msg === 'function') {
+        msg('بن عبد المالك رمضان — مستغانم');
+      }
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
