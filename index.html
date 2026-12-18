@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0e">
-<title>DEHAR GSM 2023</title>
+<title>DEHAR GSM 2023 · V4</title>
 <style>
 /* ==========================================================================
    DEHAR GSM · ATELIER V25 ULTRA
@@ -2435,6 +2435,28 @@ body.light-mode .dg-banner-card {
     </div>
 
     <div id="hpane-capital" class="v20-home-pane">
+      <section class="panel reserve-panel" id="screenReplenishmentReservePanel" style="margin:0 0 14px;border:2px solid var(--emerald);box-shadow:0 0 18px rgba(45,212,191,.12)">
+        <div class="panel-head">
+          <div>
+            <h3>📱 احتياطي إعادة شراء الشاشات — مستقل</h3>
+            <small class="hint">هذا المبلغ خاص بتعويض تكلفة الشاشات المباعة فقط، منفصل عن باقي المنتجات.</small>
+          </div>
+          <span class="v10-tag">SCREENS</span>
+        </div>
+        <div class="reserve-total">
+          <small>المبلغ الذي يجب الاحتفاظ به لشراء شاشات بديلة</small>
+          <strong id="screenReserveCapitalTotal">0 دج</strong>
+          <span id="screenReserveCapitalMeta">لا توجد مبيعات شاشات مسجلة في الفترة المحددة.</span>
+        </div>
+        <div class="reserve-subgrid">
+          <div><small>قيمة مبيعات الشاشات</small><b id="screenReserveSalesTotal">0 دج</b></div>
+          <div><small>ربح بيع الشاشات</small><b id="screenReserveGrossProfit">0 دج</b></div>
+          <div><small>عدد الشاشات المباعة</small><b id="screenReserveQtyTotal">0</b></div>
+        </div>
+        <div class="reserve-breakdown-head"><b>تفصيل الشاشات المباعة</b><small class="hint">حسب تكلفة الشراء</small></div>
+        <div id="screenReserveProductBreakdown" class="reserve-breakdown"><div class="empty">ستظهر الشاشات المباعة هنا.</div></div>
+      </section>
+
       <section class="panel reserve-panel" id="replenishmentReservePanel">
         <div class="panel-head">
           <div>
@@ -2465,28 +2487,6 @@ body.light-mode .dg-banner-card {
         <div class="reserve-breakdown-head"><b>تفصيل حسب المنتج</b><small class="hint">من تكلفة الشراء</small></div>
         <div id="reserveProductBreakdown" class="reserve-breakdown"><div class="empty">ستظهر تفاصيل المنتجات المباعة هنا.</div></div>
         <p class="hint reserve-note" style="display:none"></p>
-      </section>
-
-      <section class="panel reserve-panel" id="screenReplenishmentReservePanel" style="margin-top:14px;border:1px solid var(--rose)">
-        <div class="panel-head">
-          <div>
-            <h3>📱 احتياطي إعادة شراء الشاشات</h3>
-            <small class="hint">هذا المبلغ خاص بتعويض تكلفة الشاشات المباعة فقط، منفصل عن باقي المنتجات.</small>
-          </div>
-          <span class="v10-tag">SCREENS</span>
-        </div>
-        <div class="reserve-total">
-          <small>المبلغ الذي يجب الاحتفاظ به لشراء شاشات بديلة</small>
-          <strong id="screenReserveCapitalTotal">0 دج</strong>
-          <span id="screenReserveCapitalMeta">لا توجد مبيعات شاشات مسجلة في الفترة المحددة.</span>
-        </div>
-        <div class="reserve-subgrid">
-          <div><small>قيمة مبيعات الشاشات</small><b id="screenReserveSalesTotal">0 دج</b></div>
-          <div><small>ربح بيع الشاشات</small><b id="screenReserveGrossProfit">0 دج</b></div>
-          <div><small>عدد الشاشات المباعة</small><b id="screenReserveQtyTotal">0</b></div>
-        </div>
-        <div class="reserve-breakdown-head"><b>تفصيل الشاشات المباعة</b><small class="hint">حسب تكلفة الشراء</small></div>
-        <div id="screenReserveProductBreakdown" class="reserve-breakdown"><div class="empty">ستظهر الشاشات المباعة هنا.</div></div>
       </section>
     </div>
 
@@ -2771,7 +2771,7 @@ body.light-mode .dg-banner-card {
     <div class="v25-page-head">
       <div>
         <h2>الإدارة والأتمتة</h2>
-        <p>السيولة والديون، الطباعة الحرارية، الزبائن، النسخ الاحتياطي، وإعدادات النظام.</p>
+        <p>السيولة، المشتريات، الأرباح، التنبيهات، المصاريف، الديون والنسخ الاحتياطي.</p>
       </div>
     </div>
 
@@ -2781,7 +2781,7 @@ body.light-mode .dg-banner-card {
           <h3 style="margin:0;font-size:15px">🧭 الوصول السريع بالأيقونات</h3>
           <small class="hint">انقر على أي أيقونة للانتقال المباشر أو التركيز على القسم</small>
         </div>
-        <button type="button" class="secondary" id="v21ShowAllMoreBtn" style="padding:7px 11px;min-height:34px;font-size:11px" onclick="v21ResetMoreFocus()">عرض الكل</button>
+
       </div>
       <div class="v21-more-grid" id="v21MoreIconGrid"></div>
     </div>
@@ -2897,7 +2897,7 @@ body.light-mode .dg-banner-card {
       </div>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="customerHubPanel">
       <div class="panel-head"><h3>👥 دفتر الزبائن الذكي</h3><span class="v10-tag">ملف موحد لكل زبون</span></div>
       <p class="hint">يجمع الزبائن تلقائياً من سجلات الإصلاحات والمبيعات والديون. ابحث بالاسم أو رقم الهاتف أو IMEI.</p>
       <input id="customerHubSearch" class="wide" placeholder="ابحث عن زبون، هاتف، IMEI..." oninput="renderCustomerHub()">
@@ -2924,7 +2924,7 @@ body.light-mode .dg-banner-card {
       <p class="hint" style="margin-top:8px">التنبيهات المجدولة من المتصفح تعمل عندما يكون التطبيق مفتوحاً أو عند فتحه مجدداً.</p>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="dailyExpensesPanel">
       <div class="panel-head"><h3>💸 تسجيل مصروف سريع</h3></div>
       <form id="expenseForm" class="form">
         <input name="label" placeholder="السبب (قهوة، كراء، سلعة...)" required>
@@ -2934,7 +2934,7 @@ body.light-mode .dg-banner-card {
       <div id="expenseList" class="empty" style="margin-top:10px">لا توجد مصاريف مسجلة.</div>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="customerCreditsPanel">
       <div class="panel-head"><h3>💳 كريدي الزبائن</h3><span class="pill">الديون والمتبقيات</span></div>
       <form id="creditForm" class="form">
         <input name="customer" placeholder="اسم الزبون" required>
@@ -2951,7 +2951,7 @@ body.light-mode .dg-banner-card {
       <div id="creditsList" style="margin-top:12px"></div>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="purchaseSuppliersPanel">
       <div class="panel-head"><h3>🏪 المشتريات والموردون</h3><span class="v10-tag">زيادة المخزون وتسجيل ديون المورد</span></div>
       <form id="purchaseForm" class="form">
         <input name="supplier" placeholder="اسم المورد" required>
@@ -2968,14 +2968,14 @@ body.light-mode .dg-banner-card {
       <div id="purchasesList" style="margin-top:8px"></div>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="profitReportsPanel">
       <div class="panel-head"><h3>📊 تقارير الأرباح حسب الفترة</h3></div>
       <div class="v10-row"><input type="date" id="reportFrom"><input type="date" id="reportTo"></div>
       <button type="button" id="runReport" class="wide" style="margin-top:8px">عرض التقرير</button>
       <div id="reportResults" style="margin-top:12px"></div>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="backupPanel">
       <div class="panel-head"><h3>💾 النسخ الاحتياطي التلقائي</h3><span class="v10-tag">محلي على هذا الجهاز</span></div>
       <p class="hint">يحفظ التطبيق لقطة يومية من البيانات السابقة قبل أول تعديل في اليوم، ويحتفظ بآخر 30 لقطة.</p>
       <div class="v10-row">
@@ -5639,17 +5639,12 @@ wireMarginPreview('mBuy', 'mSell', 'mModalMarginPreview');
 /* V21 More Hub & Stock Summary */
 const V21_MORE_ITEMS = [
   { id: 'v19FinanceStudio', icon: '💼', label: 'السيولة ورأس المال', badge: 'مالي' },
-  { id: 'v22PrintStudio', icon: '🖨️', label: 'الطباعة الحرارية', badge: 'فواتير' },
-  { id: 'v19AlertsCenter', icon: '🔔', label: 'مركز التنبيهات', badge: 'تنبيه' },
-  { id: 'automationPanel', icon: '🤖', label: 'الذكاء وواتساب', badge: 'AI' },
-  { id: 'customerHubList', icon: '👥', label: 'دفتر الزبائن', badge: 'ملفات' },
-  { id: 'trashList', icon: '🧺', label: 'سلة المحذوفات', badge: 'استرجاع' },
-  { id: 'expenseForm', icon: '💸', label: 'مصاريف اليوم', badge: 'صرف' },
-  { id: 'creditForm', icon: '💳', label: 'كريدي الزبائن', badge: 'ديون' },
-  { id: 'purchaseForm', icon: '🏪', label: 'المشتريات والموردون', badge: 'توريد' },
-  { id: 'runReport', icon: '📊', label: 'تقارير الأرباح', badge: 'تحليل' },
-  { id: 'makeBackup', icon: '💾', label: 'النسخ الاحتياطي', badge: 'حفظ' },
-  { id: 'cashOpeningInput', icon: '💵', label: 'الصندوق اليومي', badge: 'نقد' }
+  { id: 'purchaseSuppliersPanel', icon: '🏪', label: 'المشتريات والموردون', badge: 'مخزون' },
+  { id: 'v19AlertsCenter', icon: '🔔', label: 'التنبيهات المهمة', badge: 'تنبيه' },
+  { id: 'profitReportsPanel', icon: '📊', label: 'تقارير الأرباح', badge: 'تقارير' },
+  { id: 'dailyExpensesPanel', icon: '💸', label: 'مصاريف المحل', badge: 'صرف' },
+  { id: 'customerCreditsPanel', icon: '💳', label: 'ديون الزبائن', badge: 'ديون' },
+  { id: 'backupPanel', icon: '💾', label: 'النسخ الاحتياطي', badge: 'حفظ' }
 ];
 
 window.v21ResetMoreFocus = function () {
@@ -5674,6 +5669,10 @@ function renderV21MoreHub() {
   const grid = $('#v21MoreIconGrid'); if (!grid) return;
   grid.innerHTML = V21_MORE_ITEMS.map(item => `<button type="button" class="v21-icon-tile" data-v21-target="${item.id}"><span class="v21-tile-glyph">${item.icon}</span><span class="v21-tile-label">${escapeHTML(item.label)}</span><span class="v21-tile-badge">${escapeHTML(item.badge)}</span></button>`).join('');
   grid.querySelectorAll('.v21-icon-tile').forEach(btn => { btn.addEventListener('click', () => v21FocusMoreSection(btn.dataset.v21Target, btn)); });
+  // Keep the More page uncluttered: show only the seven shortcuts until one is opened.
+  document.querySelectorAll('#more .panel').forEach(panel => {
+    if (panel.id !== 'v21MoreHub') panel.style.display = 'none';
+  });
 }
 
 window.v21FilterStockMode = function (mode) {
