@@ -2466,6 +2466,28 @@ body.light-mode .dg-banner-card {
         <div id="reserveProductBreakdown" class="reserve-breakdown"><div class="empty">ستظهر تفاصيل المنتجات المباعة هنا.</div></div>
         <p class="hint reserve-note" style="display:none"></p>
       </section>
+
+      <section class="panel reserve-panel" id="screenReplenishmentReservePanel" style="margin-top:14px;border:1px solid var(--rose)">
+        <div class="panel-head">
+          <div>
+            <h3>📱 احتياطي إعادة شراء الشاشات</h3>
+            <small class="hint">هذا المبلغ خاص بتعويض تكلفة الشاشات المباعة فقط، منفصل عن باقي المنتجات.</small>
+          </div>
+          <span class="v10-tag">SCREENS</span>
+        </div>
+        <div class="reserve-total">
+          <small>المبلغ الذي يجب الاحتفاظ به لشراء شاشات بديلة</small>
+          <strong id="screenReserveCapitalTotal">0 دج</strong>
+          <span id="screenReserveCapitalMeta">لا توجد مبيعات شاشات مسجلة في الفترة المحددة.</span>
+        </div>
+        <div class="reserve-subgrid">
+          <div><small>قيمة مبيعات الشاشات</small><b id="screenReserveSalesTotal">0 دج</b></div>
+          <div><small>ربح بيع الشاشات</small><b id="screenReserveGrossProfit">0 دج</b></div>
+          <div><small>عدد الشاشات المباعة</small><b id="screenReserveQtyTotal">0</b></div>
+        </div>
+        <div class="reserve-breakdown-head"><b>تفصيل الشاشات المباعة</b><small class="hint">حسب تكلفة الشراء</small></div>
+        <div id="screenReserveProductBreakdown" class="reserve-breakdown"><div class="empty">ستظهر الشاشات المباعة هنا.</div></div>
+      </section>
     </div>
 
     <div id="hpane-pulse" class="v20-home-pane">
@@ -5209,7 +5231,10 @@ function getSalesInPeriod(period) {
 }
 
 function computeReplenishmentReserve(period) {
-  const rows = getSalesInPeriod(period || 'month');
+  return computeReplenishmentReserveFromRows(getSalesInPeriod(period || 'month'));
+}
+
+function computeReplenishmentReserveFromRows(rows) {
   const prodById = new Map((state.products || []).map(p => [String(p.id), p]));
   const prodByName = new Map((state.products || []).map(p => [String(p.name || '').trim().toLowerCase(), p]));
   let reserveCapital = 0, salesTotal = 0, grossProfit = 0, qtyTotal = 0, estimatedCount = 0;
@@ -5235,6 +5260,22 @@ function renderReplenishmentReserve() {
   const totalEl = $('#reserveCapitalTotal'); if (!totalEl) return;
   const period = $('#reservePeriod')?.value || 'month';
   const r = computeReplenishmentReserve(period);
+  // Screen-only reserve: calculate from screen sales, independently of accessories and other goods.
+  const productsById = new Map((state.products || []).map(p => [String(p.id), p]));
+  const screenRows = getSalesInPeriod(period).filter(s => {
+    const product = productsById.get(String(s.productId));
+    return (product && isScreenStockItem(product)) || /شاش|screen|ecran|écran|display|lcd|oled|amoled/i.test(String(s.name || ''));
+  });
+  const screenReserve = computeReplenishmentReserveFromRows(screenRows);
+  const screenTotal = $('#screenReserveCapitalTotal');
+  if (screenTotal) {
+    screenTotal.textContent = fmt(screenReserve.reserveCapital);
+    $('#screenReserveSalesTotal').textContent = fmt(screenReserve.salesTotal);
+    $('#screenReserveGrossProfit').textContent = fmt(screenReserve.grossProfit);
+    $('#screenReserveQtyTotal').textContent = String(screenReserve.qtyTotal);
+    $('#screenReserveCapitalMeta').textContent = screenReserve.salesCount ? `من ${screenReserve.salesCount} عملية بيع شاشات خلال الفترة المحددة${screenReserve.estimatedCount ? ' (بعض التكاليف تقديرية)' : ''}` : 'لا توجد مبيعات شاشات مسجلة في الفترة المحددة.';
+    $('#screenReserveProductBreakdown').innerHTML = screenReserve.items.length ? screenReserve.items.slice(0, 12).map(it => `<div class="reserve-product"><div><b>${escapeHTML(it.name)}</b><small>مباع: ${it.qty} · مبيعات: ${fmt(it.sales)}${it.estimated ? ' · تكلفة تقديرية' : ''}</small></div><b>${fmt(it.reserve)}</b></div>`).join('') : '<div class="empty">لا توجد مبيعات شاشات في هذه الفترة.</div>';
+  }
   const labels = { today: 'اليوم', '7': 'آخر 7 أيام', month: 'هذا الشهر', all: 'كل السجلات' };
   totalEl.textContent = fmt(r.reserveCapital);
   $('#reserveSalesTotal').textContent = fmt(r.salesTotal);
