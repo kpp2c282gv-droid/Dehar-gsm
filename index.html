@@ -4056,6 +4056,8 @@ window.printRepair = id => {
       <p><b>العطل:</b> ${escapeHTML(r.issue || '—')}</p>
       <p><b>الحالة:</b> ${escapeHTML(r.status || 'قيد الإصلاح')}</p>
     </div>
+    ${(r.partsUsed || []).length ? `<p><b>القطعة:</b> ${escapeHTML((r.partsUsed || []).map(u => u.name).join('، '))}</p><p><b>سعر بيع القطعة:</b> ${fmt(r.partRevenue ?? (r.partsUsed || []).reduce((a,u)=>a+(Number(u.sellTotal) || (Number(u.sell)||0)*(Number(u.qty)||1)),0))}</p>` : ''}
+    ${Number(r.labor) > 0 ? `<p><b>أجرة اليد العاملة:</b> ${fmt(r.labor)}</p>` : ''}
     <p><b>السعر الإجمالي:</b> ${fmt(r.price)}</p>
     <p><b>المدفوع:</b> ${fmt(r.paid)}</p>
     <p><b>المتبقي:</b> ${fmt(remain)}</p>
@@ -4232,6 +4234,8 @@ function render() {
         ${(x.condition || x.accessories) ? `<small>حالة الاستلام: ${escapeHTML(x.condition || '—')} · الملحقات: ${escapeHTML(x.accessories || '—')}</small>` : ''}
         <small>ضمان: ${x.warrantyDays || 0} يوم ${x.warrantyUntil ? '· حتى ' + escapeHTML(x.warrantyUntil) : ''}</small>
         <small>الإجمالي <b>${fmt(x.price)}</b> · المدفوع <b class="repair-paid">${fmt(x.paid)}</b> ${rem > 0 ? `· الباقي <b class="repair-remaining">${fmt(rem)}</b>` : ''}</small>
+        ${(x.partsUsed || []).length ? `<small>القطعة: ${escapeHTML((x.partsUsed || []).map(u => u.name).join('، '))} · بيع القطعة ${fmt(x.partRevenue ?? (x.partsUsed || []).reduce((a,u)=>a+(Number(u.sellTotal) || (Number(u.sell)||0)*(Number(u.qty)||1)),0))} · تكلفتها ${fmt(x.partsCost)}</small>` : (Number(x.partsCost) > 0 ? `<small>تكلفة القطع/المواد: ${fmt(x.partsCost)}</small>` : '')}
+        <small>أجرة الإصلاح: ${fmt(x.labor || 0)} · صافي الربح المتوقع: <b style="color:var(--emerald)">${fmt((Number(x.price)||0)-(Number(x.partsCost)||0))}</b></small>
         <div class="status-bar repair-status-bar">
           <button type="button" class="st-btn ${c1}" onclick="setRepairStatus(${x.id},'قيد الإصلاح')">⏳ قيد الإصلاح</button>
           <button type="button" class="st-btn ${c2}" onclick="setRepairStatus(${x.id},'جاهز')">✅ جاهز</button>
@@ -4334,12 +4338,23 @@ $('#repairDevicePhoto').addEventListener('change', async e => {
   } catch (_) { msg('تعذر قراءة الصورة'); }
 });
 
+function repairFormNumbers() {
+  const part = state.products.find(p => String(p.id) === ($('#repairStockPart')?.value || ''));
+  const rawQty = Number($('#repairStockPartQty')?.value || 1);
+  const qty = Number.isFinite(rawQty) && rawQty >= 1 ? Math.floor(rawQty) : 1;
+  const partSellUnit = Math.max(0, Number($('#repairPartSellPrice')?.value) || 0);
+  const labor = Math.max(0, Number($('#repairLaborPrice')?.value) || 0);
+  const manualCost = Math.max(0, Number($('#repairPartsCost')?.value) || 0);
+  const partCostUnit = part ? Math.max(0, Number(part.buy) || 0) : 0;
+  const partsCost = part ? partCostUnit * qty : manualCost;
+  const partRevenue = part ? partSellUnit * qty : 0;
+  const enteredTotal = Math.max(0, Number($('#repairTotalPrice')?.value) || 0);
+  const total = part ? partRevenue + labor : (enteredTotal || labor);
+  return { part, qty, partSellUnit, labor, partCostUnit, partsCost, partRevenue, total, profit: total - partsCost };
+}
+
 function repairTotalFromForm() {
-  const part = state.products.find(p => String(p.id) === $('#repairStockPart').value);
-  const q = Math.max(1, +$('#repairStockPartQty').value || 1);
-  const ps = +$('#repairPartSellPrice').value || 0;
-  const lab = +$('#repairLaborPrice').value || 0;
-  return part ? (ps * q + lab) : (+($('#repairForm [name="price"]')?.value) || lab);
+  return repairFormNumbers().total;
 }
 
 window.setRepairInitialPayment = mode => {
@@ -4361,38 +4376,36 @@ $('#repairPaidInput')?.addEventListener('input', e => {
 $('#repairStockPart').addEventListener('change', () => {
   const p = state.products.find(x => String(x.id) === $('#repairStockPart').value);
   if (p) {
-    $('#repairPartSellPrice').value = p.sell || 0;
-    $('#repairPartsCost').value = p.buy || 0;
+    $('#repairPartSellPrice').value = Number(p.sell) || 0;
+    $('#repairPartsCost').value = Number(p.buy) || 0;
   }
+  v20CalcRepairForm();
 });
 
 $('#repairForm').onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
-  const part = state.products.find(p => String(p.id) === String(d.stockPart));
-  const q = Math.max(1, +d.stockPartQty || 1);
-  if (part && part.qty < q) return msg('⚠️ الكمية المتوفرة من هذه القطعة غير كافية');
-  const partSell = +d.partSellPrice || 0;
-  const labor = +d.laborPrice || 0;
-  const partsCost = part ? (+part.buy || 0) * q : (+d.partsCost || 0);
-  const total = part ? (partSell * q + labor) : (+d.price || labor);
-  const paid = +d.paid || 0;
+  const calc = repairFormNumbers();
+  const { part, qty: q, partSellUnit: partSell, labor, partsCost, partRevenue, total } = calc;
+  if (part && (+part.qty || 0) < q) return msg('⚠️ الكمية المتوفرة من هذه القطعة غير كافية');
+  if (!Number.isFinite(total) || total < 0 || !Number.isFinite(partsCost)) return msg('⚠️ تحقق من أسعار القطعة والتصليح');
+  const paid = Math.max(0, Number(d.paid) || 0);
   if (paid > total) return msg('⚠️ المدفوع لا يمكن أن يتجاوز السعر الإجمالي');
   const id = Date.now();
   const ticketNo = 'DG-' + String(id).slice(-7);
   if (part) {
-    part.qty -= q;
+    part.qty = (+part.qty || 0) - q;
     addStockMove(part.id, part.name, -q, 'استعمال في إصلاح', 'تذكرة ' + ticketNo);
   }
   const r = {
     id, ticketNo, device: d.device, customer: d.customer, issue: d.issue,
-    price: total, paid, partsCost, labor, status: 'قيد الإصلاح', date: today(),
+    price: total, paid, partsCost, partRevenue, labor, status: 'قيد الإصلاح', date: today(),
     phone: d.phone || '', imei: d.imei || '', condition: d.condition || '',
     accessories: d.accessories || '', intakeNotes: d.intakeNotes || '',
     devicePhoto: repairDevicePhotoData || '', customerType: d.customerType || 'عادي',
     warrantyDays: +d.warrantyDays || 0, warrantyUntil: '',
     payments: paid ? [{ amount: paid, date: today(), time: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }) }] : [],
-    partsUsed: part ? [{ productId: part.id, name: part.name, qty: q, sell: partSell, cost: +part.buy || 0 }] : []
+    partsUsed: part ? [{ productId: part.id, name: part.name, qty: q, sell: partSell, sellTotal: partRevenue, cost: +part.buy || 0, costTotal: partsCost }] : []
   };
   state.repairs.push(r);
   if (paid) recordCash(paid, 'دفعة إصلاح أولى', ticketNo);
@@ -4575,11 +4588,13 @@ window.editRepair = id => {
   const phone = prompt('رقم هاتف الزبون:', r.phone || ''); if (phone === null) return;
   const imei = prompt('IMEI الجهاز:', r.imei || ''); if (imei === null) return;
   const warrantyDays = askNonNegative('مدة الضمان بالأيام', r.warrantyDays || 0); if (warrantyDays === null) return;
-  const price = askNonNegative('السعر الإجمالي للإصلاح (دج)', r.price); if (price === null) return;
+  const price = askNonNegative('السعر الإجمالي للزبون (يشمل القطعة وأجرة الإصلاح)', r.price); if (price === null) return;
+  const partsCost = askNonNegative('تكلفة القطع عليك (إجمالي)', r.partsCost || 0); if (partsCost === null) return;
+  const labor = askNonNegative('أجرة اليد العاملة (دج)', r.labor || 0); if (labor === null) return;
   const paid = askNonNegative('إجمالي ما دفعه الزبون (دج)', r.paid); if (paid === null) return;
   if (paid > price) return msg('⚠️ المدفوع لا يمكن أن يتجاوز السعر');
   const delta = paid - (+r.paid || 0);
-  r.device = device.trim(); r.customer = customer.trim(); r.issue = issue.trim(); r.phone = phone.trim(); r.imei = imei.trim(); r.warrantyDays = warrantyDays; r.price = price; r.paid = paid;
+  r.device = device.trim(); r.customer = customer.trim(); r.issue = issue.trim(); r.phone = phone.trim(); r.imei = imei.trim(); r.warrantyDays = warrantyDays; r.price = price; r.partsCost = partsCost; r.labor = labor; r.paid = paid;
   if (delta) { r.payments = r.payments || []; r.payments.push({ amount: delta, date: today(), note: 'تسوية تعديل بيانات' }); recordCash(delta, 'تسوية تعديل دفعة إصلاح', r.ticketNo || r.id); }
   addActivity('تعديل تذكرة إصلاح', r.ticketNo || String(r.id));
   save();
@@ -5376,7 +5391,8 @@ function v20CalcRepairForm() {
   const labor = +$('#repairLaborPrice')?.value || 0;
   const manualCost = +$('#repairPartsCost')?.value || 0;
   const costTotal = part ? ((+part.buy || 0) * qty) : manualCost;
-  const calcTotal = part ? (partSell * qty + labor) : (labor || (+$('#repairTotalPrice')?.value || 0));
+  const enteredTotal = Math.max(0, +$('#repairTotalPrice')?.value || 0);
+  const calcTotal = part ? (partSell * qty + labor) : (enteredTotal || labor);
   const netProfit = calcTotal - costTotal;
   if ($('#v20RepairCalcTotalPreview')) $('#v20RepairCalcTotalPreview').textContent = fmt(calcTotal);
   if ($('#v20RepairNetProfitPreview')) {
@@ -5384,7 +5400,7 @@ function v20CalcRepairForm() {
     $('#v20RepairNetProfitPreview').style.color = netProfit >= 0 ? 'var(--emerald)' : 'var(--rose)';
   }
   const priceInp = $('#repairTotalPrice');
-  if (priceInp && document.activeElement !== priceInp && (part || labor > 0)) priceInp.value = calcTotal;
+  if (priceInp && (part || labor > 0) && document.activeElement !== priceInp) priceInp.value = calcTotal;
   const paid = +$('#repairPaid')?.value || 0;
   const finalPrice = +(priceInp?.value || calcTotal) || 0;
   if ($('#repairPaidPreview')) $('#repairPaidPreview').textContent = 'المتبقي: ' + fmt(Math.max(0, finalPrice - paid));
