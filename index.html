@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0e">
-<title>DEHAR GSM · V26 Smart Search & Safe Storage</title>
+<title>DEHAR GSM 2027 · V1009</title>
 <style>
 /* ==========================================================================
    DEHAR GSM · ATELIER V25 ULTRA
@@ -2276,7 +2276,7 @@ body.light-mode .dg-banner-card {
       </div>
       <div style="min-width:0">
         <div class="v25-brand-title">DEHAR <span>GSM</span></div>
-        <div class="v25-brand-sub">ATELIER V27 · إدارة الصيانة والمخزون والكاش</div>
+        <div class="v25-brand-sub">DEHAR GSM 2027 · V1009</div>
       </div>
     </div>
 
@@ -2648,8 +2648,13 @@ body.light-mode .dg-banner-card {
 
         <div class="v20-repair-calc-box wide">
           <div class="wide">
-            <label class="hint" for="repairStockPart">📦 قطعة مستعملة من المخزون (تُخصم ويُحسب سعرها تلقائياً)</label>
-            <select name="stockPart" id="repairStockPart"><option value="">— بدون قطعة من المخزون (تصليح فقط) —</option></select>
+            <label class="hint" for="repairPartSearch">🔎 ابحث عن الشاشة بالاسم أو الموديل (تظهر الشاشات أولاً)</label>
+            <input id="repairPartSearch" type="search" placeholder="مثال: iPhone 11 / A12 / écran..." autocomplete="off">
+            <div style="display:flex;gap:8px;align-items:center;margin-top:7px;flex-wrap:wrap">
+              <select name="stockPart" id="repairStockPart" style="flex:1;min-width:180px"><option value="">— بدون قطعة من المخزون (تصليح فقط) —</option></select>
+              <button type="button" class="secondary" id="repairShowAllParts" style="white-space:nowrap">عرض كل القطع</button>
+            </div>
+            <small class="hint" id="repairPartSearchHint">القائمة تعرض الشاشات المتوفرة فقط لتسهيل الاختيار.</small>
           </div>
           <div>
             <label class="hint" for="repairPartSellPrice">سعر القطعة للزبون (دج)</label>
@@ -2666,6 +2671,11 @@ body.light-mode .dg-banner-card {
           <div>
             <label class="hint" for="repairPartsCost">تكلفة القطعة عليك (دج)</label>
             <input name="partsCost" id="repairPartsCost" type="number" min="0" placeholder="0">
+          </div>
+          <div>
+            <label class="hint" for="repairScreenReserve">💵 احتياطي إعادة شراء الشاشة وحدها (دج)</label>
+            <input name="screenReserve" id="repairScreenReserve" type="number" min="0" placeholder="المبلغ الذي تحتفظ به لشراء شاشة بديلة">
+            <small class="hint">هذا المبلغ يُفصل عن الربح كاحتياطي لإعادة شراء الشاشة، ولا يُضاف إلى سعر الزبون.</small>
           </div>
           <div class="v20-repair-summary-bar">
             <span>💰 صافي فائدتك: <b id="v20RepairNetProfitPreview" style="color:var(--emerald)">0 دج</b></span>
@@ -4102,13 +4112,31 @@ window.printSale = id => {
 };
 
 /* Core Render & Forms */
+let repairShowAllParts = false;
+function isScreenStockItem(p) {
+  const text = `${p.name || ''} ${p.category || ''} ${p.model || ''} ${p.brand || ''}`.toLowerCase();
+  return /شاش|screen|ecran|écran|display|lcd|oled|amoled/.test(text);
+}
 function refreshRepairParts() {
   const el = $('#repairStockPart');
   if (!el) return;
   const current = el.value;
-  el.innerHTML = '<option value="">— بدون قطعة من المخزون (تصليح فقط) —</option>' + state.products.filter(p => p.qty > 0).map(p => `<option value="${p.id}">${escapeHTML(p.name)} · متوفر ${p.qty}</option>`).join('');
+  const q = ($('#repairPartSearch')?.value || '').trim().toLowerCase();
+  const available = (state.products || []).filter(p => (+p.qty || 0) > 0);
+  const filtered = available.filter(p => (repairShowAllParts || isScreenStockItem(p)) && (!q || `${p.name || ''} ${p.category || ''} ${p.model || ''} ${p.brand || ''}`.toLowerCase().includes(q)));
+  el.innerHTML = '<option value="">— بدون قطعة من المخزون (تصليح فقط) —</option>' + filtered.map(p => `<option value="${p.id}">${escapeHTML(p.name)} · متوفر ${p.qty}</option>`).join('');
   if ([...el.options].some(o => o.value === current)) el.value = current;
+  const hint = $('#repairPartSearchHint');
+  if (hint) hint.textContent = `${repairShowAllParts ? 'كل القطع' : 'الشاشات فقط'}: ${filtered.length} نتيجة متوفرة.`;
 }
+
+$('#repairPartSearch')?.addEventListener('input', () => { refreshRepairParts(); });
+$('#repairShowAllParts')?.addEventListener('click', () => {
+  repairShowAllParts = !repairShowAllParts;
+  const b = $('#repairShowAllParts');
+  if (b) b.textContent = repairShowAllParts ? 'الشاشات فقط' : 'عرض كل القطع';
+  refreshRepairParts();
+});
 
 function refreshPurchaseProducts() {
   const el = $('#purchaseProduct');
@@ -4235,7 +4263,7 @@ function render() {
         <small>ضمان: ${x.warrantyDays || 0} يوم ${x.warrantyUntil ? '· حتى ' + escapeHTML(x.warrantyUntil) : ''}</small>
         <small>الإجمالي <b>${fmt(x.price)}</b> · المدفوع <b class="repair-paid">${fmt(x.paid)}</b> ${rem > 0 ? `· الباقي <b class="repair-remaining">${fmt(rem)}</b>` : ''}</small>
         ${(x.partsUsed || []).length ? `<small>القطعة: ${escapeHTML((x.partsUsed || []).map(u => u.name).join('، '))} · بيع القطعة ${fmt(x.partRevenue ?? (x.partsUsed || []).reduce((a,u)=>a+(Number(u.sellTotal) || (Number(u.sell)||0)*(Number(u.qty)||1)),0))} · تكلفتها ${fmt(x.partsCost)}</small>` : (Number(x.partsCost) > 0 ? `<small>تكلفة القطع/المواد: ${fmt(x.partsCost)}</small>` : '')}
-        <small>أجرة الإصلاح: ${fmt(x.labor || 0)} · صافي الربح المتوقع: <b style="color:var(--emerald)">${fmt((Number(x.price)||0)-(Number(x.partsCost)||0))}</b></small>
+        <small>أجرة الإصلاح: ${fmt(x.labor || 0)} · احتياطي إعادة شراء الشاشة: ${fmt(x.screenReserve || 0)} · صافي الربح المتوقع: <b style="color:var(--emerald)">${fmt((Number(x.price)||0)-(Number(x.partsCost)||0))}</b></small>
         <div class="status-bar repair-status-bar">
           <button type="button" class="st-btn ${c1}" onclick="setRepairStatus(${x.id},'قيد الإصلاح')">⏳ قيد الإصلاح</button>
           <button type="button" class="st-btn ${c2}" onclick="setRepairStatus(${x.id},'جاهز')">✅ جاهز</button>
@@ -4378,6 +4406,7 @@ $('#repairStockPart').addEventListener('change', () => {
   if (p) {
     $('#repairPartSellPrice').value = Number(p.sell) || 0;
     $('#repairPartsCost').value = Number(p.buy) || 0;
+    if ($('#repairScreenReserve')) $('#repairScreenReserve').value = isScreenStockItem(p) ? (Number(p.buy) || 0) : 0;
   }
   v20CalcRepairForm();
 });
@@ -4399,7 +4428,7 @@ $('#repairForm').onsubmit = e => {
   }
   const r = {
     id, ticketNo, device: d.device, customer: d.customer, issue: d.issue,
-    price: total, paid, partsCost, partRevenue, labor, status: 'قيد الإصلاح', date: today(),
+    price: total, paid, partsCost, partRevenue, labor, screenReserve: Math.max(0, Number(d.screenReserve) || 0), status: 'قيد الإصلاح', date: today(),
     phone: d.phone || '', imei: d.imei || '', condition: d.condition || '',
     accessories: d.accessories || '', intakeNotes: d.intakeNotes || '',
     devicePhoto: repairDevicePhotoData || '', customerType: d.customerType || 'عادي',
@@ -4414,6 +4443,9 @@ $('#repairForm').onsubmit = e => {
   addActivity('إصلاح جديد', 'تذكرة ' + ticketNo + ' · ' + r.device);
   e.target.reset();
   $('#repairStockPartQty').value = 1;
+  if ($('#repairScreenReserve')) $('#repairScreenReserve').value = '';
+  if ($('#repairPartSearch')) $('#repairPartSearch').value = '';
+  refreshRepairParts();
   save();
   const acfg = getAutomationCfg();
   if (acfg.notifyNewRepair) {
@@ -4591,10 +4623,11 @@ window.editRepair = id => {
   const price = askNonNegative('السعر الإجمالي للزبون (يشمل القطعة وأجرة الإصلاح)', r.price); if (price === null) return;
   const partsCost = askNonNegative('تكلفة القطع عليك (إجمالي)', r.partsCost || 0); if (partsCost === null) return;
   const labor = askNonNegative('أجرة اليد العاملة (دج)', r.labor || 0); if (labor === null) return;
+  const screenReserve = askNonNegative('احتياطي إعادة شراء الشاشة (دج)', r.screenReserve || 0); if (screenReserve === null) return;
   const paid = askNonNegative('إجمالي ما دفعه الزبون (دج)', r.paid); if (paid === null) return;
   if (paid > price) return msg('⚠️ المدفوع لا يمكن أن يتجاوز السعر');
   const delta = paid - (+r.paid || 0);
-  r.device = device.trim(); r.customer = customer.trim(); r.issue = issue.trim(); r.phone = phone.trim(); r.imei = imei.trim(); r.warrantyDays = warrantyDays; r.price = price; r.partsCost = partsCost; r.labor = labor; r.paid = paid;
+  r.device = device.trim(); r.customer = customer.trim(); r.issue = issue.trim(); r.phone = phone.trim(); r.imei = imei.trim(); r.warrantyDays = warrantyDays; r.price = price; r.partsCost = partsCost; r.labor = labor; r.screenReserve = screenReserve; r.paid = paid;
   if (delta) { r.payments = r.payments || []; r.payments.push({ amount: delta, date: today(), note: 'تسوية تعديل بيانات' }); recordCash(delta, 'تسوية تعديل دفعة إصلاح', r.ticketNo || r.id); }
   addActivity('تعديل تذكرة إصلاح', r.ticketNo || String(r.id));
   save();
@@ -5406,7 +5439,7 @@ function v20CalcRepairForm() {
   if ($('#repairPaidPreview')) $('#repairPaidPreview').textContent = 'المتبقي: ' + fmt(Math.max(0, finalPrice - paid));
 }
 
-['repairStockPart', 'repairPartSellPrice', 'repairLaborPrice', 'repairStockPartQty', 'repairPartsCost', 'repairTotalPrice'].forEach(id => {
+['repairStockPart', 'repairPartSellPrice', 'repairLaborPrice', 'repairStockPartQty', 'repairPartsCost', 'repairTotalPrice', 'repairScreenReserve'].forEach(id => {
   const el = $('#' + id);
   if (el) { el.addEventListener('input', v20CalcRepairForm); el.addEventListener('change', v20CalcRepairForm); }
 });
