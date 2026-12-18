@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0e">
-<title>DEHAR GSM 2027 · V1009</title>
+<title>DEHAR GSM 2023</title>
 <style>
 /* ==========================================================================
    DEHAR GSM · ATELIER V25 ULTRA
@@ -2276,7 +2276,7 @@ body.light-mode .dg-banner-card {
       </div>
       <div style="min-width:0">
         <div class="v25-brand-title">DEHAR <span>GSM</span></div>
-        <div class="v25-brand-sub">DEHAR GSM 2027 · V1009</div>
+        <div class="v25-brand-sub">DEHAR GSM 2023</div>
       </div>
     </div>
 
@@ -2332,6 +2332,7 @@ body.light-mode .dg-banner-card {
   <section id="home" class="page active">
     <div class="dg-home-shortcuts" aria-label="اختصارات البيع والإصلاح والمخزون">
       <button type="button" class="dg-shortcut dg-shortcut-sale" onclick="goPage('sell')"><span class="dg-shortcut-icon">🛒</span><span>البيع</span><small>تسجيل عملية بيع</small></button>
+      <button type="button" class="dg-shortcut" style="border-bottom:3px solid var(--rose)" onclick="openScreenSales()"><span class="dg-shortcut-icon">📱</span><span>مبيعات الشاشات</span><small>بيع شاشة من المخزون</small></button>
       <button type="button" class="dg-shortcut dg-shortcut-repair" onclick="goPage('repairs')"><span class="dg-shortcut-icon">🔧</span><span>الإصلاح</span><small>فتح إصلاح جديد</small></button>
       <button type="button" class="dg-shortcut dg-shortcut-stock" onclick="goPage('stock')"><span class="dg-shortcut-icon">📦</span><span>المخزون</span><small>المنتجات والكميات</small></button>
     </div>
@@ -2566,7 +2567,7 @@ body.light-mode .dg-banner-card {
     <div class="v25-page-head">
       <div>
         <h2>بيع سريع (POS)</h2>
-        <p>اضغط على المنتج للبيع الفوري أو أضفه لسلة الزبون لبيع عدة سلع دفعة واحدة.</p>
+        <p>اختر البيع العادي أو مبيعات الشاشات. كل عملية تخصم الكمية من المخزون وتسجل في الحسابات نفسها.</p>
       </div>
     </div>
 
@@ -2593,6 +2594,11 @@ body.light-mode .dg-banner-card {
     </div>
 
     <div class="panel">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button type="button" class="secondary" id="posAllMode" onclick="setPosMode('all')">🛍️ كل المبيعات</button>
+        <button type="button" class="secondary" id="posScreenMode" onclick="setPosMode('screens')">📱 مبيعات الشاشات فقط</button>
+      </div>
+      <div id="screenSalesNote" class="hint" style="margin-bottom:9px">اختر «مبيعات الشاشات فقط» لعرض الشاشات الموجودة في المخزون دون الإكسسوارات.</div>
       <input id="barcodeScan" placeholder="▥ امسح باركود المنتج ثم اضغط Enter..." style="margin-bottom:10px">
       <input id="posSearch" placeholder="🔍 ابحث عن منتج للبيع السريع..." style="margin-bottom:12px">
       <div class="pos-grid" id="posGrid"></div>
@@ -3517,7 +3523,19 @@ let productImageData = '';
 let repairDevicePhotoData = '';
 let activeRepairFilter = 'all';
 let posCart = [];
+let posMode = 'all';
 let menuCtx = null;
+
+window.setPosMode = mode => {
+  posMode = mode === 'screens' ? 'screens' : 'all';
+  const all = $('#posAllMode'), screens = $('#posScreenMode'), note = $('#screenSalesNote');
+  if (all) all.classList.toggle('emerald-btn', posMode === 'all');
+  if (screens) screens.classList.toggle('emerald-btn', posMode === 'screens');
+  if (note) note.textContent = posMode === 'screens' ? '📱 وضع مبيعات الشاشات: تظهر الشاشات المتوفرة فقط. البيع هنا يخصم من المخزون ويسجل في سجل المبيعات والاحتياطي.' : 'اختر «مبيعات الشاشات فقط» لعرض الشاشات الموجودة في المخزون دون الإكسسوارات.';
+  render();
+};
+window.openScreenSales = () => { goPage('sell'); setPosMode('screens'); };
+
 
 function goPage(id) {
   document.querySelectorAll('.v25-nav button').forEach(b => b.classList.toggle('active', b.dataset.page === id));
@@ -4230,7 +4248,8 @@ function render() {
   list('#productsList', filteredProds, x => `<div class="item"><div class="item-main">${x.image ? `<img class="product-thumb" src="${x.image}" alt="">` : `<div class="product-thumb" style="color:var(--ink-3);font-size:10px">لا صورة</div>`}<span><b>${escapeHTML(x.name)}</b><small>شراء ${fmt(x.buy)} · بيع ${fmt(x.sell)}</small></span></div><div style="display:flex;align-items:center;gap:6px"><span class="pill">${x.qty} قطعة</span><button type="button" class="icon-action" title="طباعة باركود" onclick="printProductLabel(${x.id})">🏷️</button><button type="button" class="icon-action" onclick="recordActions('product',${x.id})" aria-label="إجراءات المنتج">⋯</button></div></div>`);
 
   const pq = ($('#posSearch')?.value || '').trim().toLowerCase();
-  const posItems = state.products.filter(x => x.qty > 0 && (!pq || x.name.toLowerCase().includes(pq) || (x.model || '').toLowerCase().includes(pq)));
+  const posItems = state.products.filter(x => x.qty > 0 && (posMode !== 'screens' || isScreenStockItem(x)) && (!pq || `${x.name || ''} ${x.model || ''} ${x.category || ''}`.toLowerCase().includes(pq)));
+  if ($('#posEmpty')) $('#posEmpty').style.display = posItems.length ? 'none' : 'block';
   $('#posGrid').innerHTML = posItems.map(x => `<div class="pos-card" onclick="openSaleModal(${x.id})">
     <span class="pos-qty-badge">${x.qty} متوفر</span>
     <img class="pos-img" src="${x.image || artDataUri('typec_iphone')}" alt="">
